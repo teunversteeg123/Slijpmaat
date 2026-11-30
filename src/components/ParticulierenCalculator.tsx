@@ -21,6 +21,7 @@ import { createWhatsAppUrl } from '../utils/contact';
 import { formatEuroCents } from '../utils/format';
 import { useOrderFunnel } from '../hooks/useOrderFunnel';
 import { SLIJPMAAT_INFO, STUDENT_PRICE_CENTS } from '../data/siteData';
+import { ORDER_TERMS_ERROR, OrderTermsCheckbox } from './order-terms-checkbox';
 
 interface KnifeCategory {
   id: number;
@@ -80,6 +81,9 @@ export const ParticulierenCalculator: React.FC = () => {
   const [showDamageHelp, setShowDamageHelp] = useState<boolean>(false);
   const [showSpecialRequest, setShowSpecialRequest] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string>('');
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [confirmedNoSerratedKnives, setConfirmedNoSerratedKnives] = useState(false);
+  const [showKnifeConfirmationError, setShowKnifeConfirmationError] = useState(false);
 
   const cleanPostcode = normalizeDutchPostcode(postcode);
   const hasValidPostcode = isValidDutchPostcode(postcode);
@@ -124,6 +128,14 @@ export const ParticulierenCalculator: React.FC = () => {
   };
 
   const handleOrderClick = (e: React.MouseEvent) => {
+    if (!confirmedNoSerratedKnives || !acceptedTerms) {
+      e.preventDefault();
+      setErrorMsg(acceptedTerms ? '' : ORDER_TERMS_ERROR);
+      setShowKnifeConfirmationError(!confirmedNoSerratedKnives);
+      if (!confirmedNoSerratedKnives) funnel.invalid('knives');
+      document.getElementById(confirmedNoSerratedKnives ? 'calc-order-terms' : 'calc-no-serrated-knives')?.focus();
+      return;
+    }
     if (totalKnives < 1) {
       e.preventDefault();
       setErrorMsg('Kies minimaal 1 mes om te laten slijpen.');
@@ -450,16 +462,45 @@ export const ParticulierenCalculator: React.FC = () => {
               <p className="mt-2 text-xs leading-relaxed text-[#657068]">Eventuele reparaties of chips niet inbegrepen. We bespreken de kosten vooraf.</p>
             </div>
 
-            {errorMsg && (
+            {errorMsg && errorMsg !== ORDER_TERMS_ERROR && (
               <div role="alert" className="mt-3 flex items-center gap-2 rounded-xl bg-[#FFF3F1] p-3 text-xs font-semibold text-[#8B2921]"><AlertCircle className="h-4 w-4 shrink-0" /><span>{errorMsg}</span></div>
             )}
 
+            <div className={`mt-4 rounded-xl border px-3 ${showKnifeConfirmationError ? 'border-red-600 bg-[#FFF3F1] text-[#8B2921]' : 'border-[#d9e1d7] bg-white text-[#203728]'}`}>
+              <label htmlFor="calc-no-serrated-knives" className="flex min-h-11 cursor-pointer items-center gap-2.5 py-2 text-[0.625rem] leading-snug font-semibold">
+                <input
+                  id="calc-no-serrated-knives"
+                  type="checkbox"
+                  required
+                  checked={confirmedNoSerratedKnives}
+                  aria-invalid={showKnifeConfirmationError || undefined}
+                  aria-describedby={showKnifeConfirmationError ? 'calc-no-serrated-knives-error' : undefined}
+                  onChange={(event) => {
+                    setConfirmedNoSerratedKnives(event.target.checked);
+                    setShowKnifeConfirmationError(false);
+                  }}
+                  className="size-4 shrink-0 accent-[#3B7F4B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                />
+                Ik heb gecontroleerd dat mijn bestelling geen kartelmes bevat.
+              </label>
+              {showKnifeConfirmationError && (
+                <p id="calc-no-serrated-knives-error" role="alert" className="pb-2 text-xs font-semibold">Vink dit aan om verder te gaan.</p>
+              )}
+            </div>
+            <OrderTermsCheckbox
+              id="calc-order-terms"
+              checked={acceptedTerms}
+              invalid={errorMsg === ORDER_TERMS_ERROR}
+              onChange={(checked) => {
+                setAcceptedTerms(checked);
+                if (errorMsg === ORDER_TERMS_ERROR) setErrorMsg('');
+              }}
+            />
             <button type="button" onClick={handleOrderClick} className="group mt-4 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-[#3B7F4B] px-4 py-3.5 font-heading text-sm font-bold text-white shadow-md outline-[#203728] transition hover:bg-[#315F3B] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-3 active:scale-[0.98] sm:text-base">
               <MessageCircle className="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" />
               <span>Bestellen via WhatsApp</span>
             </button>
             <p className="mt-2.5 text-center text-xs text-[#657068]">Je verstuurt het bericht zelf via WhatsApp. We reageren binnen twee uur.</p>
-            <p className="mt-2.5 text-center text-[11px] leading-relaxed text-[#9ca3af]">Door te bestellen ga je akkoord met onze <a href="/algemene-voorwaarden/" className="underline hover:text-[#3B7F4B]">algemene voorwaarden</a> en <a href="/privacyverklaring/" className="underline hover:text-[#3B7F4B]">privacyverklaring</a>.</p>
           </div>
         </aside>
       </div>

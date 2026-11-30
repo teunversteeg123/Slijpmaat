@@ -38,7 +38,6 @@ export const HeroVideo = ({ ariaLabel, className = '', src }: HeroVideoProps) =>
 
   return (
     <div ref={containerRef} className={`relative h-full w-full bg-[#203728] ${className}`}>
-      <img src="/assets/tomaat-video-poster.webp" alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       <video
         ref={videoRef}
         className={`relative h-full w-full object-cover ${isReady ? 'opacity-100' : 'opacity-0'}`}

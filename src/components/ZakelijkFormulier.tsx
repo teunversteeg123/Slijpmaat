@@ -5,6 +5,7 @@ import { SLIJPMAAT_INFO } from '../data/siteData';
 import { createWhatsAppUrl } from '../utils/contact';
 import { isValidContactPhone } from '../utils/validation';
 import { useOrderFunnel } from '../hooks/useOrderFunnel';
+import { ORDER_TERMS_ERROR, OrderTermsCheckbox } from './order-terms-checkbox';
 
 type ServiceType = 'bezorging' | 'langskomen';
 
@@ -31,6 +32,7 @@ export const ZakelijkFormulier: React.FC = () => {
   const [postcode, setPostcode] = useState('');
   const [address, setAddress] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   const cleanPostcode = normalizeDutchPostcode(postcode);
   const hasValidPostcode = isValidDutchPostcode(postcode);
@@ -121,6 +123,11 @@ export const ZakelijkFormulier: React.FC = () => {
   };
 
   const openRequest = (contactMethod: 'whatsapp' | 'email') => {
+    if (!acceptedTerms) {
+      setErrorMsg(ORDER_TERMS_ERROR);
+      document.getElementById('zakelijk-order-terms')?.focus();
+      return;
+    }
     const messageLines = buildMessageLines();
     if (!messageLines) return;
     setErrorMsg('');
@@ -281,11 +288,19 @@ export const ZakelijkFormulier: React.FC = () => {
               <strong className="mt-1 block font-heading text-3xl font-bold text-[#3B7F4B]">Prijs op maat</strong>
               <p className="mt-1 text-xs text-[#657068]">We starten pas nadat jullie akkoord zijn met het voorstel.</p>
             </div>
-            {errorMsg ? <div role="alert" className="mt-3 flex items-center gap-2 rounded-xl bg-[#FFF3F1] p-3 text-xs font-semibold text-[#8B2921]"><AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{errorMsg}</span></div> : null}
+            {errorMsg && errorMsg !== ORDER_TERMS_ERROR ? <div role="alert" className="mt-3 flex items-center gap-2 rounded-xl bg-[#FFF3F1] p-3 text-xs font-semibold text-[#8B2921]"><AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{errorMsg}</span></div> : null}
+            <OrderTermsCheckbox
+              id="zakelijk-order-terms"
+              checked={acceptedTerms}
+              invalid={errorMsg === ORDER_TERMS_ERROR}
+              onChange={(checked) => {
+                setAcceptedTerms(checked);
+                if (errorMsg === ORDER_TERMS_ERROR) setErrorMsg('');
+              }}
+            />
             <button type="button" onClick={() => openRequest('whatsapp')} className="group mt-4 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-[#3B7F4B] px-4 py-3.5 font-heading text-sm font-bold text-white shadow-md outline-[#203728] transition hover:bg-[#315F3B] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-3 active:scale-[0.98] sm:text-base"><MessageCircle className="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" aria-hidden="true" /><span>Open aanvraag in WhatsApp</span></button>
             <button type="button" onClick={() => openRequest('email')} className="group mt-2.5 inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border border-[#3B7F4B] bg-white px-4 py-3 font-heading text-sm font-bold text-[#3B7F4B] transition hover:bg-[#E8EFE8] active:scale-[0.98] sm:text-base"><Mail className="h-5 w-5 shrink-0" aria-hidden="true" /><span>Open aanvraag in e-mail</span></button>
             <p className="mt-2.5 text-center text-xs text-[#657068]">Je controleert en verstuurt het bericht zelf. We reageren binnen twee uur.</p>
-            <p className="mt-2.5 text-center text-[11px] leading-relaxed text-[#9ca3af]">Door een aanvraag te doen ga je akkoord met onze <a href="/algemene-voorwaarden/" className="underline hover:text-[#3B7F4B]">algemene voorwaarden</a> en <a href="/privacyverklaring/" className="underline hover:text-[#3B7F4B]">privacyverklaring</a>.</p>
           </div>
         </aside>
       </div>
