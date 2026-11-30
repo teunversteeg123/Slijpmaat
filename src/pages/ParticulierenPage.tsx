@@ -1,5 +1,4 @@
 import React from 'react';
-import { PageId } from '../types';
 import { ParticulierenCalculator } from '../components/ParticulierenCalculator';
 import { ResultatenSlider } from '../components/ResultatenSlider';
 import { UIcon, UIconBadge } from '../components/ui/UIcon';
@@ -8,11 +7,7 @@ import { TrustBar } from '../components/TrustBar';
 import { createWhatsAppUrl } from '../utils/contact';
 import { HeroVideo } from '../components/HeroVideo';
 
-interface ParticulierenPageProps {
-  onNavigate?: (page: PageId) => void;
-}
-
-export const ParticulierenPage: React.FC<ParticulierenPageProps> = ({ onNavigate }) => {
+export const ParticulierenPage: React.FC = () => {
   const whatsappUrl = createWhatsAppUrl('Hoi Teun en Mike, ik wil graag mijn messen laten slijpen!');
 
   const stepsBefore = [
@@ -126,7 +121,6 @@ export const ParticulierenPage: React.FC<ParticulierenPageProps> = ({ onNavigate
                 <span>Ik heb een vraag</span>
                 <UIcon name="arrow-small-down" className="text-lg transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
               </a>
-              <button type="button" onClick={() => onNavigate ? onNavigate('home') : (window.location.href = '/')} className="min-h-11 w-fit self-center px-3 py-2 text-sm font-semibold text-[#657068] underline-offset-4 hover:underline sm:self-auto">Terug naar home</button>
             </div>
           </div>
 

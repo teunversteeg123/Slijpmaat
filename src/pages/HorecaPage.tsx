@@ -1,16 +1,13 @@
 import React from 'react';
-import { PageId } from '../types';
 import { SLIJPMAAT_INFO } from '../data/siteData';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { HeroVideo } from '../components/HeroVideo';
 import { ResultatenSlider } from '../components/ResultatenSlider';
 import { ZakelijkFormulier } from '../components/ZakelijkFormulier';
-import { BlackFridayPrice } from '../components/black-friday';
 import { TrustBar } from '../components/TrustBar';
 import { createWhatsAppUrl } from '../utils/contact';
 import {
   ArrowRight,
-  ChevronLeft,
   Clock3,
   MapPin,
   MessageCircle,
@@ -20,11 +17,7 @@ import {
   Plus,
 } from 'lucide-react';
 
-interface HorecaPageProps {
-  onNavigate?: (page: PageId) => void;
-}
-
-export const HorecaPage: React.FC<HorecaPageProps> = ({ onNavigate }) => {
+export const HorecaPage: React.FC = () => {
   const whatsappUrl = createWhatsAppUrl('Hoi Slijpmaat, ik zou graag in contact willen komen voor een zakelijke aanvraag.');
 
   const businessBasePrices = [
@@ -132,15 +125,6 @@ export const HorecaPage: React.FC<HorecaPageProps> = ({ onNavigate }) => {
             </p>
 
             <div className="site-hero-actions mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <button
-                type="button"
-                onClick={() => onNavigate ? onNavigate('home') : (window.location.hash = '#home')}
-                className="group order-last inline-flex min-h-11 w-fit items-center justify-center gap-2 self-center px-3 py-2 text-sm font-bold text-[#657068] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#3B7F4B] sm:self-auto"
-              >
-                <ChevronLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-0.5" aria-hidden="true" />
-                <span>Terug</span>
-              </button>
-
               <button
                 type="button"
                 onClick={() => document.getElementById('zakelijk-formulier')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
@@ -255,9 +239,9 @@ export const HorecaPage: React.FC<HorecaPageProps> = ({ onNavigate }) => {
                       <p className="mt-2 text-[11px] leading-4 text-[#657068]/80 line-clamp-2">{item.desc}</p>
                     )}
                   </div>
-                  <div className="mt-4 pt-2 border-t border-[#d9e1d7]/60 flex flex-wrap items-baseline justify-between">
+                  <div className="mt-4 pt-2 border-t border-[#d9e1d7]/60 flex items-baseline justify-between">
                     <span className="font-heading text-lg font-bold text-[#3B7F4B]">
-                      {'custom' in item && item.custom ? 'Op aanvraag' : <BlackFridayPrice cents={Math.round(item.price * 100)} />}
+                      {'custom' in item && item.custom ? 'Op aanvraag' : `€${item.price.toFixed(2).replace('.', ',')}`}
                     </span>
                     {!('custom' in item && item.custom) && (
                       <span className="text-[11px] font-semibold text-[#657068]">incl. btw</span>
@@ -269,7 +253,7 @@ export const HorecaPage: React.FC<HorecaPageProps> = ({ onNavigate }) => {
 
             <div className="mt-6 rounded-xl border border-[#3B7F4B]/20 bg-[#E8EFE8]/60 p-4 text-xs leading-relaxed text-[#244A30] sm:text-sm">
               <p>
-                <strong>Extra reparaties (incl. btw):</strong> Kleine chip herstellen: <strong className="text-[#3B7F4B]">+<BlackFridayPrice cents={250} /></strong> per mes (in combinatie met een slijpbeurt). Nieuw profiel aanbrengen: <strong className="text-[#3B7F4B]">+<BlackFridayPrice cents={850} /></strong> per mes (altijd vooraf besproken).
+                <strong>Extra reparaties (incl. btw):</strong> Kleine chip herstellen: <strong className="text-[#3B7F4B]">+€2,50</strong> per mes (in combinatie met een slijpbeurt). Nieuw profiel aanbrengen: <strong className="text-[#3B7F4B]">+€8,50</strong> per mes (altijd vooraf besproken).
               </p>
               <p className="mt-1.5 text-[#657068]">
                 Grote aantallen of terugkerend onderhoud? Vermeld het aantal messen en gewenste planning in het formulier. Je ontvangt eerst een duidelijke offerte; we starten pas na akkoord.
