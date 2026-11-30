@@ -111,6 +111,23 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
 
           <div className="grid gap-8 lg:grid-cols-3">
             <div className="grid gap-6 sm:grid-cols-2 lg:col-span-2">
+              <article className="rounded-[2.25rem] border border-[#d9e1d7] bg-white p-6 shadow-xs sm:col-span-2 sm:p-7">
+                <p className="text-xs font-semibold text-[#657068]">
+                  Interview · Trajectum · <time dateTime="2026-11-25">25 november 2026</time>
+                </p>
+                <h3 className="mt-2 font-heading text-lg font-bold leading-snug text-[#203728]">
+                  Waarom HU-studenten Teun en Mike heel Utrecht willen voorzien van scherpe messen
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#505d54]">
+                  Teun en Mike vertellen Wessel Schuller hoe Slijpmaat in hun studentenhuis begon en hoe ze het bedrijf naast hun studie opbouwen.
+                </p>
+                <a
+                  href="https://trajectum.hu.nl/waarom-hu-studenten-teun-en-mike-heel-utrecht-willen-voorzien-van-scherpe-messen/"
+                  className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-[#3B7F4B] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B7F4B]"
+                >
+                  Lees het interview bij Trajectum
+                </a>
+              </article>
               {articles.map((article) => (
                 <article key={article.pageId} className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border border-[#d9e1d7] bg-white p-5 sm:p-6 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3B7F4B]/50 hover:shadow-xl">
                   <a
