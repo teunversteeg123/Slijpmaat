@@ -33,6 +33,8 @@ export const ZakelijkFormulier: React.FC = () => {
   const [address, setAddress] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [confirmedNoSerratedKnives, setConfirmedNoSerratedKnives] = useState(false);
+  const [showKnifeConfirmationError, setShowKnifeConfirmationError] = useState(false);
 
   const cleanPostcode = normalizeDutchPostcode(postcode);
   const hasValidPostcode = isValidDutchPostcode(postcode);
@@ -123,6 +125,12 @@ export const ZakelijkFormulier: React.FC = () => {
   };
 
   const openRequest = (contactMethod: 'whatsapp' | 'email') => {
+    if (!confirmedNoSerratedKnives) {
+      setErrorMsg('');
+      setShowKnifeConfirmationError(true);
+      document.getElementById('zakelijk-no-serrated-knives')?.focus();
+      return;
+    }
     if (!acceptedTerms) {
       setErrorMsg(ORDER_TERMS_ERROR);
       document.getElementById('zakelijk-order-terms')?.focus();
@@ -289,6 +297,27 @@ export const ZakelijkFormulier: React.FC = () => {
               <p className="mt-1 text-xs text-[#657068]">We starten pas nadat jullie akkoord zijn met het voorstel.</p>
             </div>
             {errorMsg && errorMsg !== ORDER_TERMS_ERROR ? <div role="alert" className="mt-3 flex items-center gap-2 rounded-xl bg-[#FFF3F1] p-3 text-xs font-semibold text-[#8B2921]"><AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{errorMsg}</span></div> : null}
+            <div className={`mt-4 rounded-xl border px-3 ${showKnifeConfirmationError ? 'border-red-600 bg-[#FFF3F1] text-[#8B2921]' : 'border-[#d9e1d7] bg-white text-[#203728]'}`}>
+              <label htmlFor="zakelijk-no-serrated-knives" className="flex min-h-11 cursor-pointer items-center gap-2.5 py-2 text-[0.625rem] leading-snug font-semibold">
+                <input
+                  id="zakelijk-no-serrated-knives"
+                  type="checkbox"
+                  required
+                  checked={confirmedNoSerratedKnives}
+                  aria-invalid={showKnifeConfirmationError || undefined}
+                  aria-describedby={showKnifeConfirmationError ? 'zakelijk-no-serrated-knives-error' : undefined}
+                  onChange={(event) => {
+                    setConfirmedNoSerratedKnives(event.target.checked);
+                    setShowKnifeConfirmationError(false);
+                  }}
+                  className="size-4 shrink-0 accent-[#3B7F4B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                />
+                Ik heb gecontroleerd dat onze aanvraag geen kartelmes bevat.
+              </label>
+              {showKnifeConfirmationError && (
+                <p id="zakelijk-no-serrated-knives-error" role="alert" className="pb-2 text-xs font-semibold">Vink dit aan om verder te gaan.</p>
+              )}
+            </div>
             <OrderTermsCheckbox
               id="zakelijk-order-terms"
               checked={acceptedTerms}

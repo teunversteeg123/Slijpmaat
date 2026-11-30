@@ -6,6 +6,7 @@ import { InstagramReels } from '../components/InstagramReels';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { TrustBar } from '../components/TrustBar';
 import { PageId } from '../types';
+import { PAGE_PATHS } from '../seo';
 import { createWhatsAppUrl } from '../utils/contact';
 
 interface HomePageProps {
@@ -77,6 +78,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     }, 60);
   };
 
+  const openHoreca = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setIsPlanExpanded(false);
+    onNavigate('horeca');
+  };
+
   return (
     <div className="overflow-hidden bg-[#FAFAF8]">
       {/* 1. HERO SECTION (Image 2) */}
@@ -138,16 +146,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     >
                       Particulier
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsPlanExpanded(false);
-                        onNavigate('horeca');
-                      }}
+                    <a
+                      href={PAGE_PATHS.horeca}
+                      onClick={openHoreca}
                       className="w-full sm:w-auto text-center rounded-xl sm:rounded-full bg-[#C95E3E] px-5 sm:px-6 py-3 sm:py-2.5 text-sm sm:text-base font-bold text-white hover:bg-white hover:text-[#E87B5B] active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203728] cursor-pointer whitespace-nowrap"
                     >
-                      Zakelijk
-                    </button>
+                      Horeca
+                    </a>
                     <button
                       type="button"
                       onClick={() => {
@@ -226,9 +231,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </button>
 
             {/* Horeca Card */}
-            <button
-              type="button"
-              onClick={() => onNavigate('horeca')}
+            <a
+              href={PAGE_PATHS.horeca}
+              onClick={openHoreca}
               className="group flex items-center gap-4 sm:gap-6 rounded-[2rem] border border-[#E87B5B]/35 bg-white p-5 sm:p-7 text-left shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#E87B5B] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#C95E3E] cursor-pointer"
             >
               <UIconBadge
@@ -241,10 +246,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <span className="flex-1 min-w-0">
                 <span className="block font-heading text-xl sm:text-2xl font-bold text-[#C95E3E]">Voor horeca</span>
                 <span className="mt-1 sm:mt-1.5 inline-flex items-center gap-1.5 text-sm font-bold text-[#C95E3E]">
-                  Naar zakelijk <UIcon name="arrow-small-right" className="text-lg transition-transform duration-200 group-hover:translate-x-1.5" aria-hidden="true" />
+                  Messen laten slijpen voor horeca <UIcon name="arrow-small-right" className="text-lg transition-transform duration-200 group-hover:translate-x-1.5" aria-hidden="true" />
                 </span>
               </span>
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -337,13 +342,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <span>Bereken mijn prijs</span>
                 <UIcon name="arrow-small-right" className="text-lg transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('horeca')}
+              <a
+                href={PAGE_PATHS.horeca}
+                onClick={openHoreca}
                 className="mt-4 block min-h-11 text-sm font-bold text-[#3B7F4B] underline decoration-[#A9C89E] decoration-2 underline-offset-4 hover:text-[#3B7F4B] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#3B7F4B] sm:min-h-0 cursor-pointer"
               >
-                Zakelijke aanvraag of grotere aantallen?
-              </button>
+                Horeca of grotere aantallen?
+              </a>
             </div>
           </div>
 

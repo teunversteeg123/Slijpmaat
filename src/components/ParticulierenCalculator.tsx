@@ -20,7 +20,7 @@ import {
 import { createWhatsAppUrl } from '../utils/contact';
 import { formatEuroCents } from '../utils/format';
 import { useOrderFunnel } from '../hooks/useOrderFunnel';
-import { SLIJPMAAT_INFO, STUDENT_PRICE_CENTS } from '../data/siteData';
+import { CHIP_REPAIR_PRICE_LABEL, SLIJPMAAT_INFO, STUDENT_PRICE_CENTS } from '../data/siteData';
 import { ORDER_TERMS_ERROR, OrderTermsCheckbox } from './order-terms-checkbox';
 
 interface KnifeCategory {
@@ -28,7 +28,6 @@ interface KnifeCategory {
   name: string;
   sizeDesc: string;
   basePrice: number; // in cents
-  priceLabel: string;
   badge?: string;
 }
 
@@ -38,14 +37,12 @@ const KNIFE_CATEGORIES: KnifeCategory[] = [
     name: 'Klein mes',
     sizeDesc: 'Korter dan 15 cm',
     basePrice: 650,
-    priceLabel: '€6,50'
   },
   {
     id: 1,
     name: 'Normaal mes',
     sizeDesc: '15 tot 19,99 cm',
     basePrice: 850,
-    priceLabel: '€8,50',
     badge: 'Meest gekozen'
   },
   {
@@ -53,14 +50,12 @@ const KNIFE_CATEGORIES: KnifeCategory[] = [
     name: 'Groot mes',
     sizeDesc: '20 tot en met 25 cm',
     basePrice: 1050,
-    priceLabel: '€10,50'
   },
   {
     id: 3,
     name: 'Extra groot',
     sizeDesc: 'Langer dan 25 cm',
     basePrice: 0,
-    priceLabel: 'Op aanvraag'
   }
 ];
 
@@ -265,12 +260,12 @@ export const ParticulierenCalculator: React.FC = () => {
               </p>
             )}
 
-            <div className="mt-3 divide-y divide-[#d9e1d7] border-y border-[#d9e1d7]">
+            <ul role="list" aria-label="Slijptarieven per mes" className="mt-3">
               {KNIFE_CATEGORIES.slice(0, 3).map((cat, idx) => {
                 const count = counts[idx];
                 const currentPrice = formatEuroCents(isStudent ? STUDENT_PRICE_CENTS : cat.basePrice);
                 return (
-                  <div key={cat.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2.5 py-3 sm:gap-4 sm:py-4">
+                  <li key={cat.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2.5 border-b border-[#d9e1d7] py-3 first:border-t sm:gap-4 sm:py-4">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
                         <span className="whitespace-nowrap font-heading text-[13px] font-bold text-[#203728] sm:text-base">{cat.name}</span>
@@ -280,7 +275,7 @@ export const ParticulierenCalculator: React.FC = () => {
                       </div>
                       <p className="mt-0.5 text-[11px] text-[#657068] sm:text-xs">{cat.sizeDesc}</p>
                       <p className="mt-0.5 font-heading text-sm font-bold text-[#3B7F4B]">
-                        {currentPrice}
+                        {currentPrice} <span className="text-[11px] font-medium text-[#657068] sm:text-xs">per mes</span>
                         {isStudent && <span className="ml-1 text-[10px] font-medium text-[#657068]">StudentenMaat</span>}
                       </p>
                     </div>
@@ -305,43 +300,41 @@ export const ParticulierenCalculator: React.FC = () => {
                         <Plus className="h-4 w-4" />
                       </button>
                     </div>
-                  </div>
+                  </li>
                 );
               })}
-            </div>
 
-            <div className="mt-3 rounded-xl border border-[#d9e1d7] bg-[#FAFAF8]">
-              <button
-                type="button"
-                onClick={() => {
-                  const willOpen = !showSpecialRequest;
-                  setShowSpecialRequest(willOpen);
-                }}
-                aria-expanded={showSpecialRequest}
-                aria-controls="calculator-special-request"
-                className="flex min-h-12 w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left"
-              >
-                <span>
-                  <span className="block font-heading text-sm font-bold text-[#203728]">Langer dan 25 cm of iets anders?</span>
-                  <span className="block text-[11px] text-[#657068]">Bijv. een bijl of extra groot mes</span>
-                </span>
-                <ChevronDown className={`h-4 w-4 shrink-0 text-[#3B7F4B] transition-transform ${showSpecialRequest ? 'rotate-180' : ''}`} />
-              </button>
-              {showSpecialRequest && (
-                <div id="calculator-special-request" className="border-t border-[#d9e1d7] p-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-semibold text-[#203728]">Aantal</span>
-                    <div className="flex items-center overflow-hidden rounded-xl border border-[#d9e1d7] bg-white">
-                      <button type="button" onClick={() => updateCount(3, -1)} disabled={counts[3] === 0} aria-label="Minder extra groot of ander slijpwerk" className="flex h-10 w-10 items-center justify-center text-[#3B7F4B] disabled:opacity-30"><Minus className="h-4 w-4" /></button>
-                      <output aria-live="polite" className="w-7 text-center font-heading text-sm font-bold text-[#203728]">{counts[3]}</output>
-                      <button type="button" onClick={() => updateCount(3, 1)} aria-label="Meer extra groot of ander slijpwerk" className="flex h-10 w-10 items-center justify-center text-[#3B7F4B]"><Plus className="h-4 w-4" /></button>
+              <li className="mt-3 rounded-xl border border-[#d9e1d7] bg-[#FAFAF8]">
+                <button
+                  type="button"
+                  onClick={() => setShowSpecialRequest(!showSpecialRequest)}
+                  aria-expanded={showSpecialRequest}
+                  aria-controls="calculator-special-request"
+                  className="flex min-h-12 w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left"
+                >
+                  <span className="min-w-0">
+                    <span className="block font-heading text-sm font-bold text-[#203728]">Langer dan 25 cm of iets anders?</span>
+                    <span className="block text-[11px] text-[#657068]">Bijv. een bijl of extra groot mes</span>
+                    <span className="mt-0.5 block font-heading text-sm font-bold text-[#3B7F4B]">Op aanvraag</span>
+                  </span>
+                  <ChevronDown className={`h-4 w-4 shrink-0 text-[#3B7F4B] transition-transform ${showSpecialRequest ? 'rotate-180' : ''}`} />
+                </button>
+                {showSpecialRequest && (
+                  <div id="calculator-special-request" className="border-t border-[#d9e1d7] p-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-xs font-semibold text-[#203728]">Aantal</span>
+                      <div className="flex items-center overflow-hidden rounded-xl border border-[#d9e1d7] bg-white">
+                        <button type="button" onClick={() => updateCount(3, -1)} disabled={counts[3] === 0} aria-label="Minder extra groot of ander slijpwerk" className="flex h-10 w-10 items-center justify-center text-[#3B7F4B] disabled:opacity-30"><Minus className="h-4 w-4" /></button>
+                        <output aria-live="polite" className="w-7 text-center font-heading text-sm font-bold text-[#203728]">{counts[3]}</output>
+                        <button type="button" onClick={() => updateCount(3, 1)} aria-label="Meer extra groot of ander slijpwerk" className="flex h-10 w-10 items-center justify-center text-[#3B7F4B]"><Plus className="h-4 w-4" /></button>
+                      </div>
                     </div>
+                    <label htmlFor="calculator-special-notes" className="mt-3 block text-xs font-semibold text-[#203728]">Wat wil je laten slijpen?</label>
+                    <textarea id="calculator-special-notes" value={specialRequest} onChange={(e) => setSpecialRequest(e.target.value)} maxLength={500} rows={2} placeholder="Beschrijf wat je wilt laten slijpen." className="mt-1.5 w-full rounded-xl border border-[#b6c1b6] bg-white p-3 text-sm text-[#203728] placeholder-[#9ca3af] focus:border-[#3B7F4B] focus:outline-none focus:ring-1 focus:ring-[#3B7F4B]" />
                   </div>
-                  <label htmlFor="calculator-special-notes" className="mt-3 block text-xs font-semibold text-[#203728]">Wat wil je laten slijpen?</label>
-                  <textarea id="calculator-special-notes" value={specialRequest} onChange={(e) => setSpecialRequest(e.target.value)} maxLength={500} rows={2} placeholder="Beschrijf wat je wilt laten slijpen." className="mt-1.5 w-full rounded-xl border border-[#b6c1b6] bg-white p-3 text-sm text-[#203728] placeholder-[#9ca3af] focus:border-[#3B7F4B] focus:outline-none focus:ring-1 focus:ring-[#3B7F4B]" />
-                </div>
-              )}
-            </div>
+                )}
+              </li>
+            </ul>
 
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#d9e1d7] bg-[#FAFAF8] px-3.5 py-2.5 hover:border-[#3B7F4B]/40">
@@ -356,7 +349,7 @@ export const ParticulierenCalculator: React.FC = () => {
                 </button>
                 {showDamageHelp && (
                   <div id="calculator-damage-details" className="border-t border-[#d9e1d7] p-3">
-                    <p className="text-xs leading-relaxed text-[#657068]">Kleine chip +€2,50 · nieuw profiel +€8,50. Reparaties bespreken we vooraf.</p>
+                    <p className="text-xs leading-relaxed text-[#657068]">Kleine chip +{CHIP_REPAIR_PRICE_LABEL} · nieuw profiel +€8,50. Reparaties bespreken we vooraf.</p>
                     <label htmlFor="calculator-damage-notes" className="mt-2.5 block text-xs font-semibold text-[#203728]">Toelichting (optioneel)</label>
                     <textarea id="calculator-damage-notes" value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={500} rows={2} placeholder="Bijv. 1 koksmes heeft een chip." className="mt-1.5 w-full rounded-xl border border-[#b6c1b6] bg-white p-3 text-sm text-[#203728] placeholder-[#9ca3af] focus:border-[#3B7F4B] focus:outline-none focus:ring-1 focus:ring-[#3B7F4B]" />
                   </div>

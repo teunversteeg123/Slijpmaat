@@ -5,7 +5,7 @@ import { createDistServer } from './serve-dist.mjs';
 const routes = [
   ['/', true, 'Jouw messenslijper in Utrecht'],
   ['/particulier/', true, 'Je messen weer scherp. Zonder gedoe.'],
-  ['/zakelijk/', true, 'Professioneel messen slijpen voor horeca'],
+  ['/zakelijk/', true, 'Koksmessen laten slijpen voor horeca'],
   ['/werkwijze/', true, 'Ieder mes met de hand geslepen.'],
   ['/servicegebied/', true, 'Ophalen, bezorgen &amp; langsbrengen.'],
   ['/blogs/', true, 'Blogs over messen slijpen en onderhoud'],

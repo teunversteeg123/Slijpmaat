@@ -45,8 +45,8 @@ const ROUTES: RouteSeo[] = [
   {
     pageId: 'horeca',
     path: '/zakelijk/',
-    label: 'Zakelijk',
-    title: 'Professioneel messen slijpen voor horeca | Slijpmaat',
+    label: 'Horeca',
+    title: 'Messen slijpen voor horeca | Slijpmaat Utrecht',
     description: 'Laat je koksmessen met de hand slijpen door Slijpmaat. Horeca uit heel Nederland kan messen op afspraak in Utrecht brengen en ophalen.',
     index: true,
     image: '/assets/tomaat-video-poster.webp',

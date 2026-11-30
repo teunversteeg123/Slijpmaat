@@ -219,8 +219,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                     <span className="mt-0.5 block text-xs text-[#657068]">Naar de prijs- en bestelform</span>
                   </a>
                   <a href={PAGE_PATHS.horeca} onClick={(event) => handleInternalClick(event, 'horeca')} className="block w-full rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#FFF4EF]">
-                    <span className="block font-heading text-sm font-bold text-[#C95E3E]">Zakelijk</span>
-                    <span className="mt-0.5 block text-xs text-[#657068]">Naar de zakelijke aanvraag</span>
+                    <span className="block font-heading text-sm font-bold text-[#C95E3E]">Horeca</span>
+                    <span className="mt-0.5 block text-xs text-[#657068]">Naar het horecaformulier</span>
                   </a>
                 </div>
               </div>
@@ -244,8 +244,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                     <span className="mt-0.5 block text-xs text-[#657068]">Naar de prijs- en bestelform</span>
                   </a>
                   <a href={`${PAGE_PATHS.horeca}#zakelijk-formulier`} onClick={(event) => handleInternalClick(event, 'horeca', 'zakelijk-formulier')} className="block w-full rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#FFF4EF]">
-                    <span className="block font-heading text-sm font-bold text-[#C95E3E]">Zakelijk</span>
-                    <span className="mt-0.5 block text-xs text-[#657068]">Naar de zakelijke aanvraag</span>
+                    <span className="block font-heading text-sm font-bold text-[#C95E3E]">Horeca</span>
+                    <span className="mt-0.5 block text-xs text-[#657068]">Naar het horecaformulier</span>
                   </a>
                 </div>
               </div>
@@ -341,7 +341,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       onClick={(event) => handleInternalClick(event, 'horeca')}
                       className="block min-h-11 w-full rounded-lg px-2 py-2 text-left text-sm font-medium text-[#3B7F4B]/75 transition-colors hover:bg-black/5 hover:text-[#3B7F4B]"
                     >
-                      Zakelijk
+                      Horeca
                     </a>
                   </div>
                 )}
@@ -450,8 +450,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       onClick={(event) => handleInternalClick(event, 'horeca', 'zakelijk-formulier')}
                       className="block min-h-11 w-full rounded-xl px-4 py-2 text-left transition-colors hover:bg-[#FFF4EF]"
                     >
-                      <span className="block font-heading text-sm font-bold text-[#C95E3E]">Zakelijk</span>
-                      <span className="mt-0.5 block text-xs text-[#657068]">Naar de zakelijke aanvraag</span>
+                      <span className="block font-heading text-sm font-bold text-[#C95E3E]">Horeca</span>
+                      <span className="mt-0.5 block text-xs text-[#657068]">Naar het horecaformulier</span>
                     </a>
                   </div>
                 )}

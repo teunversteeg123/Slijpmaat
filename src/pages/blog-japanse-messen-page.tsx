@@ -127,6 +127,9 @@ export const BlogJapanseMessenPage = () => (
           <p className="mt-3">
             Woon je buiten Utrecht? Ook dan kun je je messen op afspraak bij ons in Utrecht brengen en later ophalen. Op de <a href={PAGE_PATHS['ophalen-bezorgen']} className={articleLink}>pagina over ophalen en langsbrengen</a> lees je hoe je een afspraak maakt.
           </p>
+          <p className="mt-3">
+            Wil je voor je restaurant <a href={`${PAGE_PATHS.horeca}#zakelijk-formulier`} className={articleLink}>Japanse koksmessen laten slijpen</a>? Geef via het horecaformulier door om welke messen het gaat en wanneer je ze weer nodig hebt.
+          </p>
           <a href={PAGE_PATHS.particulieren} className="mt-5 inline-flex min-h-11 items-center rounded-full bg-[#244A30] px-5 py-2 font-semibold text-white hover:bg-[#203728] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#244A30]">
             Bekijk de slijpservice
           </a>

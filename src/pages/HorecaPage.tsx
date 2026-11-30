@@ -1,5 +1,5 @@
 import React from 'react';
-import { SLIJPMAAT_INFO } from '../data/siteData';
+import { CHIP_REPAIR_PRICE_LABEL, SLIJPMAAT_INFO } from '../data/siteData';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { HeroVideo } from '../components/HeroVideo';
 import { ResultatenSlider } from '../components/ResultatenSlider';
@@ -37,7 +37,7 @@ export const HorecaPage: React.FC = () => {
     {
       num: '2',
       title: 'Brengen of lokale service',
-      text: 'Zakelijke klanten uit heel Nederland kunnen op afspraak in Utrecht langskomen. Binnen Utrecht stemmen we desgewenst een haal- en brengmoment af.',
+      text: 'Horecaklanten uit heel Nederland kunnen op afspraak in Utrecht langskomen. Binnen Utrecht stemmen we desgewenst een haal- en brengmoment af.',
     },
     {
       num: '3',
@@ -57,7 +57,7 @@ export const HorecaPage: React.FC = () => {
     {
       step: '2',
       title: 'Brengen, ophalen of lokale service',
-      desc: 'Zakelijke klanten kunnen hun messen op afspraak in Utrecht brengen en ophalen. Binnen Utrecht is ook lokale haal- en brengservice mogelijk.',
+      desc: 'Horecaklanten kunnen hun messen op afspraak in Utrecht brengen en ophalen. Binnen Utrecht is ook lokale haal- en brengservice mogelijk.',
       icon: MapPin,
     },
     {
@@ -74,7 +74,13 @@ export const HorecaPage: React.FC = () => {
     },
   ];
 
-  // 5 Veelgestelde vragen voor Horeca & Zakelijke klanten
+  const appointmentSteps = [
+    { title: 'Vertel wat je wilt laten slijpen', text: 'Geef het aantal messen, de soorten messen en eventuele schade door. Noem ook wanneer je de messen weer nodig hebt.' },
+    { title: 'Breng je messen naar Utrecht', text: 'Kies ‘Zelf langskomen’ in het formulier. We spreken samen af wanneer je de messen brengt.' },
+    { title: 'Haal je messen weer op', text: 'We bevestigen het ophaalmoment vooraf, zodat je weet wanneer de messen weer beschikbaar zijn voor je keuken.' },
+  ];
+
+  // 5 Veelgestelde vragen voor Horeca & Horecaklanten
   const faqs = [
     {
       question: 'Kunnen jullie het ophalen rond onze service plannen?',
@@ -118,10 +124,10 @@ export const HorecaPage: React.FC = () => {
           {/* Left: Copy & CTAs */}
           <div className="site-hero-copy order-1 px-4 sm:px-6 lg:order-1 lg:max-w-2xl lg:px-0">
             <h1 className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-5xl xl:text-6xl">
-              Professioneel messen slijpen voor horeca
+              Koksmessen laten slijpen voor horeca
             </h1>
             <p className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
-              Wij slijpen jullie messen met de hand op Japanse slijpstenen. Zakelijke klanten uit heel Nederland kunnen hun messen op afspraak in Utrecht brengen en ophalen. Binnen Utrecht is ook lokale haal- en brengservice mogelijk.
+              Wij slijpen jullie messen met de hand op Japanse slijpstenen. Horecaklanten uit heel Nederland kunnen hun messen op afspraak in Utrecht brengen en ophalen. Binnen Utrecht is ook lokale haal- en brengservice mogelijk.
             </p>
 
             <div className="site-hero-actions mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
@@ -130,7 +136,7 @@ export const HorecaPage: React.FC = () => {
                 onClick={() => document.getElementById('zakelijk-formulier')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
                 className="group inline-flex min-h-13 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#E87B5B] px-7 py-3.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-[#C95E3E] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#3B7F4B] active:scale-[0.98] sm:text-base cursor-pointer"
               >
-                <span>Vraag zakelijke offerte aan</span>
+                <span>Vraag een horecaofferte aan</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               </button>
 
@@ -172,7 +178,7 @@ export const HorecaPage: React.FC = () => {
         <div className="relative mx-auto max-w-7xl">
           {/* Header */}
           <div className="mb-8 max-w-2xl sm:mb-10">
-            <h2 className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">Eenvoudig geregeld voor jouw keuken</h2>
+            <h2 className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">Zo werkt onze slijpservice voor horeca</h2>
           </div>
 
           {/* 3 Korte Stappen */}
@@ -203,10 +209,40 @@ export const HorecaPage: React.FC = () => {
         <ResultatenSlider />
       </section>
 
+      <section aria-labelledby="horeca-buiten-utrecht" className="px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+        <div className="mx-auto grid max-w-6xl gap-6 rounded-[2rem] border border-[#d9e1d7] bg-[#E8EFE8] p-5 sm:gap-8 sm:p-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start lg:gap-12 lg:p-10">
+          <div className="min-w-0">
+            <h2 id="horeca-buiten-utrecht" className="scroll-mt-28 font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">
+              Horeca buiten Utrecht? Breng je koksmessen op afspraak
+            </h2>
+            <p className="mt-4 max-w-md text-sm leading-6 text-[#657068] sm:text-base sm:leading-7">
+              Ook voor restaurants uit Amsterdam en de rest van Nederland slijpen we koksmessen met de hand. Je brengt en haalt je messen op afspraak in Utrecht.
+            </p>
+            <a href="#zakelijk-formulier" className="group mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#244A30] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#203728] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#244A30]">
+              Naar het horecaformulier
+              <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </a>
+          </div>
+          <ol role="list" className="divide-y divide-[#d9e1d7] rounded-2xl border border-[#d9e1d7] bg-white px-4 sm:px-5">
+            {appointmentSteps.map((step, index) => (
+              <li key={step.title} className="flex items-start gap-3 py-4">
+                <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F9E4DE] font-heading text-xs font-bold text-[#C95E3E]">
+                  {index + 1}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-heading text-base font-bold text-[#3B7F4B]">{step.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-[#657068]">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <section className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <div className="mb-8 text-left sm:mb-12">
-            <h2 id="zakelijk-formulier" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} tabIndex={-1} className="scroll-mt-28 font-heading text-3xl font-bold text-[#3B7F4B] focus:outline-none sm:scroll-mt-32 sm:text-4xl">Zakelijke aanvraag &amp; offerte</h2>
+            <h2 id="zakelijk-formulier" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} tabIndex={-1} className="scroll-mt-28 font-heading text-3xl font-bold text-[#3B7F4B] focus:outline-none sm:scroll-mt-32 sm:text-4xl">Vraag een offerte aan voor het slijpen van koksmessen</h2>
           </div>
 
           <div className="sm:rounded-[2.5rem] sm:border sm:border-[#d9e1d7] sm:bg-white sm:p-8 sm:shadow-sm lg:p-10">
@@ -218,7 +254,7 @@ export const HorecaPage: React.FC = () => {
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 border-b border-[#d9e1d7]/80 pb-5">
               <div>
                 <h3 id="zakelijke-prijslijst" className="mt-1.5 font-heading text-2xl font-bold text-[#3B7F4B] sm:text-3xl">
-                  Zakelijke prijslijst
+                  Prijslijst voor horeca
                 </h3>
               </div>
               <p className="text-xs font-semibold text-[#657068]">
@@ -253,7 +289,7 @@ export const HorecaPage: React.FC = () => {
 
             <div className="mt-6 rounded-xl border border-[#3B7F4B]/20 bg-[#E8EFE8]/60 p-4 text-xs leading-relaxed text-[#244A30] sm:text-sm">
               <p>
-                <strong>Extra reparaties (incl. btw):</strong> Kleine chip herstellen: <strong className="text-[#3B7F4B]">+€2,50</strong> per mes (in combinatie met een slijpbeurt). Nieuw profiel aanbrengen: <strong className="text-[#3B7F4B]">+€8,50</strong> per mes (altijd vooraf besproken).
+                <strong>Extra reparaties (incl. btw):</strong> Kleine chip herstellen: <strong className="text-[#3B7F4B]">+{CHIP_REPAIR_PRICE_LABEL}</strong> per mes (in combinatie met een slijpbeurt). Nieuw profiel aanbrengen: <strong className="text-[#3B7F4B]">+€8,50</strong> per mes (altijd vooraf besproken).
               </p>
               <p className="mt-1.5 text-[#657068]">
                 Grote aantallen of terugkerend onderhoud? Vermeld het aantal messen en gewenste planning in het formulier. Je ontvangt eerst een duidelijke offerte; we starten pas na akkoord.
@@ -306,7 +342,7 @@ export const HorecaPage: React.FC = () => {
 
       <OrganicSectionDivider fromColor="#3B7F4B" middleColor="#E8EFE8" toColor="#FFFFFF" variant="scalloped" mirror />
 
-      {/* 7. VEELGESTELDE VRAGEN VOOR ZAKELIJKE KLANTEN (Exacte Particulieren-stijl met plusje) */}
+      {/* 7. VEELGESTELDE VRAGEN VOOR HORECAKLANTEN (Exacte Particulieren-stijl met plusje) */}
       <section id="faq" className="relative scroll-mt-24 overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div
           aria-hidden="true"
@@ -315,7 +351,7 @@ export const HorecaPage: React.FC = () => {
 
         <div className="relative z-10 mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
           <div className="max-w-md">
-            <h2 className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">Vragen over zakelijk slijpen?</h2>
+            <h2 className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">Veelgestelde vragen over messen slijpen voor horeca</h2>
             <p className="mt-4 text-base leading-7 text-[#657068]">
               Hier vind je direct antwoord op de meest gestelde vragen van chefs en ondernemers over planning, Japanse slijpstenen, prijzen en betaling.
             </p>

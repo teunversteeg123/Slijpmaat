@@ -14,10 +14,12 @@ export const SLIJPMAAT_INFO = {
     large: { name: 'Groot mes', size: '20 tot en met 25 cm', price: 10.50, desc: 'Chefsmessen, vleesmessen, grote santoku’s' },
     extraLarge: { name: 'Extra groot mes', size: 'Langer dan 25 cm', price: 0, custom: true, desc: 'Zalmmessen, grote trancheermessen (prijs op aanvraag)' },
     student: { name: 'StudentenMaat', price: STUDENT_PRICE_CENTS / 100, desc: 'Speciaal studententarief voor kleine, normale en grote messen (extra groot uitgesloten)' },
-    chipRepair: { name: 'Kleine chip herstellen', price: 2.50, desc: 'Verwijderen van een kleine hap uit de snede op grove korrelsteen' },
+    chipRepair: { name: 'Kleine chip herstellen', price: 3.50, desc: 'Verwijderen van een kleine hap uit de snede op grove korrelsteen' },
     profileRepair: { name: 'Nieuw profiel aanbrengen', price: 8.50, desc: 'Herstellen van een ernstig vervormde snede, doorgebogen buik of afgebroken punt' }
   }
 };
+
+export const CHIP_REPAIR_PRICE_LABEL = formatEuroCents(Math.round(SLIJPMAAT_INFO.prices.chipRepair.price * 100));
 
 export const FAQS = [
   {
@@ -87,7 +89,7 @@ export const FAQS = [
   },
   {
     q: 'Kan mijn Maat chips en beschadigingen in een mes herstellen?',
-    a: 'Ja, kleine chips en beschadigingen kunnen we vaak tijdens de slijpbeurt herstellen. Een kleine chip herstellen kost €2,50 extra. Is het profiel van het mes beschadigd? Dan kunnen we voor €8,50 extra een nieuw profiel aanbrengen. Reparaties voeren we alleen uit in combinatie met een slijpbeurt.'
+    a: `Ja, kleine chips en beschadigingen kunnen we vaak tijdens de slijpbeurt herstellen. Een kleine chip herstellen kost ${CHIP_REPAIR_PRICE_LABEL} extra. Is het profiel van het mes beschadigd? Dan kunnen we voor €8,50 extra een nieuw profiel aanbrengen. Reparaties voeren we alleen uit in combinatie met een slijpbeurt.`
   },
   {
     q: 'Waarom slijpt mijn Maat messen met de hand?',
@@ -121,7 +123,7 @@ export const SERVICEGEBIED_FAQS = [
     a: 'Buiten het vaste Utrechtse bezorggebied halen en bezorgen we niet standaard. Stuur vooraf je postcode en het aantal messen via WhatsApp; dan bevestigen we of vervoer mogelijk is en wat het kost. Zelf brengen en later ophalen in Utrecht kan altijd op afspraak.',
   },
   {
-    q: 'Kunnen zakelijke klanten van buiten Utrecht ook terecht?',
-    a: 'Ja. Restaurants, chefs en andere zakelijke klanten uit heel Nederland kunnen hun messen op afspraak in Utrecht brengen en later ophalen. Geef vooraf het aantal, de soorten messen, eventuele schade en de gewenste planning door, dan maken we een passend voorstel.',
+    q: 'Kunnen horecaklanten van buiten Utrecht ook terecht?',
+    a: 'Ja. Restaurants, chefs en andere horecaklanten uit heel Nederland kunnen hun messen op afspraak in Utrecht brengen en later ophalen. Geef vooraf het aantal, de soorten messen, eventuele schade en de gewenste planning door, dan maken we een passend voorstel.',
   },
 ];
