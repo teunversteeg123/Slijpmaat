@@ -3,7 +3,7 @@ import { ReviewMarquee } from './ui/review-marquee';
 import { ReviewStars } from './ReviewStars';
 
 const GOOGLE_REVIEW_URL = 'https://g.page/r/CYtVeBVtieCBEAE/review';
-export const GOOGLE_REVIEW_COUNT = 29;
+export const GOOGLE_REVIEW_COUNT = 31;
 
 export const GOOGLE_REVIEWS = [
   { name: 'Karin F', text: 'De gratis haal- en brengservice vind ik ideaal. En zo ontmoet je ook de mannen achter Slijpmaat. Mijn messen zijn iig weer lekker scherp en dat in 48u.' },
