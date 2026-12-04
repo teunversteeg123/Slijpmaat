@@ -7,7 +7,7 @@ const { chromium } = await import(process.env.SLIJPMAAT_PLAYWRIGHT_MODULE ?? 'pl
 const baseUrl = process.env.SLIJPMAAT_TEST_URL ?? 'http://127.0.0.1:4173';
 const browser = await chromium.launch({ headless: true, executablePath: process.env.SLIJPMAAT_CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
 const errors = [];
-const routes = ['/', '/particulier/', '/zakelijk/', '/werkwijze/', '/servicegebied/', '/blogs/', '/blogs/hoe-slijp-je-een-mes/', '/blogs/japanse-messen/', '/over-ons/', '/veelgestelde-vragen/', '/algemene-voorwaarden/', '/privacyverklaring/'];
+const routes = ['/', '/particulier/', '/horeca/', '/werkwijze/', '/servicegebied/', '/blogs/', '/blogs/hoe-slijp-je-een-mes/', '/blogs/japanse-messen/', '/over-ons/', '/veelgestelde-vragen/', '/algemene-voorwaarden/', '/privacyverklaring/'];
 let checks = 0;
 
 const setup = async (width, reducedMotion = 'reduce') => {
@@ -116,7 +116,7 @@ try {
     for (let i = 0; i < 6; i++) await page.getByRole('button', { name: 'Meer Normaal mes', exact: true }).click();
     assert.equal(await text(receipt.locator('strong').last()), '€45,50');
 
-    await visit(page, '/zakelijk/');
+    await visit(page, '/horeca/');
     const combo = page.getByRole('combobox');
     await combo.focus(); await combo.press('ArrowDown'); await combo.press('ArrowDown');
     assert.equal(await page.getByText('Meest gekozen', { exact: true }).isVisible(), true);

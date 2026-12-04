@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { CHIP_REPAIR_PRICE_LABEL, SLIJPMAAT_INFO } from '../data/siteData';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { HeroVideo } from '../components/HeroVideo';
 import { ResultatenSlider } from '../components/ResultatenSlider';
 import { ZakelijkFormulier } from '../components/ZakelijkFormulier';
 import { TrustBar } from '../components/TrustBar';
+import { HorecaContactWidget } from '../components/HorecaContactWidget';
 import { createWhatsAppUrl } from '../utils/contact';
 import {
   ArrowRight,
@@ -18,7 +19,8 @@ import {
 } from 'lucide-react';
 
 export const HorecaPage: React.FC = () => {
-  const whatsappUrl = createWhatsAppUrl('Hoi Slijpmaat, ik zou graag in contact willen komen voor een zakelijke aanvraag.');
+  const whatsappUrl = createWhatsAppUrl('Hoi Slijpmaat, ik wil graag overleggen over het slijpen van onze horecamessen.');
+  const quoteSectionRef = useRef<HTMLElement>(null);
 
   const businessBasePrices = [
     SLIJPMAAT_INFO.prices.small,
@@ -87,8 +89,8 @@ export const HorecaPage: React.FC = () => {
       answer: 'Binnen Utrecht kunnen we een haal- en brengmoment afstemmen op jullie service. Kom je van buiten Utrecht, dan kun je de messen op afspraak in Utrecht brengen en ophalen. We spreken de planning altijd vooraf duidelijk af.',
     },
     {
-      question: 'Hoe werken de zakelijke prijs en betaling?',
-      answer: 'Zakelijk slijpen is maatwerk. Vooraf stemmen we aantallen, planning, prijs en betaalwijze duidelijk af. Eventuele factuurgegevens bevestigen we voordat we starten.',
+      question: 'Hoe spreken we de horecaprijs en betaling af?',
+      answer: 'Vooraf stemmen we aantallen, planning, prijs en betaalwijze met je af. Eventuele factuurgegevens bevestigen we voordat we starten.',
     },
     {
       question: 'Waarom slijpen jullie op Japanse slijpstenen i.p.v. een snelle bandslijper?',
@@ -239,7 +241,7 @@ export const HorecaPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <section ref={quoteSectionRef} className="peer px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <div className="mb-8 text-left sm:mb-12">
             <h2 id="zakelijk-formulier" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} tabIndex={-1} className="scroll-mt-28 font-heading text-3xl font-bold text-[#3B7F4B] focus:outline-none sm:scroll-mt-32 sm:text-4xl">Vraag een offerte aan voor het slijpen van koksmessen</h2>
@@ -419,6 +421,7 @@ export const HorecaPage: React.FC = () => {
       </section>
 
       <OrganicSectionDivider fromColor="#E87B5B" middleColor="#F9E4DE" toColor="#FFFFFF" variant="calm" mirror />
+      <HorecaContactWidget whatsappUrl={whatsappUrl} protectedSectionRef={quoteSectionRef} />
     </div>
   );
 };

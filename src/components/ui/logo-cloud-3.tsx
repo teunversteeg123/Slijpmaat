@@ -46,7 +46,7 @@ export function LogoCloud() {
   return (
     <section id="merken" aria-labelledby="merken-titel" className="bg-[#F7F4EC] pb-12 pt-4 sm:pb-16 sm:pt-6">
       <h2 id="merken-titel" className="px-4 text-center font-heading text-2xl font-bold text-[#3B7F4B] sm:text-3xl">
-        Merken die wij slijpen
+        Merken die wij onder andere slijpen
       </h2>
       <div className="logo-cloud relative mt-6 sm:mt-8" data-paused={!inView} data-manual={manual}>
         <div

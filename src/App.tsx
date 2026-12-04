@@ -158,9 +158,15 @@ export default function App({ initialPath }: AppProps) {
   useEffect(() => {
     const syncLocation = () => {
       const hash = window.location.hash.replace('#', '');
-      const route = getRouteByPath(window.location.pathname);
-      if ((hash === 'calculator' && route?.pageId === 'particulieren') ||
-          (hash === 'zakelijk-formulier' && route?.pageId === 'horeca')) {
+      let pathname = window.location.pathname;
+      if (pathname === '/zakelijk' || pathname === '/zakelijk/') {
+        pathname = PAGE_PATHS.horeca;
+        window.history.replaceState(null, '', `${pathname}${window.location.search}${window.location.hash}`);
+      }
+      const route = getRouteByPath(pathname);
+      if ((route?.pageId === 'particulieren' && (hash === 'calculator' || hash === 'japanse-messen')) ||
+          (hash === 'zakelijk-formulier' && route?.pageId === 'horeca') ||
+          (route?.pageId === 'ophalen-bezorgen' && (hash === 'postcodecheck' || hash === 'langskomen-van-buiten-utrecht'))) {
         setCurrentPage(route.pageId);
         window.requestAnimationFrame(() => scrollToSectionWhenReady(hash));
         return;
@@ -231,7 +237,7 @@ export default function App({ initialPath }: AppProps) {
       case 'werkwijze':
         return <WerkwijzePage onNavigate={handleNavigate} />;
       case 'ophalen-bezorgen':
-        return <ServicegebiedPage onNavigate={handleNavigate} />;
+        return <ServicegebiedPage />;
       case 'blogs':
         return <KennisbankPage onNavigate={handleNavigate} />;
       case 'blog-hoe-slijp-je-een-mes':

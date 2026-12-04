@@ -108,7 +108,7 @@ export const ZakelijkFormulier: React.FC = () => {
     const messageLines = [
       'Hoi Teun en Mike (Slijpmaat),',
       '',
-      'Wij willen graag een zakelijke aanvraag en offerte voor onze messen:',
+      'Wij willen graag een offerte voor het slijpen van onze horecamessen:',
       '',
       `• Restaurant / zaak: ${restaurantName.trim()}`,
       `• Contactpersoon: ${contactPerson.trim()}`,
@@ -145,7 +145,7 @@ export const ZakelijkFormulier: React.FC = () => {
       window.open(createWhatsAppUrl(messageLines.join('\n')), '_blank', 'noopener,noreferrer');
       return;
     }
-    const subject = encodeURIComponent(`Zakelijke aanvraag Slijpmaat - ${restaurantName.trim()}`);
+    const subject = encodeURIComponent(`Horecaofferte Slijpmaat - ${restaurantName.trim()}`);
     const body = encodeURIComponent(messageLines.join('\n'));
     window.location.href = `mailto:${SLIJPMAAT_INFO.email}?subject=${subject}&body=${body}`;
   };
@@ -278,7 +278,7 @@ export const ZakelijkFormulier: React.FC = () => {
         <aside className="lg:sticky lg:top-24 lg:col-span-5" aria-labelledby="business-summary-heading">
           <div className="overflow-hidden rounded-[1.75rem] border border-[#d9e1d7] bg-[#FAFAF8] p-4 shadow-sm sm:p-6 lg:p-7">
             <div className="flex items-center justify-between gap-3 border-b border-[#d9e1d7] pb-3">
-              <h3 id="business-summary-heading" className="font-heading text-xl font-bold text-[#3B7F4B]">Jouw zakelijke aanvraag</h3>
+              <h3 id="business-summary-heading" className="font-heading text-xl font-bold text-[#3B7F4B]">Jullie horeca-aanvraag</h3>
               <span className="shrink-0 rounded-full bg-[#E8EFE8] px-2.5 py-1 text-xs font-bold text-[#3B7F4B]">{selectedEstimate || 'Aantal kiezen'}</span>
             </div>
             <div className="space-y-2 border-b border-[#d9e1d7] py-4 text-xs sm:text-sm">
@@ -290,7 +290,7 @@ export const ZakelijkFormulier: React.FC = () => {
             </div>
             <div className="mt-4 rounded-2xl border border-[#d9e1d7] bg-white p-4">
               <div className="flex items-center justify-between gap-3">
-                <span className="text-xs font-semibold text-[#657068]">Zakelijke offerte</span>
+                <span className="text-xs font-semibold text-[#657068]">Horecaofferte</span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#E8EFE8] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#3B7F4B]"><ReceiptText className="h-3.5 w-3.5" aria-hidden="true" />incl. btw</span>
               </div>
               <strong className="mt-1 block font-heading text-3xl font-bold text-[#3B7F4B]">Prijs op maat</strong>

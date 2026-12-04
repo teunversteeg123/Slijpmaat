@@ -31,7 +31,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
         <div className="site-hero-grid relative z-10 mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-20">
           <div className="site-hero-copy max-w-2xl">
             <h1 className="site-hero-title font-heading text-4xl font-bold leading-[1.05] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-6xl">
-              Alles wat je wilt weten over Slijpmaat.
+              Veelgestelde vragen over messen slijpen
             </h1>
             <p className="site-hero-description mt-5 text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
               Van veilig verpakken tot ophalen, soorten messen en het slijpproces zelf. Hieronder vind je alle antwoorden overzichtelijk bij elkaar.

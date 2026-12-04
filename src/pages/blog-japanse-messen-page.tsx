@@ -130,8 +130,8 @@ export const BlogJapanseMessenPage = () => (
           <p className="mt-3">
             Wil je voor je restaurant <a href={`${PAGE_PATHS.horeca}#zakelijk-formulier`} className={articleLink}>Japanse koksmessen laten slijpen</a>? Geef via het horecaformulier door om welke messen het gaat en wanneer je ze weer nodig hebt.
           </p>
-          <a href={PAGE_PATHS.particulieren} className="mt-5 inline-flex min-h-11 items-center rounded-full bg-[#244A30] px-5 py-2 font-semibold text-white hover:bg-[#203728] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#244A30]">
-            Bekijk de slijpservice
+          <a href={`${PAGE_PATHS.particulieren}#japanse-messen`} className="mt-5 inline-flex min-h-11 items-center rounded-full bg-[#244A30] px-5 py-2 font-semibold text-white hover:bg-[#203728] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#244A30]">
+            Bekijk de slijpservice voor Japanse messen
           </a>
         </section>
       </div>

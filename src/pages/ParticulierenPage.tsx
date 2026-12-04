@@ -6,6 +6,7 @@ import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { TrustBar } from '../components/TrustBar';
 import { createWhatsAppUrl } from '../utils/contact';
 import { HeroVideo } from '../components/HeroVideo';
+import { PAGE_PATHS } from '../seo';
 
 export const ParticulierenPage: React.FC = () => {
   const whatsappUrl = createWhatsAppUrl('Hoi Teun en Mike, ik wil graag mijn messen laten slijpen!');
@@ -98,10 +99,10 @@ export const ParticulierenPage: React.FC = () => {
           {/* Left: Copy & CTAs */}
           <div className="site-hero-copy order-1 px-4 sm:px-6 lg:order-1 lg:max-w-2xl lg:px-0">
             <h1 className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-5xl xl:text-6xl">
-              Je messen weer scherp. Zonder gedoe.
+              Laat je keukenmessen slijpen
             </h1>
             <p className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
-              Wij halen je messen thuis op in Utrecht, slijpen ze zorgvuldig met de hand op Japanse slijpstenen en brengen ze weer vlijmscherp terug.
+              Je messen weer scherp. Zonder gedoe. We halen je keukenmessen op binnen ons Utrechtse bezorggebied, slijpen ze met de hand op Japanse slijpstenen en brengen ze scherp terug. Zelf langsbrengen kan op afspraak.
             </p>
 
             <div className="site-hero-actions mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
@@ -196,6 +197,17 @@ export const ParticulierenPage: React.FC = () => {
           <div className="sm:rounded-[2.5rem] sm:border sm:border-[#d9e1d7] sm:bg-white sm:p-8 sm:shadow-sm lg:p-10">
             <ParticulierenCalculator />
           </div>
+
+          <section aria-labelledby="japanse-messen" className="mt-8 rounded-[2rem] border border-[#d9e1d7] bg-[#E8EFE8] p-5 sm:mt-10 sm:p-8">
+            <h2 id="japanse-messen" className="scroll-mt-28 font-heading text-2xl font-bold text-[#3B7F4B] sm:text-3xl">Japanse messen laten slijpen in Utrecht</h2>
+            <p className="mt-3 max-w-3xl text-base leading-7 text-[#657068]">
+              Ook voor een gladde santoku, gyuto of nakiri kun je bij ons terecht. Heb je een enkelzijdig mes of zie je schade aan de snede? Stuur vooraf een foto via WhatsApp, dan bekijken we wat mogelijk is.
+            </p>
+            <a href={PAGE_PATHS['blog-japanse-messen']} className="mt-4 inline-flex min-h-11 items-center gap-2 font-bold text-[#244A30] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#3B7F4B]">
+              Lees de gids over Japanse messen
+              <UIcon name="arrow-small-right" aria-hidden="true" />
+            </a>
+          </section>
         </div>
       </section>
 

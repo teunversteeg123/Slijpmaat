@@ -4,15 +4,15 @@ import { createDistServer } from './serve-dist.mjs';
 
 const routes = [
   ['/', true, 'Jouw messenslijper in Utrecht'],
-  ['/particulier/', true, 'Je messen weer scherp. Zonder gedoe.'],
-  ['/zakelijk/', true, 'Koksmessen laten slijpen voor horeca'],
+  ['/particulier/', true, 'Laat je keukenmessen slijpen'],
+  ['/horeca/', true, 'Koksmessen laten slijpen voor horeca'],
   ['/werkwijze/', true, 'Ieder mes met de hand geslepen.'],
-  ['/servicegebied/', true, 'Ophalen, bezorgen &amp; langsbrengen.'],
+  ['/servicegebied/', true, 'Messen ophalen en bezorgen in Utrecht'],
   ['/blogs/', true, 'Blogs over messen slijpen en onderhoud'],
   ['/blogs/hoe-slijp-je-een-mes/', true, 'Hoe slijp je een keukenmes op een slijpsteen?'],
   ['/blogs/japanse-messen/', true, 'Japanse messen: soorten, staal en slijpen'],
   ['/over-ons/', true, 'De twee maten achter Slijpmaat'],
-  ['/veelgestelde-vragen/', true, 'Alles wat je wilt weten over Slijpmaat.'],
+  ['/veelgestelde-vragen/', true, 'Veelgestelde vragen over messen slijpen'],
   ['/algemene-voorwaarden/', false, 'Algemene voorwaarden Slijpmaat'],
   ['/privacyverklaring/', false, 'Privacyverklaring Slijpmaat'],
 ];
@@ -72,7 +72,7 @@ try {
     const rootText = decodeHtml(rootHtml);
     if (!rootText.includes('KvK: 42198662')) throw new Error(`${pathname}: KvK-nummer ontbreekt`);
     if (rootHtml.includes('href="/diensten/')) throw new Error(`${pathname}: link naar verwijderde dienstpagina`);
-    if (pathname === '/' && (title !== 'Messen slijpen Utrecht | Slijpmaat.nl' || description !== 'Messen laten slijpen in Utrecht? Slijpmaat slijpt met de hand voor particulieren en horeca. Wij halen je messen op en bezorgen ze vaak binnen 2 dagen terug.')) {
+    if (pathname === '/' && (title !== 'Messen slijpen in Utrecht | Slijpmaat' || description !== 'Messen laten slijpen in Utrecht? Slijpmaat slijpt met de hand voor particulieren en horeca. Wij halen je messen op en bezorgen ze vaak binnen 2 dagen terug.')) {
       throw new Error('Homepage gebruikt niet de bevestigde SEO-titel en metabeschrijving');
     }
     const jsonLd = match(html, /<script id="route-jsonld" type="application\/ld\+json">(.*?)<\/script>/s, 'JSON-LD', pathname);
@@ -121,7 +121,7 @@ try {
       }
       if (pathname === '/blogs/hoe-slijp-je-een-mes/') {
         const serviceSection = match(rootHtml, /<section id="wanneer-uitbesteden"[^>]*>(.*?)<\/section>/s, 'uitbesteden-sectie', pathname);
-        if (!serviceSection.includes('href="/zakelijk/"')) throw new Error(`${pathname}: zakelijke link in uitbesteden-sectie ontbreekt`);
+        if (!serviceSection.includes('href="/horeca/"')) throw new Error(`${pathname}: horecalink in uitbesteden-sectie ontbreekt`);
       }
     } else if (articleSchema) {
       throw new Error(`${pathname}: onverwacht BlogPosting-schema`);
@@ -160,6 +160,11 @@ try {
   if (JSON.stringify(sitemapUrls) !== JSON.stringify(expectedUrls)) throw new Error('Sitemap bevat niet exact de indexeerbare canonieke routes');
 
   const redirects = await readFile(new URL('../dist/_redirects', import.meta.url), 'utf8');
+  for (const pathname of ['/zakelijk', '/zakelijk/']) {
+    const response = await fetch(`${baseUrl}${pathname}`, { redirect: 'manual' });
+    if (response.status !== 301 || response.headers.get('location') !== '/horeca/') throw new Error(`${pathname}: permanente redirect naar /horeca/ ontbreekt`);
+    if (internalHrefs.has(pathname)) throw new Error(`${pathname}: verouderde horecalink gevonden`);
+  }
   for (const slug of ['keukenmessen-slijpen', 'japanse-messen-slijpen', 'chips-herstellen', 'wat-slijpen-we']) {
     for (const suffix of ['', '/']) {
       const pathname = `/diensten/${slug}${suffix}`;
