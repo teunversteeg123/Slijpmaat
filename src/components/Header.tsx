@@ -12,6 +12,10 @@ interface HeaderProps {
   onLanguageChange: (language: Language) => void;
 }
 
+const closeDesktopMenus = () => {
+  document.querySelectorAll<HTMLDetailsElement>('[data-header-menu][open]').forEach((menu) => { menu.open = false; });
+};
+
 export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onLanguageChange }) => {
   const { language, paths, t } = useTranslation();
   const otherLanguage = language === 'nl' ? 'en' : 'nl';
@@ -63,6 +67,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onLangu
 
       if (delta > 0 && currentScrollY > 70) {
         // Scrolling down -> hide header
+        closeDesktopMenus();
         setIsVisible(false);
       } else if (delta < 0) {
         // Scrolling up -> show header
@@ -119,7 +124,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onLangu
     setMobilePrijzenOpen(false);
     setMobilePlanOpen(false);
     setIsVisible(true);
-    document.querySelectorAll<HTMLDetailsElement>('[data-header-menu]').forEach((menu) => menu.removeAttribute('open'));
+    closeDesktopMenus();
   };
 
   const handleLinkClick = (pageId: PageId, sectionId?: string) => {
