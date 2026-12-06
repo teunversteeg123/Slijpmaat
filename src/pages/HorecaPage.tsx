@@ -257,18 +257,15 @@ export const HorecaPage: React.FC = () => {
 
       {/* 4. HET BESTELFORMULIER (ZAKELIJK FORMULIER) */}
       {/* 5. RESULTATEN SLIDER (Volledige breedte over de pagina) */}
-      <section aria-labelledby="horeca-slijpresultaten" className="relative w-full overflow-hidden bg-[#FAFAF8] pb-8 pt-4 sm:pb-14 sm:pt-6">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section aria-labelledby={language === 'nl' ? 'horeca-slijpresultaten' : undefined} className="relative w-full overflow-hidden bg-[#FAFAF8] pb-8 pt-4 sm:pb-14 sm:pt-6">
+        {language === 'nl' && <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <h2 id="horeca-slijpresultaten" className="font-heading text-2xl font-bold text-[#3B7F4B] sm:text-3xl">
-            {t('Koksmessen na een slijpbeurt', 'Chef’s knives after sharpening')}
+            Koksmessen na een slijpbeurt
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#657068] sm:text-base">
-            {t(
-              'Bekijk het resultaat van handmatig messenslijpen. Van westerse koksmessen tot Japanse santoku’s, ook voor restaurants en andere horecakeukens.',
-              'See what hand sharpening looks like, from Western chef’s knives to Japanese santoku knives. We sharpen for restaurants and other professional kitchens.',
-            )}
+            Bekijk het resultaat van handmatig messenslijpen. Van westerse koksmessen tot Japanse santoku’s, ook voor restaurants en andere horecakeukens.
           </p>
-        </div>
+        </div>}
         <ResultatenSlider />
       </section>
 
