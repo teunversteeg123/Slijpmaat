@@ -1,7 +1,7 @@
 import { renderToPipeableStream } from 'react-dom/server';
 import { PassThrough } from 'node:stream';
 import App from './App';
-import { getRouteByPath, INDEXABLE_ROUTES, jsonLdString, NOT_FOUND_SEO, PRERENDER_PATHS } from './seo';
+import { getLanguageAlternates, getLanguageByPath, getNotFoundSeo, getRouteByPath, INDEXABLE_ROUTES, jsonLdString, PRERENDER_PATHS } from './seo';
 
 export const prerenderPaths = PRERENDER_PATHS;
 export const indexablePaths = INDEXABLE_ROUTES.map((route) => route.path);
@@ -20,5 +20,13 @@ export const renderRoute = async (pathname: string) => {
       onError(error) { reject(error); },
     });
   });
-  return { appHtml, metadata: getRouteByPath(pathname) ?? NOT_FOUND_SEO, jsonLd: jsonLdString(pathname) };
+  const route = getRouteByPath(pathname);
+  const language = getLanguageByPath(pathname);
+  return {
+    appHtml,
+    language,
+    alternates: getLanguageAlternates(route?.pageId ?? null),
+    metadata: route ?? getNotFoundSeo(language),
+    jsonLd: jsonLdString(pathname),
+  };
 };

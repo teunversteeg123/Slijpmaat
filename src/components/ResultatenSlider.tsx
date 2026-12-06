@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useMemo } from 'react';
+import { useTranslation } from '../context/language';
 import PolaroidLineCarousel, { type Slide } from './ui/polaroid-line-carousel';
 
 interface ResultatenSliderProps {
@@ -7,129 +8,141 @@ interface ResultatenSliderProps {
   height?: number | string;
 }
 
-const DEFAULT_RESULT_SLIDES: Slide[] = [
+type LocalisedSlide = Omit<Slide, 'alt' | 'title'> & {
+  alt: readonly [string, string];
+  title: readonly [string, string];
+};
+
+const DEFAULT_RESULT_SLIDES: LocalisedSlide[] = [
   {
     image: '/assets/resultaten/slider/dun-japans-mes-houten-handvat.webp',
     thumbnail: '/assets/resultaten/slider/dun-japans-mes-houten-handvat-thumb.webp',
-    alt: 'Dun Japans mes met houten handvat op een houten snijplank',
-    title: 'Dun Japans mes',
+    alt: ['Dun Japans mes met houten handvat op een houten snijplank', 'Thin Japanese knife with a wooden handle on a wooden chopping board'],
+    title: ['Dun Japans mes', 'Thin Japanese knife'],
   },
   {
     image: '/assets/resultaten/slider/japans-koksmes-blauw-handvat.webp',
     thumbnail: '/assets/resultaten/slider/japans-koksmes-blauw-handvat-thumb.webp',
-    alt: 'Japans koksmes met blauw houten handvat op een houten snijplank',
-    title: 'Japans koksmes met blauw handvat',
+    alt: ['Japans koksmes met blauw houten handvat op een houten snijplank', 'Japanese chef’s knife with a blue wooden handle on a wooden chopping board'],
+    title: ['Japans koksmes met blauw handvat', 'Japanese chef’s knife with a blue handle'],
   },
   {
     image: '/assets/resultaten/slider/japans-koksmes-rood-handvat.webp',
     thumbnail: '/assets/resultaten/slider/japans-koksmes-rood-handvat-thumb.webp',
-    alt: 'Japans koksmes met rood houten handvat op een houten snijplank',
-    title: 'Japans koksmes met rood handvat',
+    alt: ['Japans koksmes met rood houten handvat op een houten snijplank', 'Japanese chef’s knife with a red wooden handle on a wooden chopping board'],
+    title: ['Japans koksmes met rood handvat', 'Japanese chef’s knife with a red handle'],
   },
   {
     image: '/assets/resultaten/slider/japans-hakmes-houten-handvat.webp',
     thumbnail: '/assets/resultaten/slider/japans-hakmes-houten-handvat-thumb.webp',
-    alt: 'Japans hakmes met houten handvat op een houten snijplank',
-    title: 'Japans hakmes',
+    alt: ['Japans hakmes met houten handvat op een houten snijplank', 'Japanese cleaver with a wooden handle on a wooden chopping board'],
+    title: ['Japans hakmes', 'Japanese cleaver'],
   },
   {
     image: '/assets/resultaten/slider/japans-santokumes.webp',
     thumbnail: '/assets/resultaten/slider/japans-santokumes-thumb.webp',
-    alt: 'Japans santokumes met donker handvat op een houten snijplank',
-    title: 'Japans santokumes',
+    alt: ['Japans santokumes met donker handvat op een houten snijplank', 'Japanese santoku with a dark handle on a wooden chopping board'],
+    title: ['Japans santokumes', 'Japanese santoku'],
   },
   {
     image: '/assets/resultaten/slider/global-koksmes.webp',
     thumbnail: '/assets/resultaten/slider/global-koksmes-thumb.webp',
-    alt: 'Global koksmes op een houten snijplank',
-    title: 'Global koksmes',
+    alt: ['Global koksmes op een houten snijplank', 'Global chef’s knife on a wooden chopping board'],
+    title: ['Global koksmes', 'Global chef’s knife'],
   },
   {
     image: '/assets/resultaten/slider/global-mes-lang-lemmet.webp',
     thumbnail: '/assets/resultaten/slider/global-mes-lang-lemmet-thumb.webp',
-    alt: 'Global keukenmes met lang lemmet op een houten snijplank',
-    title: 'Global mes met lang lemmet',
+    alt: ['Global keukenmes met lang lemmet op een houten snijplank', 'Long-bladed Global kitchen knife on a wooden chopping board'],
+    title: ['Global mes met lang lemmet', 'Long-bladed Global knife'],
   },
   {
     image: '/assets/resultaten/slider/herman-keukenmes.webp',
     thumbnail: '/assets/resultaten/slider/herman-keukenmes-thumb.webp',
-    alt: 'Herman keukenmes met zwart handvat op een houten snijplank',
-    title: 'Herman keukenmes',
+    alt: ['Herman keukenmes met zwart handvat op een houten snijplank', 'Herman kitchen knife with a black handle on a wooden chopping board'],
+    title: ['Herman keukenmes', 'Herman kitchen knife'],
   },
   {
     image: '/assets/resultaten/slider/global-breed-keukenmes.webp',
     thumbnail: '/assets/resultaten/slider/global-breed-keukenmes-thumb.webp',
-    alt: 'Global keukenmes met breed lemmet op een houten snijplank',
-    title: 'Global mes met breed lemmet',
+    alt: ['Global keukenmes met breed lemmet op een houten snijplank', 'Wide-bladed Global kitchen knife on a wooden chopping board'],
+    title: ['Global mes met breed lemmet', 'Wide-bladed Global knife'],
   },
   {
     image: '/assets/resultaten/slider/cuisinart-koksmes.webp',
     thumbnail: '/assets/resultaten/slider/cuisinart-koksmes-thumb.webp',
-    alt: 'Cuisinart-koksmes met zwart handvat op een houten snijplank',
-    title: 'Cuisinart-koksmes',
+    alt: ['Cuisinart-koksmes met zwart handvat op een houten snijplank', 'Cuisinart chef’s knife with a black handle on a wooden chopping board'],
+    title: ['Cuisinart-koksmes', 'Cuisinart chef’s knife'],
   },
   {
     image: '/assets/resultaten/slider/satake-mes-breed-lemmet.webp',
     thumbnail: '/assets/resultaten/slider/satake-mes-breed-lemmet-thumb.webp',
-    alt: 'Satake-mes met breed lemmet en licht houten handvat op een snijplank',
-    title: 'Satake-mes met breed lemmet',
+    alt: ['Satake-mes met breed lemmet en licht houten handvat op een snijplank', 'Wide-bladed Satake knife with a light wooden handle on a chopping board'],
+    title: ['Satake-mes met breed lemmet', 'Wide-bladed Satake knife'],
   },
   {
     image: '/assets/resultaten/slider/groentemes-recht-lemmet.webp',
     thumbnail: '/assets/resultaten/slider/groentemes-recht-lemmet-thumb.webp',
-    alt: 'Groentemes met rechthoekig lemmet en licht houten handvat op een snijplank',
-    title: 'Groentemes met recht lemmet',
+    alt: ['Groentemes met rechthoekig lemmet en licht houten handvat op een snijplank', 'Vegetable knife with a rectangular blade and light wooden handle on a chopping board'],
+    title: ['Groentemes met recht lemmet', 'Straight-bladed vegetable knife'],
   },
   {
     image: '/assets/resultaten/slider/herman-mes-smal-lemmet.webp',
     thumbnail: '/assets/resultaten/slider/herman-mes-smal-lemmet-thumb.webp',
-    alt: 'Herman-keukenmes met smal lemmet en zwart handvat op een houten snijplank',
-    title: 'Herman-mes met smal lemmet',
+    alt: ['Herman-keukenmes met smal lemmet en zwart handvat op een houten snijplank', 'Narrow-bladed Herman kitchen knife with a black handle on a wooden chopping board'],
+    title: ['Herman-mes met smal lemmet', 'Narrow-bladed Herman knife'],
   },
   {
     image: '/assets/resultaten/slider/satake-mes-smal-lemmet.webp',
     thumbnail: '/assets/resultaten/slider/satake-mes-smal-lemmet-thumb.webp',
-    alt: 'Satake-mes met smal lemmet en licht houten handvat op een snijplank',
-    title: 'Satake-mes met smal lemmet',
+    alt: ['Satake-mes met smal lemmet en licht houten handvat op een snijplank', 'Narrow-bladed Satake knife with a light wooden handle on a chopping board'],
+    title: ['Satake-mes met smal lemmet', 'Narrow-bladed Satake knife'],
   },
   {
     image: '/assets/resultaten/slider/koksmes-met-stalen-krop.webp',
     thumbnail: '/assets/resultaten/slider/koksmes-met-stalen-krop-thumb.webp',
-    alt: 'Koksmes met stalen krop en drie klinknagels in het zwarte handvat op een houten snijplank',
-    title: 'Koksmes met stalen krop',
+    alt: ['Koksmes met stalen krop en drie klinknagels in het zwarte handvat op een houten snijplank', 'Chef’s knife with a steel bolster and three rivets in the black handle on a wooden chopping board'],
+    title: ['Koksmes met stalen krop', 'Chef’s knife with a steel bolster'],
   },
   {
     image: '/assets/resultaten/slider/wusthof-classic-koksmes.webp',
     thumbnail: '/assets/resultaten/slider/wusthof-classic-koksmes-thumb.webp',
-    alt: 'Wüsthof Classic-koksmes met zwart handvat op een houten snijplank',
-    title: 'Wüsthof Classic-koksmes',
+    alt: ['Wüsthof Classic-koksmes met zwart handvat op een houten snijplank', 'Wüsthof Classic chef’s knife with a black handle on a wooden chopping board'],
+    title: ['Wüsthof Classic-koksmes', 'Wüsthof Classic chef’s knife'],
   },
   {
     image: '/assets/resultaten/06-snede-bijl.webp',
     thumbnail: '/assets/resultaten/06-snede-bijl-thumb.webp',
-    alt: 'Close-up van de geslepen snede langs het blad van een bijl',
-    title: 'Geslepen bijlsnede',
+    alt: ['Close-up van de geslepen snede langs het blad van een bijl', 'Close-up of the sharpened cutting edge of an axe'],
+    title: ['Geslepen bijlsnede', 'Sharpened axe edge'],
   },
   {
     image: '/assets/resultaten/07-mes-met-slijpmaat-sticker.webp',
     thumbnail: '/assets/resultaten/07-mes-met-slijpmaat-sticker-thumb.webp',
-    alt: 'Hakmes met een Slijpmaat-sticker voor een groene achtergrond',
-    title: 'Hakmes met Slijpmaat-sticker',
+    alt: ['Hakmes met een Slijpmaat-sticker voor een groene achtergrond', 'Cleaver with a Slijpmaat sticker against a green background'],
+    title: ['Hakmes met Slijpmaat-sticker', 'Cleaver with a Slijpmaat sticker'],
   },
 ];
 
 export const ResultatenSlider: React.FC<ResultatenSliderProps> = ({
-  slides = DEFAULT_RESULT_SLIDES,
+  slides,
   className = '',
   height = 'clamp(430px, 48vw, 480px)',
 }) => {
+  const { t } = useTranslation();
+  const defaultSlides = useMemo(() => DEFAULT_RESULT_SLIDES.map(({ alt, title, ...slide }) => ({
+    ...slide,
+    alt: t(...alt),
+    title: t(...title),
+  })), [t]);
+
   return (
     <div
       className={`relative w-full overflow-hidden ${className}`}
-      aria-label="Resultaatfoto's van Slijpmaat"
+      aria-label={t("Resultaatfoto's van Slijpmaat", 'Slijpmaat sharpening result photos')}
     >
       <PolaroidLineCarousel
-        slides={slides}
+        slides={slides ?? defaultSlides}
         height={height}
         cardWidth={260}
         sag={36}

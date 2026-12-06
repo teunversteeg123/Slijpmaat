@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { UIcon } from './ui/UIcon';
 import { FAQS } from '../data/siteData';
+import { EN_FAQS } from '../data/site-data-en';
+import { useTranslation } from '../context/language';
 
 interface SlijpmaatFaqSectionProps {
   className?: string;
@@ -11,6 +13,8 @@ export const SlijpmaatFaqSection: React.FC<SlijpmaatFaqSectionProps> = ({
   className = '',
   defaultOpenIndex = 0,
 }) => {
+  const { t, language } = useTranslation();
+  const faqs = language === 'en' ? EN_FAQS : FAQS;
   const [openIndices, setOpenIndices] = useState<number[]>([defaultOpenIndex]);
 
   const toggleItem = (index: number) => {
@@ -18,10 +22,11 @@ export const SlijpmaatFaqSection: React.FC<SlijpmaatFaqSectionProps> = ({
   };
 
   return (
-    <section className={`border-y border-[#d9e1d7] ${className}`} aria-label="Veelgestelde vragen">
-      {FAQS.map((faq, index) => {
+    <section className={`border-y border-[#d9e1d7] ${className}`} aria-label={t('Veelgestelde vragen', 'Frequently asked questions')}>
+      {faqs.map((faq, index) => {
         const isOpen = openIndices.includes(index);
         const hasList = Boolean(faq.items?.length);
+        const advice = faq.a.split('\n\n').slice(1).join('\n\n');
 
         return (
           <article key={faq.q} className="border-b border-[#d9e1d7] last:border-b-0">
@@ -54,8 +59,7 @@ export const SlijpmaatFaqSection: React.FC<SlijpmaatFaqSectionProps> = ({
                     <ul className="grid gap-2 pl-5 sm:grid-cols-2">
                       {faq.items?.map((item) => <li key={item} className="list-disc pl-1">{item}</li>)}
                     </ul>
-                    {faq.a.includes('Vul in het bestelformulier') && <p>Vul in het bestelformulier je postcode in om de bezorgprijs te bekijken. Vanaf €35 bestelwaarde komen we binnen Utrecht gratis langs. Voor de buitenring, waaronder Kanaleneiland en Leidsche Rijn, is het tarief onder €35 precies €7,25.</p>}
-                    {faq.a.includes('Stuur vooraf je postcode') && <p>Stuur vooraf je postcode en het aantal messen via WhatsApp. We bevestigen dan of vervoer mogelijk is en wat het kost. Zelf brengen en later ophalen in Utrecht kan altijd op afspraak.</p>}
+                    {advice && <p>{advice}</p>}
                   </div>
                 ) : <p>{faq.a}</p>}
               </div>

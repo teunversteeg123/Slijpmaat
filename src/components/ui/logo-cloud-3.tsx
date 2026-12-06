@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useTranslation } from '../../context/language';
 
 const logos = [
   { name: 'Wüsthof', file: 'wusthof.svg', width: 210, height: 72 },
@@ -12,6 +13,7 @@ const logos = [
 
 /** The supplied logo-cloud layout, with measured CSS looping and local brand assets. */
 export function LogoCloud() {
+  const { t } = useTranslation();
   const viewportRef = useRef<HTMLDivElement>(null);
   const groupRef = useRef<HTMLUListElement>(null);
   const [loop, setLoop] = useState({ distance: 0, copies: 2 });
@@ -46,20 +48,20 @@ export function LogoCloud() {
   return (
     <section id="merken" aria-labelledby="merken-titel" className="bg-[#F7F4EC] pb-12 pt-4 sm:pb-16 sm:pt-6">
       <h2 id="merken-titel" className="px-4 text-center font-heading text-2xl font-bold text-[#3B7F4B] sm:text-3xl">
-        Merken die wij onder andere slijpen
+        {t('Merken die wij onder andere slijpen', 'Some of the brands we sharpen')}
       </h2>
       <div className="logo-cloud relative mt-6 sm:mt-8" data-paused={!inView} data-manual={manual}>
         <div
           ref={viewportRef}
           className="logo-cloud-viewport"
           role="region"
-          aria-label="Westerse en Japanse messenmerken"
+          aria-label={t('Westerse en Japanse messenmerken', 'Western and Japanese knife brands')}
           aria-describedby="merken-uitleg"
           tabIndex={0}
           onFocus={readManually}
           onPointerDown={readManually}
         >
-          <p id="merken-uitleg" className="sr-only">Scroll horizontaal om alle merken te bekijken. Bij aanraken of toetsenbordfocus stopt de beweging.</p>
+          <p id="merken-uitleg" className="sr-only">{t('Scroll horizontaal om alle merken te bekijken. Bij aanraken of toetsenbordfocus stopt de beweging.', 'Scroll sideways to see every brand. The motion pauses on touch or keyboard focus.')}</p>
           <div className="logo-cloud-track" style={{ '--logo-distance': `${loop.distance}px`, '--logo-duration': `${Math.max(50, loop.distance / 30)}s` } as CSSProperties}>
             {Array.from({ length: loop.copies }, (_, copy) => (
               <ul key={copy} ref={copy === 0 ? groupRef : undefined} className="logo-cloud-group" aria-hidden={copy > 0 || undefined} inert={copy > 0 || undefined}>

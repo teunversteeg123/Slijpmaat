@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { UIcon } from './ui/UIcon';
 import { GoogleIcon, GOOGLE_REVIEWS } from './GoogleReviewsSection';
 import { ReviewStars } from './ReviewStars';
+import { useTranslation } from '../context/language';
 
 const FEATURED_REVIEW_NAMES = [
   'Jodocus van Lodensteinstraat',
@@ -20,6 +21,7 @@ const QUOTE_COUNT = FEATURED_QUOTES.length;
 const LOOPED_QUOTES = [...FEATURED_QUOTES, ...FEATURED_QUOTES, ...FEATURED_QUOTES];
 
 export const UtrechtQuotesSection: React.FC = () => {
+  const { t, language } = useTranslation();
   const [quoteIndex, setQuoteIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
   const physicalIndexRef = useRef(QUOTE_COUNT);
@@ -115,8 +117,9 @@ export const UtrechtQuotesSection: React.FC = () => {
       <div className="relative mx-auto max-w-6xl">
         <div className="mb-8 text-center sm:mb-12">
           <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">
-            Quotes uit de Utrechtse keukens
+            {t('Quotes uit de Utrechtse keukens', 'From Utrecht kitchens')}
           </h2>
+          {language === 'en' && <p className="mt-2 text-sm text-white">Reviews appear in their original language.</p>}
         </div>
 
         <div className="relative mx-auto w-full overflow-hidden">
@@ -126,7 +129,7 @@ export const UtrechtQuotesSection: React.FC = () => {
             ref={trackRef}
             onScroll={handleQuoteScroll}
             role="region"
-            aria-label="Korte citaten uit Google-reviews"
+            aria-label={t('Korte citaten uit Google-reviews', 'Excerpts from Google reviews')}
             className="flex gap-4 sm:gap-6 overflow-x-auto overscroll-x-contain py-4 px-3 sm:px-8 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {LOOPED_QUOTES.map((item, loopIndex) => (
@@ -137,7 +140,7 @@ export const UtrechtQuotesSection: React.FC = () => {
               >
                 <div>
                   <UIcon name="quote-right" className="mb-2 text-xl sm:text-2xl text-[#E87B5B]/30" aria-hidden="true" />
-                  <p className="font-heading text-[15px] sm:text-base lg:text-lg font-bold leading-relaxed sm:leading-snug text-[#203728]">
+                  <p lang={item.language ?? 'nl'} className="font-heading text-[15px] sm:text-base lg:text-lg font-bold leading-relaxed sm:leading-snug text-[#203728]">
                     &ldquo;{item.text}&rdquo;
                   </p>
                 </div>
@@ -154,10 +157,10 @@ export const UtrechtQuotesSection: React.FC = () => {
         </div>
 
         <div className="mt-6 flex justify-center gap-3 sm:justify-end">
-          <button type="button" onClick={() => moveQuotesBy(-1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white text-[#3B7F4B] shadow-[0_8px_20px_rgba(0,0,0,0.16)] transition-colors hover:bg-[#F7F4EC] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white cursor-pointer" aria-label="Vorige quote">
+          <button type="button" onClick={() => moveQuotesBy(-1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white text-[#3B7F4B] shadow-[0_8px_20px_rgba(0,0,0,0.16)] transition-colors hover:bg-[#F7F4EC] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white cursor-pointer" aria-label={t('Vorige quote', 'Previous review')}>
             <UIcon name="angle-small-left" className="text-xl" aria-hidden="true" />
           </button>
-          <button type="button" onClick={() => moveQuotesBy(1)} className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E87B5B] text-white shadow-[0_8px_20px_rgba(0,0,0,0.16)] transition-colors hover:bg-[#C95E3E] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white cursor-pointer" aria-label="Volgende quote">
+          <button type="button" onClick={() => moveQuotesBy(1)} className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E87B5B] text-white shadow-[0_8px_20px_rgba(0,0,0,0.16)] transition-colors hover:bg-[#C95E3E] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white cursor-pointer" aria-label={t('Volgende quote', 'Next review')}>
             <UIcon name="angle-small-right" className="text-xl" aria-hidden="true" />
           </button>
         </div>

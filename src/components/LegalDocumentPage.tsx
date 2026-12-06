@@ -1,3 +1,4 @@
+import { useTranslation } from '../context/language';
 import React from 'react';
 import { UIcon } from './ui/UIcon';
 import { PageId } from '../types';
@@ -47,7 +48,9 @@ export const LegalDocumentPage: React.FC<LegalDocumentPageProps> = ({
   subtitle,
   sections,
   onNavigate,
-}) => (
+}) => {
+  const { t } = useTranslation();
+  return (
   <main className="min-h-screen bg-white text-[#203728]">
     <article className="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
       <button
@@ -56,7 +59,7 @@ export const LegalDocumentPage: React.FC<LegalDocumentPageProps> = ({
         className="mb-9 inline-flex min-h-11 cursor-pointer items-center gap-1.5 py-2 text-sm font-semibold text-[#3B7F4B] transition-colors hover:text-[#244A30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B7F4B] sm:min-h-0 sm:py-0"
       >
         <UIcon name="angle-small-left" aria-hidden="true" className="text-base" />
-        Terug naar home
+        {t('Terug naar home', 'Back to home')}
       </button>
 
       <header className="border-b border-[#dfe7df] pb-8">
@@ -78,4 +81,5 @@ export const LegalDocumentPage: React.FC<LegalDocumentPageProps> = ({
       </div>
     </article>
   </main>
-);
+  );
+};

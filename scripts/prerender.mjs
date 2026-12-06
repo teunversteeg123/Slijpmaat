@@ -13,7 +13,7 @@ const escapeHtml = (value) => value
   .replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;');
 
-const renderSeoHead = (metadata, jsonLd) => {
+const renderSeoHead = (metadata, jsonLd, language, alternates) => {
   const canonicalUrl = `https://slijpmaat.nl${metadata.path}`;
   const socialImage = `https://slijpmaat.nl${metadata.image ?? '/assets/slijpmaat-homepage-hero.jpg'}`;
   const socialImageAlt = metadata.imageAlt ?? 'Slijpmaat slijpt messen met de hand in Utrecht';
@@ -25,11 +25,12 @@ const renderSeoHead = (metadata, jsonLd) => {
     `    <meta name="description" content="${escapeHtml(metadata.description)}" />`,
     `    <meta name="robots" content="${robots}" />`,
     `    <link rel="canonical" href="${canonicalUrl}" />`,
+    ...alternates.map((alternate) => `    <link rel="alternate" hreflang="${alternate.language}" href="https://slijpmaat.nl${alternate.path}" />`),
     `    <meta property="og:title" content="${escapeHtml(metadata.title)}" />`,
     `    <meta property="og:description" content="${escapeHtml(metadata.description)}" />`,
     `    <meta property="og:type" content="${socialType}" />`,
     '    <meta property="og:site_name" content="Slijpmaat" />',
-    '    <meta property="og:locale" content="nl_NL" />',
+    `    <meta property="og:locale" content="${language === 'en' ? 'en_GB' : 'nl_NL'}" />`,
     `    <meta property="og:url" content="${canonicalUrl}" />`,
     `    <meta property="og:image" content="${socialImage}" />`,
     `    <meta property="og:image:alt" content="${escapeHtml(socialImageAlt)}" />`,
@@ -47,24 +48,19 @@ try {
   const { indexablePaths, prerenderPaths, renderRoute } = await import(pathToFileURL(serverBundle).href);
 
   for (const pathname of prerenderPaths) {
-    const { appHtml, metadata, jsonLd } = await renderRoute(pathname);
+    const { appHtml, metadata, jsonLd, language, alternates } = await renderRoute(pathname);
     const html = template
-      .replace(/<!-- ROUTE_SEO_START -->[\s\S]*?<!-- ROUTE_SEO_END -->/, renderSeoHead(metadata, jsonLd))
+      .replace('<html lang="nl">', `<html lang="${language}">`)
+      .replace(/<!-- ROUTE_SEO_START -->[\s\S]*?<!-- ROUTE_SEO_END -->/, () => renderSeoHead(metadata, jsonLd, language, alternates))
       .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
 
-    const outputFile = pathname === '/'
-      ? join(distDirectory, 'index.html')
-      : pathname === '/404/'
-        ? join(distDirectory, '404.html')
-        : join(distDirectory, pathname.slice(1), 'index.html');
+    const outputFile = join(distDirectory, pathname.slice(1), 'index.html');
 
     await mkdir(dirname(outputFile), { recursive: true });
     await writeFile(outputFile, html, 'utf8');
 
-    if (pathname === '/404/') {
-      const nested404 = join(distDirectory, '404', 'index.html');
-      await mkdir(dirname(nested404), { recursive: true });
-      await writeFile(nested404, html, 'utf8');
+    if (pathname === '/404/' || pathname === '/en/404/') {
+      await writeFile(join(dirname(dirname(outputFile)), '404.html'), html, 'utf8');
     }
   }
 

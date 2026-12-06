@@ -1,3 +1,5 @@
+export type Language = 'nl' | 'en';
+
 export type PageId =
   | 'home'
   | 'particulieren'

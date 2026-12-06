@@ -17,6 +17,12 @@ const routes = [
   ['/privacyverklaring/', false, 'Privacyverklaring Slijpmaat'],
 ];
 
+const englishPaths = [
+  '/en/', '/en/home-cooks/', '/en/restaurants/', '/en/how-we-sharpen/', '/en/service-area/', '/en/blog/',
+  '/en/blog/how-to-sharpen-a-knife/', '/en/blog/japanese-knives/', '/en/about/', '/en/faq/',
+  '/en/terms-and-conditions/', '/en/privacy-policy/',
+];
+
 const match = (html, expression, label, pathname) => {
   const value = html.match(expression)?.[1];
   if (!value) throw new Error(`${pathname}: ${label} ontbreekt`);
@@ -148,6 +154,56 @@ try {
     }
   }
 
+  const englishResults = await Promise.all(englishPaths.map(async (pathname, index) => {
+    const [dutchPath, indexable, dutchHeading] = routes[index];
+    const response = await fetch(`${baseUrl}${pathname}`);
+    const html = await response.text();
+    const dutchHtml = results[index].rootHtml;
+    if (response.status !== 200 || !html.includes('<html lang="en">')) {
+      throw new Error(`${pathname}: Engelse pagina is niet statisch beschikbaar`);
+    }
+
+    const h1 = decodeHtml(match(html, /<h1\b[^>]*>(.*?)<\/h1>/s, 'Engelse H1', pathname));
+    const title = match(html, /<title>(.*?)<\/title>/s, 'title', pathname);
+    const description = match(html, /<meta name="description" content="(.*?)"/s, 'description', pathname);
+    if (h1 === dutchHeading || title === results[index].title || description === results[index].description) {
+      throw new Error(`${pathname}: Nederlandse kop of metadata gevonden`);
+    }
+    if (!html.includes(`<link rel="canonical" href="https://slijpmaat.nl${pathname}"`) ||
+        !html.includes(`<meta name="robots" content="${indexable ? 'index,follow' : 'noindex,follow'}"`)) {
+      throw new Error(`${pathname}: onjuiste canonical of robots-tag`);
+    }
+    if (!html.includes(`hreflang="nl" href="https://slijpmaat.nl${dutchPath}"`) ||
+        !html.includes(`hreflang="en" href="https://slijpmaat.nl${pathname}"`) ||
+        !html.includes(`hreflang="x-default" href="https://slijpmaat.nl${dutchPath}"`)) {
+      throw new Error(`${pathname}: onjuiste taalalternatieven`);
+    }
+    const dutchResponse = await fetch(`${baseUrl}${dutchPath}`);
+    if (!(await dutchResponse.text()).includes(`hreflang="en" href="https://slijpmaat.nl${pathname}"`) ||
+        !dutchHtml.includes(`href="${pathname}"`) || !html.includes(`href="${dutchPath}"`)) {
+      throw new Error(`${pathname}: taalpaden zijn niet wederkerig`);
+    }
+    const schema = JSON.parse(match(html, /<script id="route-jsonld" type="application\/ld\+json">(.*?)<\/script>/s, 'JSON-LD', pathname));
+    const webPage = schema['@graph'].find((item) => item['@type'] === 'WebPage');
+    if (webPage?.inLanguage !== 'en') throw new Error(`${pathname}: Engelse schema-taal ontbreekt`);
+    const article = schema['@graph'].find((item) => item['@type'] === 'BlogPosting');
+    if (article && (article.headline !== h1 || article.inLanguage !== 'en')) {
+      throw new Error(`${pathname}: Engelse artikelkop of schema-taal wijkt af`);
+    }
+    const faq = schema['@graph'].find((item) => item['@type'] === 'FAQPage');
+    const text = decodeHtml(match(html, /<div id="root">([\s\S]*)<\/div>\s*<\/body>/s, 'statische rootinhoud', pathname));
+    for (const { name, acceptedAnswer } of faq?.mainEntity ?? []) {
+      if (!text.includes(decodeHtml(name)) || !text.includes(decodeHtml(acceptedAnswer.text))) {
+        throw new Error(`${pathname}: tekst uit Engelstalig FAQ-schema ontbreekt: ${name}`);
+      }
+    }
+    return { title, description };
+  }));
+  if (!unique([...results, ...englishResults].map(({ title }) => title)) ||
+      !unique([...results, ...englishResults].map(({ description }) => description))) {
+    throw new Error('Meertalige titles of descriptions zijn niet uniek');
+  }
+
   const robotsResponse = await fetch(`${baseUrl}/robots.txt`);
   const robotsText = await robotsResponse.text();
   if (robotsResponse.status !== 200 || !robotsText.includes('Sitemap: https://slijpmaat.nl/sitemap.xml')) throw new Error('robots.txt is niet correct bereikbaar');
@@ -156,7 +212,10 @@ try {
   const sitemap = await sitemapResponse.text();
   if (sitemapResponse.status !== 200) throw new Error('sitemap.xml is niet bereikbaar');
   const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((result) => result[1]);
-  const expectedUrls = routes.filter(([, indexable]) => indexable).map(([pathname]) => `https://slijpmaat.nl${pathname}`);
+  const expectedUrls = [
+    ...routes.filter(([, indexable]) => indexable).map(([pathname]) => pathname),
+    ...englishPaths.filter((_, index) => routes[index][1]),
+  ].map((pathname) => `https://slijpmaat.nl${pathname}`);
   if (JSON.stringify(sitemapUrls) !== JSON.stringify(expectedUrls)) throw new Error('Sitemap bevat niet exact de indexeerbare canonieke routes');
 
   const redirects = await readFile(new URL('../dist/_redirects', import.meta.url), 'utf8');
@@ -186,7 +245,13 @@ try {
   if (!missingHtml.includes('<meta name="robots" content="noindex,follow"')) throw new Error('404-pagina mist noindex');
   if (!missingHtml.includes('Pagina niet gevonden')) throw new Error('404-pagina mist zichtbare foutmelding');
 
-  console.log(`SEO-verificatie geslaagd: ${routes.length} routes, ${expectedUrls.length} sitemap-URL's, robots.txt en HTTP 404/noindex.`);
+  const missingEnglishResponse = await fetch(`${baseUrl}/en/missing-page-9f3c`);
+  const missingEnglishHtml = await missingEnglishResponse.text();
+  if (missingEnglishResponse.status !== 404 || !missingEnglishHtml.includes('<html lang="en">') ||
+      !missingEnglishHtml.includes('Page not found') || !missingEnglishHtml.includes('<meta name="robots" content="noindex,follow"')) {
+    throw new Error('Engelse 404-pagina heeft een onjuiste status, taal of robots-tag');
+  }
+  console.log(`SEO-verificatie geslaagd: ${routes.length + englishPaths.length} routes, ${expectedUrls.length} sitemap-URL's, robots.txt, taalalternatieven en HTTP 404/noindex.`);
 } finally {
   server.close();
   await once(server, 'close');

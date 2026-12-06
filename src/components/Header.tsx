@@ -1,16 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { SlijpmaatLogo } from './SlijpmaatLogo';
-import { PageId } from '../types';
+import type { Language, PageId } from '../types';
 import { UIcon } from './ui/UIcon';
-import { PAGE_PATHS } from '../seo';
+import { getPagePaths } from '../seo';
+import { useTranslation } from '../context/language';
 import { createWhatsAppUrl } from '../utils/contact';
 
 interface HeaderProps {
   currentPage: PageId | null;
   onNavigate: (page: PageId, sectionId?: string) => void;
+  onLanguageChange: (language: Language) => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
+export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onLanguageChange }) => {
+  const { language, paths, t } = useTranslation();
+  const otherLanguage = language === 'nl' ? 'en' : 'nl';
+  const otherPath = getPagePaths(otherLanguage)[currentPage ?? 'home'];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobilePrijzenOpen, setMobilePrijzenOpen] = useState(false);
   const [mobilePlanOpen, setMobilePlanOpen] = useState(false);
@@ -102,10 +107,10 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
 
   const navLinks: { id: PageId; label: string }[] = [
     { id: 'home', label: 'Home' },
-    { id: 'over-ons', label: 'Over ons' },
-    { id: 'werkwijze', label: 'Werkwijze' },
-    { id: 'ophalen-bezorgen', label: 'Servicegebied' },
-    { id: 'blogs', label: 'Blogs' },
+    { id: 'over-ons', label: t("Over ons", "About us") },
+    { id: 'werkwijze', label: t("Werkwijze", "How we sharpen") },
+    { id: 'ophalen-bezorgen', label: t("Servicegebied", "Service area") },
+    { id: 'blogs', label: t("Blogs", "Blog") },
     { id: 'faq', label: 'FAQ' },
   ];
 
@@ -143,30 +148,30 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
       <div className="bg-[#3B7F4B] text-white text-[11px] sm:text-xs py-2 px-3 sm:px-4 select-none">
         <div className="max-w-7xl mx-auto flex items-center justify-center sm:justify-between gap-3">
           <a
-            href={PAGE_PATHS['ophalen-bezorgen']}
+            href={paths['ophalen-bezorgen']}
             onClick={(event) => handleInternalClick(event, 'ophalen-bezorgen')}
             className="text-center sm:text-left text-white hover:text-[#E8EFE8] transition-colors cursor-pointer"
           >
-            <span className="font-semibold">Gratis ophalen &amp; bezorgen in Utrecht vanaf €35</span>
+            <span className="font-semibold">{t("Gratis ophalen & bezorgen in Utrecht vanaf €35", "Free collection and return in Utrecht on orders of €35 or more")}</span>
           </a>
 
           <div className="hidden sm:flex items-center gap-3 sm:gap-4 text-xs font-semibold">
             <a
-              href={PAGE_PATHS['ophalen-bezorgen']}
+              href={paths['ophalen-bezorgen']}
               onClick={(event) => handleInternalClick(event, 'ophalen-bezorgen')}
               className="text-white hover:text-[#E8EFE8] transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
             >
               <UIcon name="marker" className="text-xs sm:text-sm text-white shrink-0" />
-              <span>Servicegebied</span>
+              <span>{t("Servicegebied", "Service area")}</span>
             </a>
             <a
-              href={createWhatsAppUrl('Hoi Teun en Mike, ik wil graag mijn messen laten slijpen!')}
+              href={createWhatsAppUrl(t("Hoi Teun en Mike, ik wil graag mijn messen laten slijpen!", "Hi Teun and Mike, I’d like to have my knives sharpened!"))}
               target="_blank"
               rel="noopener noreferrer"
               className="text-white hover:text-[#E8EFE8] transition-colors flex items-center gap-1.5 shrink-0"
             >
               <UIcon name="comment-alt" className="text-xs sm:text-sm text-white shrink-0" />
-              <span className="hidden sm:inline">WhatsApp je Maat</span>
+              <span className="hidden sm:inline">{t("WhatsApp je Maat", "Message us on WhatsApp")}</span>
             </a>
           </div>
         </div>
@@ -177,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
         <div className="max-w-7xl mx-auto flex h-16 items-center justify-between gap-3 px-4 sm:h-20 sm:gap-4 sm:px-6 lg:px-8">
           {/* Zone 1: Wordmark Brand Lockup */}
           <a
-            href={PAGE_PATHS.home}
+            href={paths.home}
             onClick={(event) => handleInternalClick(event, 'home')}
             className="flex items-center gap-2 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B7F4B] rounded-lg p-1"
             aria-label="Slijpmaat home"
@@ -192,7 +197,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
               return (
                 <a
                   key={link.id}
-                  href={PAGE_PATHS[link.id]}
+                  href={paths[link.id]}
                   onClick={(event) => handleInternalClick(event, link.id)}
                   className={`relative py-1 transition-colors whitespace-nowrap cursor-pointer hover:text-[#3B7F4B] ${
                     isActive ? 'text-[#3B7F4B] font-bold' : 'text-[#3B7F4B]'
@@ -207,19 +212,19 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
             })}
             <details name="header-menu" data-header-menu className="group relative">
               <summary className={`relative flex cursor-pointer list-none items-center gap-1.5 py-1 transition-colors marker:hidden hover:text-[#3B7F4B] ${currentPage === 'particulieren' || currentPage === 'horeca' ? 'font-bold text-[#3B7F4B]' : 'text-[#3B7F4B]'}`}>
-                <span>Prijzen</span>
+                <span>{t("Prijzen", "Prices")}</span>
                 <UIcon name="angle-small-down" className="text-sm transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
                 {(currentPage === 'particulieren' || currentPage === 'horeca') ? <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-[#3B7F4B]" /> : null}
               </summary>
               <div className="absolute left-1/2 top-full z-50 w-60 -translate-x-1/2 pt-3">
                 <div className="overflow-hidden rounded-2xl border border-[#d9e1d7] bg-white p-2 shadow-xl">
-                  <a href={PAGE_PATHS.particulieren} onClick={(event) => handleInternalClick(event, 'particulieren')} className="block w-full rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#E8EFE8]">
-                    <span className="block font-heading text-sm font-bold text-[#3B7F4B]">Particulier</span>
-                    <span className="mt-0.5 block text-xs text-[#657068]">Naar de prijs- en bestelform</span>
+                  <a href={paths.particulieren} onClick={(event) => handleInternalClick(event, 'particulieren')} className="block w-full rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#E8EFE8]">
+                    <span className="block font-heading text-sm font-bold text-[#3B7F4B]">{t("Particulier", "Home cooks")}</span>
+                    <span className="mt-0.5 block text-xs text-[#657068]">{t("Naar de prijs- en bestelform", "Price calculator and order form")}</span>
                   </a>
-                  <a href={PAGE_PATHS.horeca} onClick={(event) => handleInternalClick(event, 'horeca')} className="block w-full rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#FFF4EF]">
-                    <span className="block font-heading text-sm font-bold text-[#C95E3E]">Horeca</span>
-                    <span className="mt-0.5 block text-xs text-[#657068]">Naar het horecaformulier</span>
+                  <a href={paths.horeca} onClick={(event) => handleInternalClick(event, 'horeca')} className="block w-full rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#FFF4EF]">
+                    <span className="block font-heading text-sm font-bold text-[#C95E3E]">{t("Horeca", "Restaurants")}</span>
+                    <span className="mt-0.5 block text-xs text-[#657068]">{t("Naar het horecaformulier", "Restaurant quote form")}</span>
                   </a>
                 </div>
               </div>
@@ -227,24 +232,45 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
           </nav>
 
           {/* Zone 3: Primary action */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <a
+              href={otherPath}
+              hrefLang={otherLanguage}
+              aria-label={t('Huidige taal: Nederlands. Wissel naar Engels', 'Current language: English. Switch to Dutch')}
+              onClick={(event) => {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                if (mobileMenuOpen) restoreScrollOnMenuCloseRef.current = false;
+                closeHeaderMenus();
+                onLanguageChange(otherLanguage);
+              }}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2.5 text-sm font-bold text-[#244A30] hover:bg-[#E8EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B7F4B]"
+            >
+              <span
+                aria-hidden="true"
+                className={`relative size-5 shrink-0 overflow-hidden rounded-full ring-1 ring-black/10 ${language === 'nl'
+                  ? 'bg-[linear-gradient(to_bottom,#AE1C28_33.33%,white_33.33%,white_66.67%,#21468B_66.67%)]'
+                  : 'bg-white before:absolute before:inset-x-0 before:top-1/2 before:h-1 before:-translate-y-1/2 before:bg-[#CE1124] after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 after:bg-[#CE1124]'}`}
+              />
+              <span>{language.toUpperCase()}</span>
+            </a>
             <details name="header-menu" data-header-menu className="group relative hidden sm:block">
               <summary
                 className={`flex cursor-pointer list-none items-center gap-2 rounded-full bg-[#E87B5B] px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-all marker:hidden hover:bg-[#C95E3E] active:scale-[0.98] ${currentPage === 'particulieren' || currentPage === 'horeca' ? 'ring-2 ring-[#C95E3E] ring-offset-2' : ''}`}
               >
-                <span>Plan je slijpbeurt</span>
+                <span>{t("Plan je slijpbeurt", "Book sharpening")}</span>
                 <UIcon name="angle-small-down" className="text-sm transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
               </summary>
 
               <div className="absolute right-0 top-full z-50 w-60 pt-3">
                 <div className="overflow-hidden rounded-2xl border border-[#d9e1d7] bg-white p-2 shadow-xl">
-                  <a href={`${PAGE_PATHS.particulieren}#calculator`} onClick={(event) => handleInternalClick(event, 'particulieren', 'calculator')} className="block w-full rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#E8EFE8]">
-                    <span className="block font-heading text-sm font-bold text-[#3B7F4B]">Particulier</span>
-                    <span className="mt-0.5 block text-xs text-[#657068]">Naar de prijs- en bestelform</span>
+                  <a href={`${paths.particulieren}#calculator`} onClick={(event) => handleInternalClick(event, 'particulieren', 'calculator')} className="block w-full rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#E8EFE8]">
+                    <span className="block font-heading text-sm font-bold text-[#3B7F4B]">{t("Particulier", "Home cooks")}</span>
+                    <span className="mt-0.5 block text-xs text-[#657068]">{t("Naar de prijs- en bestelform", "Price calculator and order form")}</span>
                   </a>
-                  <a href={`${PAGE_PATHS.horeca}#zakelijk-formulier`} onClick={(event) => handleInternalClick(event, 'horeca', 'zakelijk-formulier')} className="block w-full rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#FFF4EF]">
-                    <span className="block font-heading text-sm font-bold text-[#C95E3E]">Horeca</span>
-                    <span className="mt-0.5 block text-xs text-[#657068]">Naar het horecaformulier</span>
+                  <a href={`${paths.horeca}#zakelijk-formulier`} onClick={(event) => handleInternalClick(event, 'horeca', 'zakelijk-formulier')} className="block w-full rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#FFF4EF]">
+                    <span className="block font-heading text-sm font-bold text-[#C95E3E]">{t("Horeca", "Restaurants")}</span>
+                    <span className="mt-0.5 block text-xs text-[#657068]">{t("Naar het horecaformulier", "Restaurant quote form")}</span>
                   </a>
                 </div>
               </div>
@@ -276,7 +302,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                 }
               }}
               className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#3B7F4B] bg-[#F7F4EC] text-[#3B7F4B] transition-colors hover:bg-[#E8EFE8] lg:hidden"
-              aria-label={mobileMenuOpen ? 'Menu sluiten' : 'Menu openen'}
+              aria-label={mobileMenuOpen ? t("Menu sluiten", "Close menu") : t("Menu openen", "Open menu")}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
             >
@@ -292,10 +318,10 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
             className="mobile-menu-drawer absolute inset-x-0 top-full flex min-h-0 flex-col border-b border-[#3B7F4B]/20 bg-[#F7F4EC] shadow-xl lg:hidden"
           >
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-2">
-              <nav aria-label="Mobiele hoofdnavigatie" className="flex flex-col gap-0.5">
+              <nav aria-label={t("Mobiele hoofdnavigatie", "Mobile main navigation")} className="flex flex-col gap-0.5">
               {/* Home */}
               <a
-                href={PAGE_PATHS.home}
+                href={paths.home}
                 onClick={(event) => handleInternalClick(event, 'home')}
                 className={`min-h-11 rounded-lg px-3 py-2 text-left text-[15px] font-semibold transition-colors ${
                   currentPage === 'home'
@@ -318,7 +344,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                   }`}
                   aria-expanded={mobilePrijzenOpen}
                 >
-                  <span>Prijzen</span>
+                  <span>{t("Prijzen", "Prices")}</span>
                   <UIcon
                     name="angle-small-down"
                     className={`text-lg text-[#3B7F4B]/60 transition-transform duration-200 ${
@@ -329,18 +355,18 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                 {mobilePrijzenOpen && (
                   <div className="ml-4 border-l-2 border-[#3B7F4B]/30 py-0.5 pl-3">
                     <a
-                      href={PAGE_PATHS.particulieren}
+                      href={paths.particulieren}
                       onClick={(event) => handleInternalClick(event, 'particulieren')}
                       className="block min-h-11 w-full rounded-lg px-2 py-2 text-left text-sm font-medium text-[#3B7F4B]/75 transition-colors hover:bg-black/5 hover:text-[#3B7F4B]"
                     >
-                      Particulier
+                      {t("Particulier", "Home cooks")}
                     </a>
                     <a
-                      href={PAGE_PATHS.horeca}
+                      href={paths.horeca}
                       onClick={(event) => handleInternalClick(event, 'horeca')}
                       className="block min-h-11 w-full rounded-lg px-2 py-2 text-left text-sm font-medium text-[#3B7F4B]/75 transition-colors hover:bg-black/5 hover:text-[#3B7F4B]"
                     >
-                      Horeca
+                      {t("Horeca", "Restaurants")}
                     </a>
                   </div>
                 )}
@@ -348,7 +374,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
 
               {/* Over ons */}
               <a
-                href={PAGE_PATHS['over-ons']}
+                href={paths['over-ons']}
                 onClick={(event) => handleInternalClick(event, 'over-ons')}
                 className={`min-h-11 rounded-lg px-3 py-2 text-left text-[15px] font-semibold transition-colors ${
                   currentPage === 'over-ons'
@@ -356,12 +382,12 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                     : 'text-[#3B7F4B] hover:text-[#3B7F4B] hover:bg-black/5'
                 }`}
               >
-                Over ons
+                {t("Over ons", "About us")}
               </a>
 
               {/* Werkwijze */}
               <a
-                href={PAGE_PATHS.werkwijze}
+                href={paths.werkwijze}
                 onClick={(event) => handleInternalClick(event, 'werkwijze')}
                 className={`min-h-11 rounded-lg px-3 py-2 text-left text-[15px] font-semibold transition-colors ${
                   currentPage === 'werkwijze'
@@ -369,12 +395,12 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                     : 'text-[#3B7F4B] hover:text-[#3B7F4B] hover:bg-black/5'
                 }`}
               >
-                Werkwijze
+                {t("Werkwijze", "How we sharpen")}
               </a>
 
               {/* Servicegebied */}
               <a
-                href={PAGE_PATHS['ophalen-bezorgen']}
+                href={paths['ophalen-bezorgen']}
                 onClick={(event) => handleInternalClick(event, 'ophalen-bezorgen')}
                 className={`min-h-11 rounded-lg px-3 py-2 text-left text-[15px] font-semibold transition-colors ${
                   currentPage === 'ophalen-bezorgen'
@@ -382,12 +408,12 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                     : 'text-[#3B7F4B] hover:text-[#3B7F4B] hover:bg-black/5'
                 }`}
               >
-                Servicegebied
+                {t("Servicegebied", "Service area")}
               </a>
 
               {/* Blogs */}
               <a
-                href={PAGE_PATHS.blogs}
+                href={paths.blogs}
                 onClick={(event) => handleInternalClick(event, 'blogs')}
                 className={`min-h-11 rounded-lg px-3 py-2 text-left text-[15px] font-semibold transition-colors ${
                   currentPage === 'blogs'
@@ -395,12 +421,12 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                     : 'text-[#3B7F4B] hover:text-[#3B7F4B] hover:bg-black/5'
                 }`}
               >
-                Blogs
+                {t("Blogs", "Blog")}
               </a>
 
               {/* Veelgestelde vragen */}
               <a
-                href={PAGE_PATHS.faq}
+                href={paths.faq}
                 onClick={(event) => handleInternalClick(event, 'faq')}
                 className={`min-h-11 rounded-lg px-3 py-2 text-left text-[15px] font-semibold transition-colors ${
                   currentPage === 'faq'
@@ -424,7 +450,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                   aria-controls="mobile-plan-options"
                 >
                   <span className="font-heading text-base font-bold text-[#3B7F4B]">
-                    Plan je slijpbeurt
+                    {t("Plan je slijpbeurt", "Book sharpening")}
                   </span>
                   <UIcon
                     name="angle-small-down"
@@ -437,20 +463,20 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                 {mobilePlanOpen && (
                   <div id="mobile-plan-options" className="mt-2 space-y-1 overflow-hidden rounded-2xl border border-[#d9e1d7] bg-white p-1.5 shadow-sm animate-in fade-in slide-in-from-top-1 duration-200">
                     <a
-                      href={`${PAGE_PATHS.particulieren}#calculator`}
+                      href={`${paths.particulieren}#calculator`}
                       onClick={(event) => handleInternalClick(event, 'particulieren', 'calculator')}
                       className="block min-h-11 w-full rounded-xl px-4 py-2 text-left transition-colors hover:bg-[#E8EFE8]"
                     >
-                      <span className="block font-heading text-sm font-bold text-[#3B7F4B]">Particulier</span>
-                      <span className="mt-0.5 block text-xs text-[#657068]">Naar de prijs- en bestelform</span>
+                      <span className="block font-heading text-sm font-bold text-[#3B7F4B]">{t("Particulier", "Home cooks")}</span>
+                      <span className="mt-0.5 block text-xs text-[#657068]">{t("Naar de prijs- en bestelform", "Price calculator and order form")}</span>
                     </a>
                     <a
-                      href={`${PAGE_PATHS.horeca}#zakelijk-formulier`}
+                      href={`${paths.horeca}#zakelijk-formulier`}
                       onClick={(event) => handleInternalClick(event, 'horeca', 'zakelijk-formulier')}
                       className="block min-h-11 w-full rounded-xl px-4 py-2 text-left transition-colors hover:bg-[#FFF4EF]"
                     >
-                      <span className="block font-heading text-sm font-bold text-[#C95E3E]">Horeca</span>
-                      <span className="mt-0.5 block text-xs text-[#657068]">Naar het horecaformulier</span>
+                      <span className="block font-heading text-sm font-bold text-[#C95E3E]">{t("Horeca", "Restaurants")}</span>
+                      <span className="mt-0.5 block text-xs text-[#657068]">{t("Naar het horecaformulier", "Restaurant quote form")}</span>
                     </a>
                   </div>
                 )}

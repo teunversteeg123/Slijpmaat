@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { UIcon } from '../components/ui/UIcon';
+import { useTranslation } from './language';
 import {
   disableGoogleAnalytics,
   enableGoogleAnalytics,
@@ -63,6 +64,7 @@ const storeConsent = (analytics: boolean) => {
 };
 
 export const CookieConsentProvider = ({ children }: { children: React.ReactNode }) => {
+  const { t, paths } = useTranslation();
   const [choice, setChoice] = useState<ConsentChoice>(null);
   const [isReady, setIsReady] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -168,21 +170,21 @@ export const CookieConsentProvider = ({ children }: { children: React.ReactNode 
 
       {showBanner ? (
         <aside
-          aria-label="Cookiekeuze"
+          aria-label={t("Cookiekeuze", "Cookie choices")}
           className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-7xl rounded-2xl border border-[#3B7F4B]/25 border-t-[3px] border-t-[#3B7F4B] bg-white p-4 shadow-[0_8px_40px_rgba(32,55,40,0.18)] sm:inset-x-5 sm:bottom-5 sm:p-5"
         >
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-6">
             <p className="flex-1 text-xs leading-relaxed text-[#657068] sm:text-sm">
-              <strong className="font-semibold text-[#203728]">Jouw cookies, jouw keuze.</strong>{' '}
-              Met jouw toestemming gebruiken we statistiekcookies om de website te verbeteren.{' '}
-              <a href="/privacyverklaring/" className="font-semibold text-[#3B7F4B] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B7F4B]">Meer informatie</a>
+              <strong className="font-semibold text-[#203728]">{t("Jouw cookies, jouw keuze.", "Your cookies, your choice.")}</strong>{' '}
+              {t("Met jouw toestemming gebruiken we statistiekcookies om de website te verbeteren.", "With your permission, we use analytics cookies to improve the website.")}{' '}
+              <a href={paths.privacy} className="font-semibold text-[#3B7F4B] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B7F4B]">{t("Meer informatie", "Learn more")}</a>
             </p>
             <div className="grid grid-cols-2 gap-2 lg:flex lg:shrink-0 lg:items-center lg:gap-3">
               <button type="button" onClick={openCookieSettings} className="col-span-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-[#3B7F4B] transition-colors hover:bg-[#E8EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B7F4B] lg:col-span-1">
-                Instellingen <UIcon name="settings" className="text-base" aria-hidden="true" />
+                {t("Instellingen", "Settings")} <UIcon name="settings" className="text-base" aria-hidden="true" />
               </button>
-              <button type="button" onClick={rejectAnalytics} className={`${choiceButtonClass} bg-white text-[#3B7F4B] hover:bg-[#E8EFE8]`}>Alles weigeren</button>
-              <button type="button" onClick={acceptAnalytics} className={`${choiceButtonClass} bg-[#3B7F4B] text-white hover:bg-[#203728]`}>Alles accepteren</button>
+              <button type="button" onClick={rejectAnalytics} className={`${choiceButtonClass} bg-white text-[#3B7F4B] hover:bg-[#E8EFE8]`}>{t("Alles weigeren", "Reject all")}</button>
+              <button type="button" onClick={acceptAnalytics} className={`${choiceButtonClass} bg-[#3B7F4B] text-white hover:bg-[#203728]`}>{t("Alles accepteren", "Accept all")}</button>
             </div>
           </div>
         </aside>
@@ -198,29 +200,29 @@ export const CookieConsentProvider = ({ children }: { children: React.ReactNode 
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#C95E3E]">Jouw privacykeuze</p>
-            <h2 id="cookie-settings-title" className="mt-2 font-heading text-2xl font-bold text-[#3B7F4B]">Cookie-instellingen</h2>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#C95E3E]">{t("Jouw privacykeuze", "Your privacy choices")}</p>
+            <h2 id="cookie-settings-title" className="mt-2 font-heading text-2xl font-bold text-[#3B7F4B]">{t("Cookie-instellingen", "Cookie settings")}</h2>
           </div>
-          <button type="button" autoFocus onClick={() => setSettingsOpen(false)} aria-label="Cookie-instellingen sluiten" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#3B7F4B] hover:bg-[#E8EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B7F4B]">
+          <button type="button" autoFocus onClick={() => setSettingsOpen(false)} aria-label={t("Cookie-instellingen sluiten", "Close cookie settings")} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#3B7F4B] hover:bg-[#E8EFE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B7F4B]">
             <UIcon name="cross-small" className="text-xl" aria-hidden="true" />
           </button>
         </div>
-        <p id="cookie-settings-description" className="mt-4 text-sm leading-relaxed text-[#657068]">Je bepaalt zelf of we statistiekcookies mogen gebruiken. Je kunt je keuze later aanpassen via Cookievoorkeuren onderaan de website.</p>
+        <p id="cookie-settings-description" className="mt-4 text-sm leading-relaxed text-[#657068]">{t("Je bepaalt zelf of we statistiekcookies mogen gebruiken. Je kunt je keuze later aanpassen via Cookievoorkeuren onderaan de website.", "You decide whether we may use analytics cookies. You can change your choice later under Cookie preferences at the bottom of the site.")}</p>
         <div className="mt-5 divide-y divide-[#D9E1D7] rounded-2xl border border-[#D9E1D7] px-4">
           <div className="py-4">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="text-sm font-bold">Noodzakelijke opslag</h3>
-              <span className="shrink-0 rounded-full bg-[#E8EFE8] px-2 py-1 text-xs font-semibold text-[#3B7F4B]">Altijd actief</span>
+              <h3 className="text-sm font-bold">{t("Noodzakelijke opslag", "Essential storage")}</h3>
+              <span className="shrink-0 rounded-full bg-[#E8EFE8] px-2 py-1 text-xs font-semibold text-[#3B7F4B]">{t("Altijd actief", "Always active")}</span>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-[#657068]">Onthoudt je cookiekeuze maximaal zes maanden.</p>
+            <p className="mt-2 text-xs leading-relaxed text-[#657068]">{t("Onthoudt je cookiekeuze maximaal zes maanden.", "Remembers your cookie choice for up to six months.")}</p>
           </div>
           <label className="flex cursor-pointer items-start justify-between gap-4 py-4">
-            <span><span className="block text-sm font-bold">Statistiekcookies</span><span className="mt-2 block text-xs leading-relaxed text-[#657068]">Helpen ons met Google Analytics te begrijpen hoe bezoekers de website gebruiken.</span></span>
+            <span><span className="block text-sm font-bold">{t("Statistiekcookies", "Analytics cookies")}</span><span className="mt-2 block text-xs leading-relaxed text-[#657068]">{t("Helpen ons met Google Analytics te begrijpen hoe bezoekers de website gebruiken.", "Help us understand how visitors use the site through Google Analytics.")}</span></span>
             <input type="checkbox" checked={analyticsPreference} onChange={(event) => setAnalyticsPreference(event.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#3B7F4B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B7F4B]" />
           </label>
         </div>
-        <p className="mt-4 text-xs leading-relaxed text-[#657068]">Zonder toestemming blijven beperkte cookieloze metingen mogelijk. We gebruiken geen advertentiecookies. <a href="/privacyverklaring/" className="font-semibold text-[#3B7F4B] underline underline-offset-2">Lees onze privacyverklaring</a>.</p>
-        <button type="button" onClick={analyticsPreference ? acceptAnalytics : rejectAnalytics} className={`${choiceButtonClass} mt-5 w-full bg-[#3B7F4B] text-white hover:bg-[#203728]`}>Voorkeuren opslaan</button>
+        <p className="mt-4 text-xs leading-relaxed text-[#657068]">{t("Zonder toestemming blijven beperkte cookieloze metingen mogelijk. We gebruiken geen advertentiecookies. ", "Without consent, limited cookieless measurement can still take place. We don’t use advertising cookies. ")}<a href={paths.privacy} className="font-semibold text-[#3B7F4B] underline underline-offset-2">{t("Lees onze privacyverklaring", "Read our privacy policy")}</a>.</p>
+        <button type="button" onClick={analyticsPreference ? acceptAnalytics : rejectAnalytics} className={`${choiceButtonClass} mt-5 w-full bg-[#3B7F4B] text-white hover:bg-[#203728]`}>{t("Voorkeuren opslaan", "Save preferences")}</button>
       </dialog>
     </CookieConsentContext.Provider>
   );

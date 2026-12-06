@@ -1,4 +1,4 @@
-export const ORDER_TERMS_ERROR = 'Vink aan dat je akkoord gaat om verder te gaan.';
+import { useTranslation } from '../context/language';
 
 interface OrderTermsCheckboxProps {
   id: string;
@@ -8,6 +8,7 @@ interface OrderTermsCheckboxProps {
 }
 
 export function OrderTermsCheckbox({ id, checked, invalid, onChange }: OrderTermsCheckboxProps) {
+  const { t, paths } = useTranslation();
   const errorId = `${id}-error`;
   const linkClass = 'text-[#315F3B] underline underline-offset-2 hover:text-[#203728]';
 
@@ -25,10 +26,10 @@ export function OrderTermsCheckbox({ id, checked, invalid, onChange }: OrderTerm
           className="size-4 shrink-0 accent-[#3B7F4B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
         />
         <span>
-          Ik ga akkoord met de <a href="/algemene-voorwaarden/" target="_blank" rel="noopener noreferrer" className={linkClass}>algemene voorwaarden</a> en de <a href="/privacyverklaring/" target="_blank" rel="noopener noreferrer" className={linkClass}>privacyverklaring</a>.
+          {t('Ik ga akkoord met de ', 'I agree to the ')}<a href={paths['algemene-voorwaarden']} target="_blank" rel="noopener noreferrer" className={linkClass}>{t('algemene voorwaarden', 'terms and conditions')}</a>{t(' en de ', ' and the ')}<a href={paths.privacy} target="_blank" rel="noopener noreferrer" className={linkClass}>{t('privacyverklaring', 'privacy notice')}</a>.
         </span>
       </label>
-      {invalid && <p id={errorId} role="alert" className="pb-2 text-xs font-semibold">{ORDER_TERMS_ERROR}</p>}
+      {invalid && <p id={errorId} role="alert" className="pb-2 text-xs font-semibold">{t('Vink aan dat je akkoord gaat om verder te gaan.', 'Tick the box to accept and continue.')}</p>}
     </div>
   );
 }

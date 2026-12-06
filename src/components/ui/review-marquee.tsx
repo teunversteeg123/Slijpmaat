@@ -1,10 +1,12 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useTranslation } from '../../context/language';
 
 type ReviewMarqueeProps = {
   rows: readonly (readonly ReactNode[])[];
 };
 
 const ReviewRow = ({ cards, index, onRead, helpId }: { cards: readonly ReactNode[]; index: number; onRead: () => void; helpId: string }) => {
+  const { t } = useTranslation();
   const rowRef = useRef<HTMLDivElement>(null);
   const groupRef = useRef<HTMLDivElement>(null);
   const [loop, setLoop] = useState({ distance: 0, copies: 2 });
@@ -33,7 +35,7 @@ const ReviewRow = ({ cards, index, onRead, helpId }: { cards: readonly ReactNode
         ref={rowRef}
         className="review-marquee-row py-2 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#3B7F4B] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         role="region"
-        aria-label={`Klantreviews, rij ${index + 1}`}
+        aria-label={t(`Klantreviews, rij ${index + 1}`, `Customer reviews, row ${index + 1}`)}
         aria-describedby={helpId}
         tabIndex={0}
         onFocus={onRead}
@@ -57,6 +59,7 @@ const ReviewRow = ({ cards, index, onRead, helpId }: { cards: readonly ReactNode
 };
 
 export const ReviewMarquee = ({ rows }: ReviewMarqueeProps) => {
+  const { t } = useTranslation();
   const helpId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const [manual, setManual] = useState(false);
@@ -81,7 +84,7 @@ export const ReviewMarquee = ({ rows }: ReviewMarqueeProps) => {
   return (
     <div ref={rootRef} className="review-marquee" data-paused={!inView} data-manual={manual}>
       <p id={helpId} className="sr-only">
-        Scroll horizontaal om alle reviews te lezen. De beweging pauzeert wanneer je met de muis of het toetsenbord een rij gebruikt.
+        {t('Scroll horizontaal om alle reviews te lezen. De beweging pauzeert wanneer je met de muis of het toetsenbord een rij gebruikt.', 'Scroll sideways to read all reviews. The motion pauses when you use a row with the mouse or keyboard.')}
       </p>
       <div className="space-y-1 sm:space-y-1.5">
         {rows.map((cards, rowIndex) => (

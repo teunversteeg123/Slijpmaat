@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from '../context/language';
 import {
   Plus,
   Minus,
@@ -18,50 +19,27 @@ import {
   normalizeDutchPostcode,
 } from '../data/delivery';
 import { createWhatsAppUrl } from '../utils/contact';
-import { formatEuroCents } from '../utils/format';
+import { getPrices } from '../data/site-data-en';
+import { formatEuro, formatEuroCents as formatMoney } from '../utils/format';
 import { useOrderFunnel } from '../hooks/useOrderFunnel';
-import { CHIP_REPAIR_PRICE_LABEL, SLIJPMAAT_INFO, STUDENT_PRICE_CENTS } from '../data/siteData';
-import { ORDER_TERMS_ERROR, OrderTermsCheckbox } from './order-terms-checkbox';
-
-interface KnifeCategory {
-  id: number;
-  name: string;
-  sizeDesc: string;
-  basePrice: number; // in cents
-  badge?: string;
-}
-
-const KNIFE_CATEGORIES: KnifeCategory[] = [
-  {
-    id: 0,
-    name: 'Klein mes',
-    sizeDesc: 'Korter dan 15 cm',
-    basePrice: 650,
-  },
-  {
-    id: 1,
-    name: 'Normaal mes',
-    sizeDesc: '15 tot 19,99 cm',
-    basePrice: 850,
-    badge: 'Meest gekozen'
-  },
-  {
-    id: 2,
-    name: 'Groot mes',
-    sizeDesc: '20 tot en met 25 cm',
-    basePrice: 1050,
-  },
-  {
-    id: 3,
-    name: 'Extra groot',
-    sizeDesc: 'Langer dan 25 cm',
-    basePrice: 0,
-  }
-];
+import { SLIJPMAAT_INFO, STUDENT_PRICE_CENTS } from '../data/siteData';
+import { OrderTermsCheckbox } from './order-terms-checkbox';
 
 const SELF_DROPOFF_ADDRESS = SLIJPMAAT_INFO.fullAddress;
 
 export const ParticulierenCalculator: React.FC = () => {
+  const { t, language } = useTranslation();
+  const formatEuroCents = (cents: number) => formatMoney(cents, language);
+  const prices = getPrices(language);
+  const chipRepairPrice = formatEuro(prices.chipRepair.price, language);
+  const reprofilingPrice = formatEuro(prices.profileRepair.price, language);
+  const knifeCategories = [prices.small, prices.normal, prices.large, prices.extraLarge].map((category, index) => ({
+    id: index,
+    name: index === 3 ? t('Extra groot', category.name) : category.name,
+    sizeDesc: category.size,
+    basePrice: Math.round(category.price * 100),
+    badge: index === 1 ? t('Meest gekozen', 'Most popular') : undefined,
+  }));
   const funnel = useOrderFunnel('consumer');
   const [counts, setCounts] = useState<number[]>([0, 0, 0, 0]);
   const [isStudent, setIsStudent] = useState<boolean>(false);
@@ -75,7 +53,13 @@ export const ParticulierenCalculator: React.FC = () => {
   const [showMeasureHelp, setShowMeasureHelp] = useState<boolean>(false);
   const [showDamageHelp, setShowDamageHelp] = useState<boolean>(false);
   const [showSpecialRequest, setShowSpecialRequest] = useState<boolean>(false);
-  const [errorMsg, setErrorMsg] = useState<string>('');
+  const [errorField, setErrorField] = useState<'knives' | 'postcode' | 'address' | 'name' | 'terms' | null>(null);
+  const errors = {
+    knives: t('Kies minimaal 1 mes om te laten slijpen.', 'Choose at least one knife to sharpen.'),
+    postcode: t('Vul een geldige postcode in, bijvoorbeeld 3513 AB.', 'Enter a valid Dutch postcode, such as 3513 AB.'),
+    address: t('Vul je straat en huisnummer in.', 'Enter your street and house number.'),
+    name: t('Vul je voor- en achternaam in.', 'Enter your first and last name.'),
+  };
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [confirmedNoSerratedKnives, setConfirmedNoSerratedKnives] = useState(false);
   const [showKnifeConfirmationError, setShowKnifeConfirmationError] = useState(false);
@@ -87,13 +71,13 @@ export const ParticulierenCalculator: React.FC = () => {
   const hasExtraLarge = counts[3] > 0;
 
   // Sharpening calculation
-  const standardSharpeningCents = KNIFE_CATEGORIES.reduce((total, cat, idx) => {
+  const standardSharpeningCents = knifeCategories.reduce((total, cat, idx) => {
     return total + counts[idx] * cat.basePrice;
   }, 0);
 
   // Student discount for small, normal and large knives
   const studentDiscountCents = isStudent
-    ? KNIFE_CATEGORIES.slice(0, 3).reduce((total, cat, idx) => {
+    ? knifeCategories.slice(0, 3).reduce((total, cat, idx) => {
         const discountPerKnife = Math.max(0, cat.basePrice - STUDENT_PRICE_CENTS);
         return total + counts[idx] * discountPerKnife;
       }, 0)
@@ -119,13 +103,13 @@ export const ParticulierenCalculator: React.FC = () => {
       next[idx] = Math.max(0, Math.min(99, next[idx] + delta));
       return next;
     });
-    setErrorMsg('');
+    setErrorField(null);
   };
 
   const handleOrderClick = (e: React.MouseEvent) => {
     if (!confirmedNoSerratedKnives || !acceptedTerms) {
       e.preventDefault();
-      setErrorMsg(acceptedTerms ? '' : ORDER_TERMS_ERROR);
+      setErrorField(acceptedTerms ? null : 'terms');
       setShowKnifeConfirmationError(!confirmedNoSerratedKnives);
       if (!confirmedNoSerratedKnives) funnel.invalid('knives');
       document.getElementById(confirmedNoSerratedKnives ? 'calc-order-terms' : 'calc-no-serrated-knives')?.focus();
@@ -133,7 +117,7 @@ export const ParticulierenCalculator: React.FC = () => {
     }
     if (totalKnives < 1) {
       e.preventDefault();
-      setErrorMsg('Kies minimaal 1 mes om te laten slijpen.');
+      setErrorField('knives');
       funnel.invalid('knives');
       document.getElementById('calculator-knives-heading')?.focus();
       return;
@@ -141,14 +125,14 @@ export const ParticulierenCalculator: React.FC = () => {
     if (!selfDropoff) {
       if (!hasValidPostcode) {
         e.preventDefault();
-        setErrorMsg('Vul een geldige postcode in, bijvoorbeeld 3513 AB.');
+        setErrorField('postcode');
         funnel.invalid('postcode');
         document.getElementById('calc-postcode-input')?.focus();
         return;
       }
       if (!address.trim() || address.trim().length < 3) {
         e.preventDefault();
-        setErrorMsg('Vul je straat en huisnummer in.');
+        setErrorField('address');
         funnel.invalid('address');
         document.getElementById('calc-address-input')?.focus();
         return;
@@ -156,75 +140,75 @@ export const ParticulierenCalculator: React.FC = () => {
     }
     if (!name.trim()) {
       e.preventDefault();
-      setErrorMsg('Vul je voor- en achternaam in.');
+      setErrorField('name');
       funnel.invalid('name');
       document.getElementById('calc-name-input')?.focus();
       return;
     }
 
     // Build the WhatsApp message
-    let deliveryText = 'Postcode nodig';
+    let deliveryText = t('Postcode nodig', 'Postcode required');
     if (selfDropoff) {
-      deliveryText = '€0,00 (zelf brengen & ophalen)';
+      deliveryText = t('€0,00 (zelf brengen & ophalen)', '€0.00 (drop off and collect in person)');
     } else if (deliveryFeeCents === 0) {
-      deliveryText = 'Gratis';
+      deliveryText = t('Gratis', 'Free');
     } else if (deliveryFeeCents !== null) {
       deliveryText = formatEuroCents(deliveryFeeCents);
     } else if (isOutsideArea) {
-      deliveryText = 'Haal-/brengmogelijkheid en prijs op aanvraag (buiten vast bezorggebied)';
+      deliveryText = t('Haal-/brengmogelijkheid en prijs op aanvraag (buiten vast bezorggebied)', 'Collection, delivery and pricing on request (outside the regular delivery area)');
     }
 
-    let totalText = 'Op aanvraag';
+    let totalText = t('Op aanvraag', 'On request');
     if (!hasExtraLarge && deliveryFeeCents !== null && !isOutsideArea) {
       totalText = formatEuroCents(finalSharpeningCents + deliveryFeeCents);
     }
 
     const lines = [
-      'Hoi Slijpmaat!',
+      t('Hoi Slijpmaat!', 'Hi Slijpmaat!'),
       '',
-      'Ik wil graag een slijpbeurt plannen voor mijn messen:',
+      t('Ik wil graag een slijpbeurt plannen voor mijn messen:', 'I would like to book a sharpening for my knives:'),
       '',
-      `Naam: ${name.trim()}`,
-      `Service: ${selfDropoff ? 'Ik kom zelf langs op afspraak' : 'Ophalen en bezorgen aan huis'}`
+      `${t('Naam', 'Name')}: ${name.trim()}`,
+      `Service: ${selfDropoff ? t('Ik kom zelf langs op afspraak', 'I will drop off my knives by appointment') : t('Ophalen en bezorgen aan huis', 'Home collection and delivery')}`
     ];
 
     if (!selfDropoff) {
-      lines.push(`Adres: ${address.trim()}`, `Postcode: ${cleanPostcode}`);
+      lines.push(`${t('Adres', 'Address')}: ${address.trim()}`, `Postcode: ${cleanPostcode}`);
     } else {
-      lines.push(`Afspraaklocatie: ${SELF_DROPOFF_ADDRESS}`);
+      lines.push(`${t('Afspraaklocatie', 'Appointment address')}: ${SELF_DROPOFF_ADDRESS}`);
     }
 
-    lines.push('', `Aantal messen: ${totalKnives}`, `StudentenMaat: ${isStudent ? 'Ja' : 'Nee'}`);
+    lines.push('', `${t('Aantal messen', 'Number of knives')}: ${totalKnives}`, `StudentenMaat: ${isStudent ? t('Ja', 'Yes') : t('Nee', 'No')}`);
 
-    KNIFE_CATEGORIES.forEach((cat, idx) => {
+    knifeCategories.forEach((cat, idx) => {
       if (counts[idx] > 0) {
         const itemPrice = idx === 3
-          ? 'Op aanvraag'
+          ? t('Op aanvraag', 'On request')
           : formatEuroCents(counts[idx] * cat.basePrice);
         lines.push(`${counts[idx]} × ${cat.name} (${cat.sizeDesc}): ${itemPrice}`);
       }
     });
 
-    lines.push('', `${hasExtraLarge && standardSharpeningCents > 0 ? 'Bekend slijpwerk' : 'Messen slijpen'}: ${hasExtraLarge && standardSharpeningCents === 0 ? 'Op aanvraag' : formatEuroCents(standardSharpeningCents)}`);
-    if (studentDiscountCents > 0) lines.push(`StudentenMaat voordeel: − ${formatEuroCents(studentDiscountCents)}`);
-    if (hasExtraLarge) lines.push('Extra groot / ander slijpwerk: prijs op aanvraag, niet inbegrepen in bekend slijpwerk.');
+    lines.push('', `${hasExtraLarge && standardSharpeningCents > 0 ? t('Bekend slijpwerk', 'Itemised sharpening') : t('Messen slijpen', 'Knife sharpening')}: ${hasExtraLarge && standardSharpeningCents === 0 ? t('Op aanvraag', 'On request') : formatEuroCents(standardSharpeningCents)}`);
+    if (studentDiscountCents > 0) lines.push(`${t('StudentenMaat voordeel', 'Student discount')}: − ${formatEuroCents(studentDiscountCents)}`);
+    if (hasExtraLarge) lines.push(t('Extra groot / ander slijpwerk: prijs op aanvraag, niet inbegrepen in bekend slijpwerk.', 'Extra-large knives or other sharpening work are quoted separately and are not included in the itemised sharpening.'));
     lines.push(
-      `${selfDropoff ? 'Zelf brengen & ophalen' : 'Ophalen & bezorgen'}: ${deliveryText}`,
-      `Totaal geschat: ${totalText}`,
-      '(Eventuele reparaties of chips niet inbegrepen)'
+      `${selfDropoff ? t('Zelf brengen & ophalen', 'Drop off and collect in person') : t('Ophalen & bezorgen', 'Collection & delivery')}: ${deliveryText}`,
+      `${t('Totaal geschat', 'Estimated total')}: ${totalText}`,
+      t('(Eventuele reparaties of chips niet inbegrepen)', '(Any repairs or chip removal are excluded)')
     );
 
     if (notes.trim()) {
-      lines.push('', `Opmerking: ${notes.trim()}`);
+      lines.push('', `${t('Opmerking', 'Note')}: ${notes.trim()}`);
     }
 
     if (hasExtraLarge && specialRequest.trim()) {
-      lines.push('', `Extra groot / ander slijpwerk: ${specialRequest.trim()}`);
+      lines.push('', `${t('Extra groot / ander slijpwerk', 'Extra-large knives or other sharpening work')}: ${specialRequest.trim()}`);
     }
 
     lines.push(
       '',
-      selfDropoff ? 'Wanneer kan ik mijn messen brengen?' : 'Wanneer kan mijn Maat langskomen?'
+      selfDropoff ? t('Wanneer kan ik mijn messen brengen?', 'When can I drop off my knives?') : t('Wanneer kan mijn Maat langskomen?', 'When can you come by?')
     );
 
     funnel.open('whatsapp');
@@ -239,7 +223,7 @@ export const ParticulierenCalculator: React.FC = () => {
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E8EFE8] font-heading text-xs font-bold text-[#3B7F4B]">1</span>
-                <h3 id="calculator-knives-heading" tabIndex={-1} className="font-heading text-xl font-bold text-[#3B7F4B] sm:text-2xl">Kies je messen</h3>
+                <h3 id="calculator-knives-heading" tabIndex={-1} className="font-heading text-xl font-bold text-[#3B7F4B] sm:text-2xl">{t('Kies je messen', 'Choose your knives')}</h3>
               </div>
               <button
                 type="button"
@@ -249,19 +233,19 @@ export const ParticulierenCalculator: React.FC = () => {
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-2 text-xs font-bold text-[#3B7F4B] hover:bg-[#E8EFE8]"
               >
                 <Info className="h-4 w-4" aria-hidden="true" />
-                <span className="hidden sm:inline">Hoe meet je?</span>
-                <span className="sm:hidden">Meten</span>
+                <span className="hidden sm:inline">{t('Hoe meet je?', 'How to measure?')}</span>
+                <span className="sm:hidden">{t('Meten', 'Measuring')}</span>
               </button>
             </div>
 
             {showMeasureHelp && (
               <p id="calculator-measure-help" className="mt-3 rounded-xl bg-[#E8EFE8]/60 px-3 py-2.5 text-xs leading-relaxed text-[#203728]">
-                Meet alleen het lemmet, recht vanaf het handvat tot de punt. Het handvat telt niet mee.
+                {t('Meet alleen het lemmet, recht vanaf het handvat tot de punt. Het handvat telt niet mee.', 'Measure the blade in a straight line from the handle to the tip. Leave out the handle.')}
               </p>
             )}
 
-            <ul role="list" aria-label="Slijptarieven per mes" className="mt-3">
-              {KNIFE_CATEGORIES.slice(0, 3).map((cat, idx) => {
+            <ul role="list" aria-label={t('Slijptarieven per mes', 'Sharpening prices per knife')} className="mt-3">
+              {knifeCategories.slice(0, 3).map((cat, idx) => {
                 const count = counts[idx];
                 const currentPrice = formatEuroCents(isStudent ? STUDENT_PRICE_CENTS : cat.basePrice);
                 return (
@@ -275,7 +259,7 @@ export const ParticulierenCalculator: React.FC = () => {
                       </div>
                       <p className="mt-0.5 text-[11px] text-[#657068] sm:text-xs">{cat.sizeDesc}</p>
                       <p className="mt-0.5 font-heading text-sm font-bold text-[#3B7F4B]">
-                        {currentPrice} <span className="text-[11px] font-medium text-[#657068] sm:text-xs">per mes</span>
+                        {currentPrice} <span className="text-[11px] font-medium text-[#657068] sm:text-xs">{t('per mes', 'per knife')}</span>
                         {isStudent && <span className="ml-1 text-[10px] font-medium text-[#657068]">StudentenMaat</span>}
                       </p>
                     </div>
@@ -285,7 +269,7 @@ export const ParticulierenCalculator: React.FC = () => {
                         type="button"
                         onClick={() => updateCount(idx, -1)}
                         disabled={count === 0}
-                        aria-label={`Minder ${cat.name}`}
+                        aria-label={t(`Minder ${cat.name}`, `Remove one ${cat.name.toLowerCase()}`)}
                         className="flex h-10 w-10 items-center justify-center text-[#3B7F4B] hover:bg-[#E8EFE8] disabled:cursor-not-allowed disabled:opacity-30"
                       >
                         <Minus className="h-4 w-4" />
@@ -294,7 +278,7 @@ export const ParticulierenCalculator: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => updateCount(idx, 1)}
-                        aria-label={`Meer ${cat.name}`}
+                        aria-label={t(`Meer ${cat.name}`, `Add one ${cat.name.toLowerCase()}`)}
                         className="flex h-10 w-10 items-center justify-center text-[#3B7F4B] hover:bg-[#E8EFE8]"
                       >
                         <Plus className="h-4 w-4" />
@@ -313,24 +297,24 @@ export const ParticulierenCalculator: React.FC = () => {
                   className="flex min-h-12 w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left"
                 >
                   <span className="min-w-0">
-                    <span className="block font-heading text-sm font-bold text-[#203728]">Langer dan 25 cm of iets anders?</span>
-                    <span className="block text-[11px] text-[#657068]">Bijv. een bijl of extra groot mes</span>
-                    <span className="mt-0.5 block font-heading text-sm font-bold text-[#3B7F4B]">Op aanvraag</span>
+                    <span className="block font-heading text-sm font-bold text-[#203728]">{t('Langer dan 25 cm of iets anders?', 'Over 25 cm or something else?')}</span>
+                    <span className="block text-[11px] text-[#657068]">{t('Bijv. een bijl of extra groot mes', 'E.g. an axe or extra-large knife')}</span>
+                    <span className="mt-0.5 block font-heading text-sm font-bold text-[#3B7F4B]">{t('Op aanvraag', 'On request')}</span>
                   </span>
                   <ChevronDown className={`h-4 w-4 shrink-0 text-[#3B7F4B] transition-transform ${showSpecialRequest ? 'rotate-180' : ''}`} />
                 </button>
                 {showSpecialRequest && (
                   <div id="calculator-special-request" className="border-t border-[#d9e1d7] p-3">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-xs font-semibold text-[#203728]">Aantal</span>
+                      <span className="text-xs font-semibold text-[#203728]">{t('Aantal', 'Quantity')}</span>
                       <div className="flex items-center overflow-hidden rounded-xl border border-[#d9e1d7] bg-white">
-                        <button type="button" onClick={() => updateCount(3, -1)} disabled={counts[3] === 0} aria-label="Minder extra groot of ander slijpwerk" className="flex h-10 w-10 items-center justify-center text-[#3B7F4B] disabled:opacity-30"><Minus className="h-4 w-4" /></button>
+                        <button type="button" onClick={() => updateCount(3, -1)} disabled={counts[3] === 0} aria-label={t('Minder extra groot of ander slijpwerk', 'Remove an extra-large knife or other item')} className="flex h-10 w-10 items-center justify-center text-[#3B7F4B] disabled:opacity-30"><Minus className="h-4 w-4" /></button>
                         <output aria-live="polite" className="w-7 text-center font-heading text-sm font-bold text-[#203728]">{counts[3]}</output>
-                        <button type="button" onClick={() => updateCount(3, 1)} aria-label="Meer extra groot of ander slijpwerk" className="flex h-10 w-10 items-center justify-center text-[#3B7F4B]"><Plus className="h-4 w-4" /></button>
+                        <button type="button" onClick={() => updateCount(3, 1)} aria-label={t('Meer extra groot of ander slijpwerk', 'Add an extra-large knife or other item')} className="flex h-10 w-10 items-center justify-center text-[#3B7F4B]"><Plus className="h-4 w-4" /></button>
                       </div>
                     </div>
-                    <label htmlFor="calculator-special-notes" className="mt-3 block text-xs font-semibold text-[#203728]">Wat wil je laten slijpen?</label>
-                    <textarea id="calculator-special-notes" value={specialRequest} onChange={(e) => setSpecialRequest(e.target.value)} maxLength={500} rows={2} placeholder="Beschrijf wat je wilt laten slijpen." className="mt-1.5 w-full rounded-xl border border-[#b6c1b6] bg-white p-3 text-sm text-[#203728] placeholder-[#9ca3af] focus:border-[#3B7F4B] focus:outline-none focus:ring-1 focus:ring-[#3B7F4B]" />
+                    <label htmlFor="calculator-special-notes" className="mt-3 block text-xs font-semibold text-[#203728]">{t('Wat wil je laten slijpen?', 'What would you like sharpened?')}</label>
+                    <textarea id="calculator-special-notes" value={specialRequest} onChange={(e) => setSpecialRequest(e.target.value)} maxLength={500} rows={2} placeholder={t('Beschrijf wat je wilt laten slijpen.', 'Describe what you would like sharpened.')} className="mt-1.5 w-full rounded-xl border border-[#b6c1b6] bg-white p-3 text-sm text-[#203728] placeholder-[#9ca3af] focus:border-[#3B7F4B] focus:outline-none focus:ring-1 focus:ring-[#3B7F4B]" />
                   </div>
                 )}
               </li>
@@ -339,41 +323,41 @@ export const ParticulierenCalculator: React.FC = () => {
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#d9e1d7] bg-[#FAFAF8] px-3.5 py-2.5 hover:border-[#3B7F4B]/40">
                 <input type="checkbox" checked={isStudent} onChange={(e) => { setIsStudent(e.target.checked); funnel.select('student_rate'); }} className="h-5 w-5 shrink-0 rounded accent-[#3B7F4B]" />
-                <span className="font-heading text-sm font-bold text-[#203728]">Ik ben een StudentenMaat</span>
+                <span className="font-heading text-sm font-bold text-[#203728]">{t('Ik ben een StudentenMaat', 'Apply the StudentenMaat rate')}</span>
               </label>
 
               <div className="rounded-xl border border-[#d9e1d7] bg-[#FAFAF8]">
                 <button type="button" onClick={() => setShowDamageHelp(!showDamageHelp)} aria-expanded={showDamageHelp} aria-controls="calculator-damage-details" className="flex min-h-12 w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-sm font-bold text-[#203728]">
-                  <span className="flex items-center gap-2"><Wrench aria-hidden="true" className="h-4 w-4 shrink-0 text-[#3B7F4B]" /><span>Schade of extra wensen?</span></span>
+                  <span className="flex items-center gap-2"><Wrench aria-hidden="true" className="h-4 w-4 shrink-0 text-[#3B7F4B]" /><span>{t('Schade of extra wensen?', 'Damage or special requests?')}</span></span>
                   <ChevronDown className={`h-4 w-4 shrink-0 text-[#3B7F4B] transition-transform ${showDamageHelp ? 'rotate-180' : ''}`} />
                 </button>
                 {showDamageHelp && (
                   <div id="calculator-damage-details" className="border-t border-[#d9e1d7] p-3">
-                    <p className="text-xs leading-relaxed text-[#657068]">Kleine chip +{CHIP_REPAIR_PRICE_LABEL} · nieuw profiel +€8,50. Reparaties bespreken we vooraf.</p>
-                    <label htmlFor="calculator-damage-notes" className="mt-2.5 block text-xs font-semibold text-[#203728]">Toelichting (optioneel)</label>
-                    <textarea id="calculator-damage-notes" value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={500} rows={2} placeholder="Bijv. 1 koksmes heeft een chip." className="mt-1.5 w-full rounded-xl border border-[#b6c1b6] bg-white p-3 text-sm text-[#203728] placeholder-[#9ca3af] focus:border-[#3B7F4B] focus:outline-none focus:ring-1 focus:ring-[#3B7F4B]" />
+                    <p className="text-xs leading-relaxed text-[#657068]">{t(`Kleine chip +${chipRepairPrice} · nieuw profiel +${reprofilingPrice}. Reparaties bespreken we vooraf.`, `Small chip repair +${chipRepairPrice} · reprofiling +${reprofilingPrice}. We agree repairs with you in advance.`)}</p>
+                    <label htmlFor="calculator-damage-notes" className="mt-2.5 block text-xs font-semibold text-[#203728]">{t('Toelichting (optioneel)', 'Notes (optional)')}</label>
+                    <textarea id="calculator-damage-notes" value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={500} rows={2} placeholder={t('Bijv. 1 koksmes heeft een chip.', 'E.g. one chef’s knife has a chip.')} className="mt-1.5 w-full rounded-xl border border-[#b6c1b6] bg-white p-3 text-sm text-[#203728] placeholder-[#9ca3af] focus:border-[#3B7F4B] focus:outline-none focus:ring-1 focus:ring-[#3B7F4B]" />
                   </div>
                 )}
               </div>
             </div>
 
-            <p className="mt-3 text-xs font-semibold text-[#657068]">We slijpen alleen gladde messen, dus geen kartelmessen.</p>
+            <p className="mt-3 text-xs font-semibold text-[#657068]">{t('We slijpen alleen gladde messen, dus geen kartelmessen.', 'We sharpen plain-edge knives only.')}</p>
           </section>
 
           <section aria-labelledby="calculator-delivery-heading" className="mt-5 border-t border-[#d9e1d7] pt-5 sm:mt-7 sm:pt-7">
             <div className="flex items-center gap-2.5">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E8EFE8] font-heading text-xs font-bold text-[#3B7F4B]">2</span>
-              <h3 id="calculator-delivery-heading" className="font-heading text-xl font-bold text-[#3B7F4B] sm:text-2xl">Ophalen of langskomen?</h3>
+              <h3 id="calculator-delivery-heading" className="font-heading text-xl font-bold text-[#3B7F4B] sm:text-2xl">{t('Ophalen of langskomen?', 'Collection or drop-off?')}</h3>
             </div>
 
             <div className="mt-3 grid grid-cols-2 gap-2.5">
-              <button type="button" aria-pressed={!selfDropoff} onClick={() => { setSelfDropoff(false); setErrorMsg(''); funnel.select('service'); }} className={`min-h-[68px] rounded-2xl border-2 p-3 text-left ${!selfDropoff ? 'border-[#3B7F4B] bg-[#E8EFE8]/60' : 'border-[#d9e1d7] bg-white'}`}>
-                <span className="flex items-start justify-between gap-1 font-heading text-sm font-bold text-[#203728]">Ophalen &amp; bezorgen{!selfDropoff && <Check className="h-4 w-4 shrink-0 text-[#3B7F4B]" />}</span>
-                <span className="mt-1 block text-[10px] leading-snug text-[#657068] sm:text-xs">Gratis vanaf €35</span>
+              <button type="button" aria-pressed={!selfDropoff} onClick={() => { setSelfDropoff(false); setErrorField(null); funnel.select('service'); }} className={`min-h-[68px] rounded-2xl border-2 p-3 text-left ${!selfDropoff ? 'border-[#3B7F4B] bg-[#E8EFE8]/60' : 'border-[#d9e1d7] bg-white'}`}>
+                <span className="flex items-start justify-between gap-1 font-heading text-sm font-bold text-[#203728]">{t('Ophalen & bezorgen', 'Collection & delivery')}{!selfDropoff && <Check className="h-4 w-4 shrink-0 text-[#3B7F4B]" />}</span>
+                <span className="mt-1 block text-[10px] leading-snug text-[#657068] sm:text-xs">{t('Gratis vanaf €35', 'Free on orders of €35 or more')}</span>
               </button>
-              <button type="button" aria-pressed={selfDropoff} onClick={() => { setSelfDropoff(true); setErrorMsg(''); funnel.select('service'); }} className={`min-h-[68px] rounded-2xl border-2 p-3 text-left ${selfDropoff ? 'border-[#3B7F4B] bg-[#E8EFE8]/60' : 'border-[#d9e1d7] bg-white'}`}>
-                <span className="flex items-start justify-between gap-1 font-heading text-sm font-bold text-[#203728]">Zelf langskomen{selfDropoff && <Check className="h-4 w-4 shrink-0 text-[#3B7F4B]" />}</span>
-                <span className="mt-1 block text-[10px] leading-snug text-[#657068] sm:text-xs">Op afspraak · gratis</span>
+              <button type="button" aria-pressed={selfDropoff} onClick={() => { setSelfDropoff(true); setErrorField(null); funnel.select('service'); }} className={`min-h-[68px] rounded-2xl border-2 p-3 text-left ${selfDropoff ? 'border-[#3B7F4B] bg-[#E8EFE8]/60' : 'border-[#d9e1d7] bg-white'}`}>
+                <span className="flex items-start justify-between gap-1 font-heading text-sm font-bold text-[#203728]">{t('Zelf langskomen', 'Drop off in person')}{selfDropoff && <Check className="h-4 w-4 shrink-0 text-[#3B7F4B]" />}</span>
+                <span className="mt-1 block text-[10px] leading-snug text-[#657068] sm:text-xs">{t('Op afspraak · gratis', 'By appointment · free')}</span>
               </button>
             </div>
 
@@ -382,37 +366,37 @@ export const ParticulierenCalculator: React.FC = () => {
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
                     <label htmlFor="calc-postcode-input" className="mb-1 block text-xs font-bold text-[#203728]">Postcode</label>
-                    <input id="calc-postcode-input" type="text" value={postcode} onChange={(e) => { setPostcode(e.target.value); setErrorMsg(''); }} maxLength={7} autoComplete="postal-code" placeholder="3513 AB" className="w-full rounded-xl border border-[#b6c1b6] bg-white px-3.5 py-2.5 text-sm font-semibold text-[#203728] placeholder-[#9ca3af] focus:border-[#3B7F4B] focus:outline-none focus:ring-1 focus:ring-[#3B7F4B]" />
+                    <input id="calc-postcode-input" type="text" value={postcode} onChange={(e) => { setPostcode(e.target.value); setErrorField(null); }} maxLength={7} autoComplete="postal-code" placeholder="3513 AB" className="w-full rounded-xl border border-[#b6c1b6] bg-white px-3.5 py-2.5 text-sm font-semibold text-[#203728] placeholder-[#9ca3af] focus:border-[#3B7F4B] focus:outline-none focus:ring-1 focus:ring-[#3B7F4B]" />
                   </div>
                   <div>
-                    <label htmlFor="calc-address-input" className="mb-1 block text-xs font-bold text-[#203728]">Straat en huisnummer</label>
+                    <label htmlFor="calc-address-input" className="mb-1 block text-xs font-bold text-[#203728]">{t('Straat en huisnummer', 'Street and house number')}</label>
                     <input id="calc-address-input" type="text" value={address} onChange={(e) => setAddress(e.target.value)} maxLength={100} autoComplete="street-address" placeholder="Oudegracht 120" className="w-full rounded-xl border border-[#b6c1b6] bg-white px-3.5 py-2.5 text-sm text-[#203728] placeholder-[#9ca3af] focus:border-[#3B7F4B] focus:outline-none focus:ring-1 focus:ring-[#3B7F4B]" />
                   </div>
                 </div>
 
                 <div aria-live="polite" className="mt-2.5 rounded-xl bg-[#FAFAF8] px-3 py-2.5 text-xs leading-relaxed text-[#203728]">
                   {!cleanPostcode || cleanPostcode.length < 4 ? (
-                    <span className="text-[#657068]">Vul je postcode in voor het bezorgtarief.</span>
+                    <span className="text-[#657068]">{t('Vul je postcode in voor het bezorgtarief.', 'Enter your postcode to see the delivery fee.')}</span>
                   ) : !hasValidPostcode ? (
-                    <span className="font-medium text-[#C95E3E]">Vul een geldige postcode in, bijvoorbeeld 3513 AB.</span>
+                    <span className="font-medium text-[#C95E3E]">{t('Vul een geldige postcode in, bijvoorbeeld 3513 AB.', 'Enter a valid Dutch postcode, such as 3513 AB.')}</span>
                   ) : isOutsideArea ? (
-                    <span className="font-medium text-[#C95E3E]">Buiten het vaste bezorggebied: mogelijkheid en prijs op aanvraag.</span>
+                    <span className="font-medium text-[#C95E3E]">{t('Buiten het vaste bezorggebied: mogelijkheid en prijs op aanvraag.', 'Outside our regular delivery area. Ask us about options and pricing.')}</span>
                   ) : deliveryFeeCents === 0 ? (
-                    <span className="flex items-center gap-1.5 font-bold text-[#3B7F4B]"><Check className="h-4 w-4" />Ophalen en terugbrengen is gratis.</span>
+                    <span className="flex items-center gap-1.5 font-bold text-[#3B7F4B]"><Check className="h-4 w-4" />{t('Ophalen en terugbrengen is gratis.', 'Collection and return delivery are free.')}</span>
                   ) : (
-                    <span><strong>{formatEuroCents(deliveryFeeCents!)}</strong> voor ophalen en terugbrengen. <span className="font-semibold text-[#3B7F4B]">Nog {formatEuroCents(amountUntilFreeDeliveryCents)} tot gratis bezorging.</span></span>
+                    <span><strong>{formatEuroCents(deliveryFeeCents!)}</strong>{t(' voor ophalen en terugbrengen. ', ' for collection and return delivery. ')}<span className="font-semibold text-[#3B7F4B]">{t(`Nog ${formatEuroCents(amountUntilFreeDeliveryCents)} tot gratis bezorging.`, `Spend ${formatEuroCents(amountUntilFreeDeliveryCents)} more for free delivery.`)}</span></span>
                   )}
                 </div>
               </div>
             ) : (
               <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-[#E8EFE8]/60 px-3.5 py-3 text-sm text-[#203728]">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#3B7F4B]" aria-hidden="true" />
-                <span><strong>Afspraaklocatie:</strong><br />{SELF_DROPOFF_ADDRESS}</span>
+                <span><strong>{t('Afspraaklocatie:', 'Appointment address:')}</strong><br />{SELF_DROPOFF_ADDRESS}</span>
               </div>
             )}
 
             <div className="mt-3">
-              <label htmlFor="calc-name-input" className="mb-1 block text-xs font-bold text-[#203728]">Voor- en achternaam</label>
+              <label htmlFor="calc-name-input" className="mb-1 block text-xs font-bold text-[#203728]">{t('Voor- en achternaam', 'First and last name')}</label>
               <input id="calc-name-input" type="text" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="name" placeholder="Sophie de Vries" className="w-full rounded-xl border border-[#b6c1b6] bg-white px-3.5 py-2.5 text-sm text-[#203728] placeholder-[#9ca3af] focus:border-[#3B7F4B] focus:outline-none focus:ring-1 focus:ring-[#3B7F4B]" />
             </div>
           </section>
@@ -421,16 +405,16 @@ export const ParticulierenCalculator: React.FC = () => {
         <aside className="lg:sticky lg:top-24 lg:col-span-5" aria-labelledby="calculator-summary-heading">
           <div className="overflow-hidden rounded-[1.75rem] border border-[#d9e1d7] bg-[#FAFAF8] p-4 shadow-sm sm:p-6 lg:p-7">
             <div className="flex items-center justify-between border-b border-[#d9e1d7] pb-3">
-              <h3 id="calculator-summary-heading" className="font-heading text-xl font-bold text-[#3B7F4B]">Jouw slijpbeurt</h3>
-              <span className="rounded-full bg-[#E8EFE8] px-2.5 py-1 text-xs font-bold text-[#3B7F4B]">{totalKnives} {totalKnives === 1 ? 'mes' : 'messen'}</span>
+              <h3 id="calculator-summary-heading" className="font-heading text-xl font-bold text-[#3B7F4B]">{t('Jouw slijpbeurt', 'Your sharpening order')}</h3>
+              <span className="rounded-full bg-[#E8EFE8] px-2.5 py-1 text-xs font-bold text-[#3B7F4B]">{totalKnives} {totalKnives === 1 ? t('mes', 'knife') : t('messen', 'knives')}</span>
             </div>
 
             <div className="space-y-2 border-b border-[#d9e1d7] py-4 text-sm">
               {totalKnives === 0 ? (
-                <p className="text-xs italic text-[#9ca3af]">Kies minimaal één mes om je prijs te zien.</p>
-              ) : KNIFE_CATEGORIES.map((cat, idx) => {
+                <p className="text-xs italic text-[#9ca3af]">{t('Kies minimaal één mes om je prijs te zien.', 'Choose at least one knife to see your price.')}</p>
+              ) : knifeCategories.map((cat, idx) => {
                 if (counts[idx] === 0) return null;
-                const itemPrice = idx === 3 ? 'Op aanvraag' : formatEuroCents(counts[idx] * cat.basePrice);
+                const itemPrice = idx === 3 ? t('Op aanvraag', 'On request') : formatEuroCents(counts[idx] * cat.basePrice);
                 return (
                   <div key={cat.id} className="flex items-center justify-between gap-3 text-xs sm:text-sm">
                     <span className="font-medium text-[#203728]">{counts[idx]} × {cat.name}</span>
@@ -441,22 +425,22 @@ export const ParticulierenCalculator: React.FC = () => {
             </div>
 
             <div className="space-y-2.5 py-4 text-xs sm:text-sm">
-              <div className="flex items-center justify-between gap-3"><span className="text-[#657068]">{hasExtraLarge && standardSharpeningCents > 0 ? 'Bekend slijpwerk' : 'Messen slijpen'}</span><span className="font-heading font-bold text-[#203728]">{hasExtraLarge && standardSharpeningCents === 0 ? 'Op aanvraag' : formatEuroCents(standardSharpeningCents)}</span></div>
+              <div className="flex items-center justify-between gap-3"><span className="text-[#657068]">{hasExtraLarge && standardSharpeningCents > 0 ? t('Bekend slijpwerk', 'Itemised sharpening') : t('Messen slijpen', 'Knife sharpening')}</span><span className="font-heading font-bold text-[#203728]">{hasExtraLarge && standardSharpeningCents === 0 ? t('Op aanvraag', 'On request') : formatEuroCents(standardSharpeningCents)}</span></div>
               {isStudent && studentDiscountCents > 0 && (
-                <div className="flex items-center justify-between gap-3 text-[#C95E3E]"><span>StudentenMaat voordeel</span><span className="font-heading font-bold">− {formatEuroCents(studentDiscountCents)}</span></div>
+                <div className="flex items-center justify-between gap-3 text-[#C95E3E]"><span>{t('StudentenMaat voordeel', 'Student discount')}</span><span className="font-heading font-bold">− {formatEuroCents(studentDiscountCents)}</span></div>
               )}
-              <div className="flex items-center justify-between gap-3"><span className="text-[#657068]">{selfDropoff ? 'Zelf langskomen' : 'Ophalen & bezorgen'}</span><span className="font-heading font-bold text-[#203728]">{selfDropoff ? 'Gratis' : deliveryFeeCents === null ? (isOutsideArea ? 'Op aanvraag' : 'Postcode nodig') : deliveryFeeCents === 0 ? 'Gratis' : formatEuroCents(deliveryFeeCents)}</span></div>
+              <div className="flex items-center justify-between gap-3"><span className="text-[#657068]">{selfDropoff ? t('Zelf langskomen', 'Drop off in person') : t('Ophalen & bezorgen', 'Collection & delivery')}</span><span className="font-heading font-bold text-[#203728]">{selfDropoff ? t('Gratis', 'Free') : deliveryFeeCents === null ? (isOutsideArea ? t('Op aanvraag', 'On request') : t('Postcode nodig', 'Postcode required')) : deliveryFeeCents === 0 ? t('Gratis', 'Free') : formatEuroCents(deliveryFeeCents)}</span></div>
             </div>
 
             <div className="rounded-2xl border border-[#d9e1d7] bg-white p-4">
-              <span className="block text-xs font-semibold text-[#657068]">{hasExtraLarge || isOutsideArea ? 'Prijs op aanvraag' : selfDropoff ? 'Totaal slijpbeurt' : deliveryFeeCents === null ? 'Totaal excl. bezorging' : 'Totaal incl. bezorging'}</span>
-              <strong className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">{hasExtraLarge || isOutsideArea ? 'Op aanvraag' : formatEuroCents(finalSharpeningCents + (deliveryFeeCents || 0))}</strong>
-              {hasExtraLarge ? <p className="mt-2 text-xs leading-relaxed text-[#657068]">Afwijkend slijpwerk wordt apart geprijsd. Bekende regelprijzen blijven hierboven zichtbaar.</p> : null}
-              <p className="mt-2 text-xs leading-relaxed text-[#657068]">Eventuele reparaties of chips niet inbegrepen. We bespreken de kosten vooraf.</p>
+              <span className="block text-xs font-semibold text-[#657068]">{hasExtraLarge || isOutsideArea ? t('Prijs op aanvraag', 'Price on request') : selfDropoff ? t('Totaal slijpbeurt', 'Sharpening total') : deliveryFeeCents === null ? t('Totaal excl. bezorging', 'Total excl. delivery') : t('Totaal incl. bezorging', 'Total incl. delivery')}</span>
+              <strong className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">{hasExtraLarge || isOutsideArea ? t('Op aanvraag', 'On request') : formatEuroCents(finalSharpeningCents + (deliveryFeeCents || 0))}</strong>
+              {hasExtraLarge ? <p className="mt-2 text-xs leading-relaxed text-[#657068]">{t('Afwijkend slijpwerk wordt apart geprijsd. Bekende regelprijzen blijven hierboven zichtbaar.', 'We quote special sharpening separately. Itemised prices are shown above.')}</p> : null}
+              <p className="mt-2 text-xs leading-relaxed text-[#657068]">{t('Eventuele reparaties of chips niet inbegrepen. We bespreken de kosten vooraf.', 'Repairs and chip removal are priced separately. We agree the cost with you in advance.')}</p>
             </div>
 
-            {errorMsg && errorMsg !== ORDER_TERMS_ERROR && (
-              <div role="alert" className="mt-3 flex items-center gap-2 rounded-xl bg-[#FFF3F1] p-3 text-xs font-semibold text-[#8B2921]"><AlertCircle className="h-4 w-4 shrink-0" /><span>{errorMsg}</span></div>
+            {errorField && errorField !== 'terms' && (
+              <div role="alert" className="mt-3 flex items-center gap-2 rounded-xl bg-[#FFF3F1] p-3 text-xs font-semibold text-[#8B2921]"><AlertCircle className="h-4 w-4 shrink-0" /><span>{errors[errorField]}</span></div>
             )}
 
             <div className={`mt-4 rounded-xl border px-3 ${showKnifeConfirmationError ? 'border-red-600 bg-[#FFF3F1] text-[#8B2921]' : 'border-[#d9e1d7] bg-white text-[#203728]'}`}>
@@ -474,26 +458,26 @@ export const ParticulierenCalculator: React.FC = () => {
                   }}
                   className="size-4 shrink-0 accent-[#3B7F4B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
                 />
-                Ik heb gecontroleerd dat mijn bestelling geen kartelmes bevat.
+                {t('Ik heb gecontroleerd dat mijn bestelling geen kartelmes bevat.', 'I confirm that my order contains no serrated knives.')}
               </label>
               {showKnifeConfirmationError && (
-                <p id="calc-no-serrated-knives-error" role="alert" className="pb-2 text-xs font-semibold">Vink dit aan om verder te gaan.</p>
+                <p id="calc-no-serrated-knives-error" role="alert" className="pb-2 text-xs font-semibold">{t('Vink dit aan om verder te gaan.', 'Tick this box to continue.')}</p>
               )}
             </div>
             <OrderTermsCheckbox
               id="calc-order-terms"
               checked={acceptedTerms}
-              invalid={errorMsg === ORDER_TERMS_ERROR}
+              invalid={errorField === 'terms'}
               onChange={(checked) => {
                 setAcceptedTerms(checked);
-                if (errorMsg === ORDER_TERMS_ERROR) setErrorMsg('');
+                if (errorField === 'terms') setErrorField(null);
               }}
             />
             <button type="button" onClick={handleOrderClick} className="group mt-4 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-[#3B7F4B] px-4 py-3.5 font-heading text-sm font-bold text-white shadow-md outline-[#203728] transition hover:bg-[#315F3B] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-3 active:scale-[0.98] sm:text-base">
               <MessageCircle className="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" />
-              <span>Bestellen via WhatsApp</span>
+              <span>{t('Bestellen via WhatsApp', 'Order via WhatsApp')}</span>
             </button>
-            <p className="mt-2.5 text-center text-xs text-[#657068]">Je verstuurt het bericht zelf via WhatsApp. We reageren binnen twee uur.</p>
+            <p className="mt-2.5 text-center text-xs text-[#657068]">{t('Je verstuurt het bericht zelf via WhatsApp. We reageren binnen twee uur.', 'Send your message in WhatsApp. We reply within two hours.')}</p>
           </div>
         </aside>
       </div>

@@ -1,11 +1,13 @@
-import type { PageId } from './types';
+import type { Language, PageId } from './types';
 import { FAQS, SERVICEGEBIED_FAQS } from './data/siteData';
+import { EN_FAQS, EN_SERVICEGEBIED_FAQS } from './data/site-data-en';
 
 export const SITE_URL = 'https://slijpmaat.nl';
 export const KNIFE_SHARPENING_ARTICLE_TITLE = 'Hoe slijp je een keukenmes op een slijpsteen?';
 export const JAPANESE_KNIVES_ARTICLE_TITLE = 'Japanse messen: soorten, staal en slijpen';
 const DEFAULT_SOCIAL_IMAGE = '/assets/slijpmaat-homepage-hero.jpg';
 const DEFAULT_SOCIAL_IMAGE_ALT = 'Koksmes naast een groen kaartje met het Slijpmaat-logo';
+const EN_DEFAULT_SOCIAL_IMAGE_ALT = 'Chef’s knife beside a green card with the Slijpmaat logo';
 
 type RouteSeo = {
   pageId: PageId;
@@ -21,7 +23,7 @@ type RouteSeo = {
   articleHeadline?: string;
 };
 
-const ROUTES: RouteSeo[] = [
+const DUTCH_ROUTES: RouteSeo[] = [
   {
     pageId: 'home',
     path: '/',
@@ -145,6 +147,79 @@ const ROUTES: RouteSeo[] = [
   },
 ];
 
+const ENGLISH_COPY: Record<PageId, Pick<RouteSeo, 'path' | 'label' | 'title' | 'description' | 'imageAlt' | 'articleHeadline'>> = {
+  home: {
+    path: '/en/', label: 'Home', title: 'Knife sharpening in Utrecht | Slijpmaat',
+    description: 'Hand-sharpened knives for home cooks and restaurants in Utrecht. We collect and return your knives, often within two days.',
+    imageAlt: EN_DEFAULT_SOCIAL_IMAGE_ALT,
+  },
+  particulieren: {
+    path: '/en/home-cooks/', label: 'Home cooks', title: 'Kitchen knife sharpening prices in Utrecht | Slijpmaat',
+    description: 'Find out what it costs to sharpen your kitchen knives. Collection and return are free within our Utrecht service area on orders of €35 or more.',
+    imageAlt: 'Chef’s knife cutting thin slices from a red tomato on a wooden board',
+  },
+  horeca: {
+    path: '/en/restaurants/', label: 'Restaurants', title: 'Knife sharpening for restaurants | Slijpmaat Utrecht',
+    description: 'Have your chef’s knives sharpened by hand for your restaurant or professional kitchen. Drop off and collect your knives in Utrecht by appointment.',
+    imageAlt: 'Chef’s knife cutting thin slices from a red tomato on a wooden board',
+  },
+  werkwijze: {
+    path: '/en/how-we-sharpen/', label: 'How we sharpen', title: 'How we sharpen knives by hand | Slijpmaat',
+    description: 'See how we inspect your knife, sharpen it by hand on Japanese whetstones and finish the edge on leather, from the first check to the final inspection.',
+    imageAlt: 'Hands sharpening a kitchen knife on a yellow Japanese whetstone',
+  },
+  'ophalen-bezorgen': {
+    path: '/en/service-area/', label: 'Service area', title: 'Knife collection and delivery in Utrecht | Slijpmaat',
+    description: 'Check the collection and delivery rate for your Utrecht postcode. Home cooks and restaurants across the Netherlands can drop off by appointment.',
+    imageAlt: 'Map of Utrecht showing the standard delivery area and places served on request',
+  },
+  blogs: {
+    path: '/en/blog/', label: 'Blog', title: 'Knife sharpening and care guides | Slijpmaat',
+    description: 'Learn how to sharpen a kitchen knife on a Japanese whetstone and find out how to choose and care for Japanese knives.',
+    imageAlt: 'Green Slijpmaat card among bright green leaves',
+  },
+  'blog-hoe-slijp-je-een-mes': {
+    path: '/en/blog/how-to-sharpen-a-knife/', label: 'How to sharpen a kitchen knife on a whetstone',
+    title: 'How to sharpen a kitchen knife on a whetstone | Slijpmaat',
+    description: 'Sharpen a kitchen knife on a Japanese whetstone, step by step. Learn how to choose the right grit, hold the edge angle and remove the burr.',
+    imageAlt: 'Hands sharpening a kitchen knife on a yellow Japanese whetstone',
+    articleHeadline: 'How to sharpen a kitchen knife on a whetstone',
+  },
+  'blog-japanse-messen': {
+    path: '/en/blog/japanese-knives/', label: 'Japanese knives: types, steel and sharpening',
+    title: 'Japanese knives: types, steel and sharpening | Slijpmaat',
+    description: 'Explore Japanese knife types and steels, learn to sharpen a santoku, gyuto or nakiri, and find out when to use a sharpening service.',
+    imageAlt: 'Japanese santoku knife with a dark handle on a wooden cutting board',
+    articleHeadline: 'Japanese knives: types, steel and sharpening',
+  },
+  'over-ons': {
+    path: '/en/about/', label: 'About us', title: 'Meet Teun and Mike, knife sharpeners in Utrecht | Slijpmaat',
+    description: 'Meet Teun and Mike. Find out how Slijpmaat started at a kitchen table in Utrecht and why we sharpen knives by hand for home cooks and chefs.',
+    imageAlt: 'Slijpmaat founders Teun and Mike standing together in front of a green hedge',
+  },
+  faq: {
+    path: '/en/faq/', label: 'Frequently asked questions', title: 'Knife sharpening FAQs | Slijpmaat',
+    description: 'Find out which knives we sharpen, how we assess Japanese knives, how long sharpening takes and how collection and delivery work.',
+    imageAlt: 'Green Slijpmaat card among orange berries and green leaves',
+  },
+  'algemene-voorwaarden': {
+    path: '/en/terms-and-conditions/', label: 'Terms and conditions', title: 'Terms and conditions | Slijpmaat',
+    description: 'Read the terms and conditions for Slijpmaat orders, appointments and services.',
+    imageAlt: EN_DEFAULT_SOCIAL_IMAGE_ALT,
+  },
+  privacy: {
+    path: '/en/privacy-policy/', label: 'Privacy policy', title: 'Privacy policy | Slijpmaat',
+    description: 'Read how Slijpmaat processes, protects and stores personal information and what privacy rights you have.',
+    imageAlt: EN_DEFAULT_SOCIAL_IMAGE_ALT,
+  },
+};
+
+const localisedRoutes: Record<Language, RouteSeo[]> = {
+  nl: DUTCH_ROUTES,
+  en: DUTCH_ROUTES.map((route) => ({ ...route, ...ENGLISH_COPY[route.pageId] })),
+};
+const ROUTES = [...localisedRoutes.nl, ...localisedRoutes.en];
+
 export const NOT_FOUND_SEO = {
   path: '/404/',
   label: 'Pagina niet gevonden',
@@ -155,9 +230,22 @@ export const NOT_FOUND_SEO = {
   imageAlt: DEFAULT_SOCIAL_IMAGE_ALT,
 };
 
-export const PAGE_PATHS = Object.fromEntries(ROUTES.map((route) => [route.pageId, route.path])) as Record<PageId, string>;
+const EN_NOT_FOUND_SEO = {
+  ...NOT_FOUND_SEO,
+  path: '/en/404/',
+  label: 'Page not found',
+  title: 'Page not found | Slijpmaat',
+  description: 'This page does not exist or has moved. Return to Slijpmaat or choose another page.',
+  imageAlt: EN_DEFAULT_SOCIAL_IMAGE_ALT,
+};
+
+export const getLanguageByPath = (pathname: string): Language => /^\/en(?:\/|$)/.test(pathname) ? 'en' : 'nl';
+export const getNotFoundSeo = (language: Language) => language === 'en' ? EN_NOT_FOUND_SEO : NOT_FOUND_SEO;
+export const PAGE_PATHS = Object.fromEntries(localisedRoutes.nl.map((route) => [route.pageId, route.path])) as Record<PageId, string>;
+const EN_PAGE_PATHS = Object.fromEntries(localisedRoutes.en.map((route) => [route.pageId, route.path])) as Record<PageId, string>;
+export const getPagePaths = (language: Language) => language === 'en' ? EN_PAGE_PATHS : PAGE_PATHS;
 export const INDEXABLE_ROUTES = ROUTES.filter((route) => route.index);
-export const PRERENDER_PATHS = [...ROUTES.map((route) => route.path), NOT_FOUND_SEO.path];
+export const PRERENDER_PATHS = [...ROUTES.map((route) => route.path), NOT_FOUND_SEO.path, EN_NOT_FOUND_SEO.path];
 export const getSocialImageUrl = (metadata: Pick<RouteSeo, 'image'>) => `${SITE_URL}${metadata.image ?? DEFAULT_SOCIAL_IMAGE}`;
 export const getSocialImageAlt = (metadata: Pick<RouteSeo, 'imageAlt'>) => metadata.imageAlt ?? DEFAULT_SOCIAL_IMAGE_ALT;
 
@@ -172,7 +260,14 @@ export const getRouteByPath = (pathname: string) => {
   return ROUTES.find((route) => route.path === normalizedPath) ?? null;
 };
 
-export const getRouteByPage = (pageId: PageId) => ROUTES.find((route) => route.pageId === pageId)!;
+export const getRouteByPage = (pageId: PageId, language: Language = 'nl') =>
+  localisedRoutes[language].find((route) => route.pageId === pageId)!;
+
+export const getLanguageAlternates = (pageId: PageId | null) => pageId ? [
+  { language: 'nl', path: PAGE_PATHS[pageId] },
+  { language: 'en', path: EN_PAGE_PATHS[pageId] },
+  { language: 'x-default', path: PAGE_PATHS[pageId] },
+] : [];
 
 const faqSchema = (faqs: Array<{ q: string; a: string }>) => ({
   '@type': 'FAQPage',
@@ -185,7 +280,10 @@ const faqSchema = (faqs: Array<{ q: string; a: string }>) => ({
 
 const getStructuredData = (pathname: string) => {
   const route = getRouteByPath(pathname);
-  const metadata = route ?? NOT_FOUND_SEO;
+  const language = getLanguageByPath(pathname);
+  const languageTag = language === 'en' ? 'en' : 'nl-NL';
+  const paths = getPagePaths(language);
+  const metadata = route ?? getNotFoundSeo(language);
   const canonicalUrl = `${SITE_URL}${metadata.path}`;
   const graph: Array<Record<string, unknown>> = [
     {
@@ -193,7 +291,7 @@ const getStructuredData = (pathname: string) => {
       '@id': `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
       name: 'Slijpmaat',
-      inLanguage: 'nl-NL',
+      inLanguage: ['nl-NL', 'en'],
     },
     {
       '@type': 'WebPage',
@@ -202,20 +300,20 @@ const getStructuredData = (pathname: string) => {
       name: metadata.title,
       description: metadata.description,
       image: getSocialImageUrl(metadata),
-      inLanguage: 'nl-NL',
+      inLanguage: languageTag,
       isPartOf: { '@id': `${SITE_URL}/#website` },
     },
   ];
 
-  if (route && route.path !== '/') {
+  if (route && route.pageId !== 'home') {
     const breadcrumbItems = route.articleHeadline
       ? [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Blogs', item: `${SITE_URL}/blogs/` },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}${paths.home}` },
+          { '@type': 'ListItem', position: 2, name: getRouteByPage('blogs', language).label, item: `${SITE_URL}${paths.blogs}` },
           { '@type': 'ListItem', position: 3, name: route.label, item: canonicalUrl },
         ]
       : [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}${paths.home}` },
           { '@type': 'ListItem', position: 2, name: route.label, item: canonicalUrl },
         ];
 
@@ -226,8 +324,8 @@ const getStructuredData = (pathname: string) => {
     });
   }
 
-  if (route?.pageId === 'faq') graph.push(faqSchema(FAQS));
-  if (route?.pageId === 'ophalen-bezorgen') graph.push(faqSchema(SERVICEGEBIED_FAQS));
+  if (route?.pageId === 'faq') graph.push(faqSchema(language === 'en' ? EN_FAQS : FAQS));
+  if (route?.pageId === 'ophalen-bezorgen') graph.push(faqSchema(language === 'en' ? EN_SERVICEGEBIED_FAQS : SERVICEGEBIED_FAQS));
   if (route?.articleHeadline) {
     graph.push({
       '@type': 'BlogPosting',
@@ -237,7 +335,7 @@ const getStructuredData = (pathname: string) => {
       image: [getSocialImageUrl(route)],
       datePublished: route.datePublished,
       dateModified: route.dateModified,
-      inLanguage: 'nl-NL',
+      inLanguage: languageTag,
       mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
       author: [
         { '@type': 'Person', name: 'Teun Versteeg' },

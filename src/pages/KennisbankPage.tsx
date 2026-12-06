@@ -1,3 +1,4 @@
+import { useTranslation } from '../context/language';
 import type { FC, MouseEvent } from 'react';
 import { UIcon } from '../components/ui/UIcon';
 import type { PageId } from '../types';
@@ -11,14 +12,11 @@ interface KennisbankPageProps {
   onNavigate: (page: PageId) => void;
 }
 
-const articles = [
-  getRouteByPage('blog-japanse-messen'),
-  getRouteByPage('blog-hoe-slijp-je-een-mes'),
-];
-const articleDate = new Intl.DateTimeFormat('nl-NL', { dateStyle: 'long', timeZone: 'UTC' });
-
 export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
-  const whatsappUrl = createWhatsAppUrl('Hoi Teun en Mike, ik las jullie blogs en heb een vraag over het onderhoud van mijn messen!');
+  const { t, language } = useTranslation();
+  const articles = [getRouteByPage('blog-japanse-messen', language), getRouteByPage('blog-hoe-slijp-je-een-mes', language)];
+  const articleDate = new Intl.DateTimeFormat(t('nl-NL', 'en-GB'), { dateStyle: 'long', timeZone: 'UTC' });
+  const whatsappUrl = createWhatsAppUrl(t("Hoi Teun en Mike, ik las jullie blogs en heb een vraag over het onderhoud van mijn messen!", "Hi Teun and Mike, I read your articles and have a question about caring for my knives!"));
   const handleArticleClick = (event: MouseEvent<HTMLAnchorElement>, pageId: PageId) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -32,10 +30,10 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
         <div className="site-hero-grid mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="site-hero-copy">
             <h1 className="site-hero-title font-heading text-4xl font-bold leading-[1.04] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-6xl">
-              Blogs over messen slijpen en onderhoud
+              {t("Blogs over messen slijpen en onderhoud", "Knife sharpening and knife care articles")}
             </h1>
             <p className="site-hero-description mt-5 max-w-xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
-              Praktische gidsen, stappenplannen en vakkennis over messen. Leer hoe je je messen in topconditie houdt en wanneer handmatig slijpen op Japanse slijpstenen het verschil maakt.
+              {t("Praktische gidsen, stappenplannen en vakkennis over messen. Leer hoe je je messen in topconditie houdt en wanneer handmatig slijpen op Japanse slijpstenen het verschil maakt.", "Practical guides and step-by-step advice. Learn how to keep your knives in good condition and when sharpening by hand on Japanese whetstones makes a difference.")}
             </p>
 
             <div className="site-hero-actions mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -44,7 +42,7 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
                 onClick={() => onNavigate('particulieren')}
                 className="group inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-[#E87B5B] px-7 py-3.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-[#C95E3E] hover:shadow-md active:scale-[0.98] sm:text-base cursor-pointer"
               >
-                <span>Plan een slijpbeurt</span>
+                <span>{t("Plan een slijpbeurt", "Book a sharpening")}</span>
                 <UIcon name="arrow-right" className="text-sm transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               </button>
               <a
@@ -54,7 +52,7 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
                 className="group inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-[#E87B5B]/20 bg-[#FCEEE8] px-7 py-3.5 text-sm font-bold text-[#C95E3E] transition-all duration-200 hover:bg-[#F8DFD6] sm:text-base"
               >
                 <UIcon name="comment-alt" className="text-base" aria-hidden="true" />
-                <span>Stel een vraag via WhatsApp</span>
+                <span>{t("Stel een vraag via WhatsApp", "Ask a question on WhatsApp")}</span>
               </a>
             </div>
           </div>
@@ -67,13 +65,13 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
             <div className="mobile-media-frame relative aspect-[4/3] overflow-hidden rounded-[2.5rem] border border-[#d9e1d7] bg-white shadow-lg sm:aspect-square">
               <img
                 src="/assets/kennisbank-slijpmaat-kaartje-planten.webp"
-                alt="Groen Slijpmaat-kaartje tussen frisgroene bladeren"
+                alt={t("Groen Slijpmaat-kaartje tussen frisgroene bladeren", "A green Slijpmaat card among bright green leaves")}
                 className="h-full w-full object-cover object-center"
                 fetchPriority="high"
               />
               <div className="absolute bottom-4 left-4 z-10 flex items-center gap-2 rounded-full bg-[#203728]/85 px-4 py-2 text-xs font-bold text-white shadow-md backdrop-blur-xs border border-white/10">
                 <span className="flex h-2.5 w-2.5 rounded-full bg-[#4CAF50] animate-pulse" />
-                <span>Teun &amp; Mike · Kennisbank &amp; Tips</span>
+                <span>{t("Teun & Mike · Kennisbank & Tips", "Teun & Mike · Guides and tips")}</span>
               </div>
             </div>
           </div>
@@ -83,8 +81,8 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
       <TrustBar
         showRating
         items={[
-          { icon: <UIcon name="clock-three" className="text-lg text-[#3B7F4B] shrink-0" aria-hidden="true" />, text: 'Doorgaans binnen 24-48 uur retour' },
-          { icon: <UIcon name="marker" className="text-lg text-[#3B7F4B] shrink-0" aria-hidden="true" />, text: 'Gratis ophalen & bezorgen vanaf €35' },
+          { icon: <UIcon name="clock-three" className="text-lg text-[#3B7F4B] shrink-0" aria-hidden="true" />, text: t("Doorgaans binnen 24-48 uur retour", "Usually back within 24–48 hours") },
+          { icon: <UIcon name="marker" className="text-lg text-[#3B7F4B] shrink-0" aria-hidden="true" />, text: t("Gratis ophalen & bezorgen vanaf €35", "Free collection and delivery from €35") },
         ]}
       />
 
@@ -105,7 +103,7 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="mb-10 max-w-2xl sm:mb-14">
             <h2 className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">
-              Uitgelichte kennis uit onze werkplaats
+              {t("Uitgelichte kennis uit onze werkplaats", "From our workshop")}
             </h2>
           </div>
 
@@ -113,19 +111,19 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
             <div className="grid gap-6 sm:grid-cols-2 lg:col-span-2">
               <article className="rounded-[2.25rem] border border-[#d9e1d7] bg-white p-6 shadow-xs sm:col-span-2 sm:p-7">
                 <p className="text-xs font-semibold text-[#657068]">
-                  Interview · Trajectum · <time dateTime="2026-11-25">25 november 2026</time>
+                  {t("Interview · Trajectum · ", "Interview · Trajectum · ")}<time dateTime="2026-11-25">{t("25 november 2026", "25 November 2026")}</time>
                 </p>
                 <h3 className="mt-2 font-heading text-lg font-bold leading-snug text-[#203728]">
-                  Waarom HU-studenten Teun en Mike heel Utrecht willen voorzien van scherpe messen
+                  {t("Waarom HU-studenten Teun en Mike heel Utrecht willen voorzien van scherpe messen", "Why HU students Teun and Mike want everyone in Utrecht to have sharp knives")}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#505d54]">
-                  Teun en Mike vertellen Wessel Schuller hoe Slijpmaat in hun studentenhuis begon en hoe ze het bedrijf naast hun studie opbouwen.
+                  {t("Teun en Mike vertellen Wessel Schuller hoe Slijpmaat in hun studentenhuis begon en hoe ze het bedrijf naast hun studie opbouwen.", "Teun and Mike tell Wessel Schuller how Slijpmaat started at their student house and how they’re building the business alongside their studies.")}
                 </p>
                 <a
                   href="https://trajectum.hu.nl/waarom-hu-studenten-teun-en-mike-heel-utrecht-willen-voorzien-van-scherpe-messen/"
                   className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-[#3B7F4B] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B7F4B]"
                 >
-                  Lees het interview bij Trajectum
+                  {t("Lees het interview bij Trajectum", "Read the interview at Trajectum (in Dutch)")}
                 </a>
               </article>
               {articles.map((article) => (
@@ -169,16 +167,16 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
                       </div>
                       <div>
                         <span className="block text-xs font-bold text-[#203728] sm:text-sm">
-                          Teun &amp; Mike van Slijpmaat
+                          {t("Teun & Mike van Slijpmaat", "Teun & Mike from Slijpmaat")}
                         </span>
                         <span className="text-[11px] text-[#657068]">
-                          Messenslijpers uit Utrecht
+                          {t("Messenslijpers uit Utrecht", "Knife sharpeners in Utrecht")}
                         </span>
                       </div>
                     </div>
 
                     <span className="inline-flex items-center gap-2 rounded-full bg-[#E8EFE8] px-4 py-2 text-xs font-bold text-[#3B7F4B] transition-colors group-hover:bg-[#3B7F4B] group-hover:text-white sm:text-sm">
-                      <span>Lees artikel</span>
+                      <span>{t("Lees artikel", "Read article")}</span>
                       <UIcon name="arrow-right" className="text-sm transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                     </span>
                   </div>
@@ -195,11 +193,11 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
                     <UIcon name="interrogation" className="text-base text-white" aria-hidden="true" />
                   </span>
                   <h4 className="font-heading text-base font-bold text-[#203728]">
-                    Vraag over jouw mes?
+                    {t("Vraag over jouw mes?", "A question about your knife?")}
                   </h4>
                 </div>
                 <p className="mt-2.5 text-xs leading-relaxed text-[#505d54] sm:text-sm">
-                  Stuur ons een foto van de snede via WhatsApp. We laten direct weten wat we adviseren.
+                  {t("Stuur ons een foto van de snede via WhatsApp. We laten direct weten wat we adviseren.", "Send us a photo of the edge on WhatsApp. We’ll tell you what we recommend.")}
                 </p>
                 <a
                   href={whatsappUrl}
@@ -208,7 +206,7 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
                   className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-[#3B7F4B] hover:underline sm:text-sm"
                 >
                   <UIcon name="comment-alt" className="text-sm" aria-hidden="true" />
-                  <span>Stuur foto via WhatsApp</span>
+                  <span>{t("Stuur foto via WhatsApp", "Send a photo on WhatsApp")}</span>
                 </a>
               </div>
             </div>
@@ -227,7 +225,7 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
       <section className="relative w-full overflow-hidden bg-white py-12 sm:py-16">
         <div className="mb-6 px-4 text-center sm:mb-8 sm:px-6">
           <h2 className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">
-            Vers van de Japanse slijpsteen
+            {t("Vers van de Japanse slijpsteen", "Fresh off the Japanese whetstone")}
           </h2>
         </div>
 

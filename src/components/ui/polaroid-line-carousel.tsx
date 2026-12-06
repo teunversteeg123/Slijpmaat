@@ -1,5 +1,6 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
+import { useTranslation } from '../../context/language';
 
 /*
  * Polaroid Line Carousel - instant photos pegged to a sagging string.
@@ -108,9 +109,10 @@ export default function PolaroidLineCarousel({
   onChange,
   className,
   style,
-  ariaLabel = "Resultaatfoto's carousel",
+  ariaLabel,
   expandable = false,
 }: PolaroidLineCarouselProps) {
+  const { t } = useTranslation()
   const numBase = slides.length || 1
 
   // Repeat items in a circular ring so the string spans fully across wide screens without stopping
@@ -384,7 +386,7 @@ export default function PolaroidLineCarousel({
       data-expandable={expandable ? "1" : "0"}
       role="region"
       aria-roledescription="carousel"
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? t("Resultaatfoto's carousel", 'Sharpening results carousel')}
       tabIndex={0}
       onKeyDown={onKey}
       onPointerDown={onDown}
@@ -433,7 +435,7 @@ export default function PolaroidLineCarousel({
         <button
           type="button"
           className="pl-btn"
-          aria-label="Vorige foto"
+          aria-label={t('Vorige foto', 'Previous photo')}
           onClick={() => step(-1)}
         >
           <svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -443,7 +445,7 @@ export default function PolaroidLineCarousel({
         <button
           type="button"
           className="pl-btn"
-          aria-label="Volgende foto"
+          aria-label={t('Volgende foto', 'Next photo')}
           onClick={() => step(1)}
         >
           <svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -461,7 +463,7 @@ export default function PolaroidLineCarousel({
               className="pl-lightbox"
               role="dialog"
               aria-modal="true"
-              aria-label="Vergrote foto"
+              aria-label={t('Vergrote foto', 'Enlarged photo')}
               onPointerDown={(event) => event.stopPropagation()}
               onKeyDown={(event) => {
                 event.stopPropagation()
@@ -476,14 +478,14 @@ export default function PolaroidLineCarousel({
                 <img
                   className="pl-lightbox-img"
                   src={srcs[expanded]}
-                  alt={slides[expanded]?.alt || slides[expanded]?.title || "Vergrote resultaatfoto"}
+                  alt={slides[expanded]?.alt || slides[expanded]?.title || t('Vergrote resultaatfoto', 'Enlarged sharpening result')}
                 />
               </div>
               <button
                 ref={closeRef}
                 type="button"
                 className="pl-lightbox-close"
-                aria-label="Vergrote foto sluiten"
+                aria-label={t('Vergrote foto sluiten', 'Close enlarged photo')}
                 onClick={closeExpanded}
               >
                 <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true">

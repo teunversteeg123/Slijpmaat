@@ -49,7 +49,8 @@ export const createDistServer = (distDirectory = join(process.cwd(), 'dist')) =>
   if (!existsSync(filePath) && !extname(filePath)) filePath = join(filePath, 'index.html');
 
   const found = existsSync(filePath) && statSync(filePath).isFile();
-  const outputPath = found ? filePath : join(distDirectory, '404.html');
+  const fallbackPath = /^\/en(?:\/|$)/.test(requestPath) ? 'en/404.html' : '404.html';
+  const outputPath = found ? filePath : join(distDirectory, fallbackPath);
   response.writeHead(found ? 200 : 404, {
     'Content-Type': mimeTypes[extname(outputPath)] ?? 'application/octet-stream',
     'X-Content-Type-Options': 'nosniff',

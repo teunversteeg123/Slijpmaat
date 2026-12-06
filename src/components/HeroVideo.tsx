@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from '../context/language';
 
 interface HeroVideoProps {
   ariaLabel: string;
@@ -7,6 +8,7 @@ interface HeroVideoProps {
 }
 
 export const HeroVideo = ({ ariaLabel, className = '', src }: HeroVideoProps) => {
+  const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
@@ -51,8 +53,8 @@ export const HeroVideo = ({ ariaLabel, className = '', src }: HeroVideoProps) =>
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
-      <button type="button" aria-label={playing ? 'Pauzeer video' : 'Speel video af'} onClick={() => { setShouldLoad(true); setPaused(playing); if (!playing && shouldLoad) void videoRef.current?.play().catch(() => setPlaying(false)); }} className="absolute bottom-3 right-3 min-h-11 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#203728] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-        {playing ? 'Pauzeer' : 'Speel video'}
+      <button type="button" aria-label={playing ? t('Pauzeer video', 'Pause video') : t('Speel video af', 'Play video')} onClick={() => { setShouldLoad(true); setPaused(playing); if (!playing && shouldLoad) void videoRef.current?.play().catch(() => setPlaying(false)); }} className="absolute bottom-3 right-3 min-h-11 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#203728] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        {playing ? t('Pauzeer', 'Pause') : t('Speel video', 'Play video')}
       </button>
     </div>
   );

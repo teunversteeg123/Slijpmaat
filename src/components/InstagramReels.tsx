@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from '../context/language';
 import { UIcon } from './ui/UIcon';
 
 const reels = ['04', '01', '02', '03'];
@@ -16,6 +17,7 @@ function scrollToReel(track: HTMLDivElement, index: number) {
 }
 
 export function InstagramReels() {
+  const { t } = useTranslation();
   const trackRef = useRef<HTMLDivElement>(null);
   const touchingTrack = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -137,11 +139,11 @@ export function InstagramReels() {
     <section aria-labelledby="instagram-reels-title" className="bg-[#FAFAF8] px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-7 text-center lg:grid lg:grid-cols-2 lg:grid-rows-[1fr_auto_1fr] lg:gap-x-16 lg:gap-y-5 lg:text-left">
         <h2 id="instagram-reels-title" className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl lg:col-start-1 lg:row-start-1 lg:self-end">
-          Check je Maat op instagram
+          {t('Check je Maat op instagram', 'Find Slijpmaat on Instagram')}
         </h2>
 
         <p className="hidden max-w-lg text-lg leading-relaxed text-[#657068] lg:col-start-1 lg:row-start-2 lg:block">
-          Kijk mee over de schouder van je Maat terwijl we je favoriete mes met de hand slijpen. Je ziet de eerste halen over de Japanse slijpsteen en de scherpteproef aan het eind. Volg je Maat voor meer scherpe resultaten uit Utrecht.
+          {t('Kijk mee over de schouder van je Maat terwijl we je favoriete mes met de hand slijpen. Je ziet de eerste halen over de Japanse slijpsteen en de scherpteproef aan het eind. Volg je Maat voor meer scherpe resultaten uit Utrecht.', 'See how we sharpen your favourite knife by hand, from the first passes on a Japanese whetstone to the final sharpness test. Follow Slijpmaat for more from our Utrecht workshop.')}
         </p>
 
         <div className="mx-auto w-full max-w-[min(25rem,43.875svh)] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mr-8 lg:max-w-[min(25rem,46svh)] lg:-translate-x-9 xl:mr-16">
@@ -153,7 +155,7 @@ export function InstagramReels() {
               <div
                 ref={trackRef}
                 role="region"
-                aria-label="Slijpmaat-resultaten"
+                aria-label={t('Slijpmaat-resultaten', 'Slijpmaat sharpening results')}
                 tabIndex={0}
                 className="relative flex aspect-[9/16] max-h-[78svh] snap-y snap-mandatory flex-col overflow-hidden bg-[#151515] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white lg:aspect-[9/17] lg:max-h-none"
                 onScroll={(event) => updateActiveReel(event.currentTarget)}
@@ -168,7 +170,7 @@ export function InstagramReels() {
                   return (
                     <div key={reel} className="h-full w-full shrink-0 snap-start snap-always" aria-hidden={index !== activeIndex}>
                       <video
-                        aria-label={`Slijpresultaat ${index + 1} van ${reels.length}`}
+                        aria-label={t(`Slijpresultaat ${index + 1} van ${reels.length}`, `Sharpening result ${index + 1} of ${reels.length}`)}
                       className="pointer-events-none block h-full w-full object-cover object-center"
                         muted
                         playsInline
@@ -205,26 +207,26 @@ export function InstagramReels() {
                 </div>
                 <div className="mt-1 flex items-center gap-2 text-left">
                   <img src="/favicon.png" alt="" width="32" height="32" className="size-8 rounded-full bg-[#3B7F4B]" />
-                  <span className="mr-auto text-sm font-bold">Resultaten ✨</span>
-                  <button type="button" aria-label={playing ? 'Pauzeer video' : 'Speel video af'} onClick={togglePlayback} className={storyButtonClass}>
+                  <span className="mr-auto text-sm font-bold">{t('Resultaten ✨', 'Results ✨')}</span>
+                  <button type="button" aria-label={playing ? t('Pauzeer video', 'Pause video') : t('Speel video af', 'Play video')} onClick={togglePlayback} className={storyButtonClass}>
                     <UIcon name={playing ? 'pause' : 'play'} />
                   </button>
-                  <a href="#home-prijzen" aria-label="Verder naar de prijzen" className={storyButtonClass}>
+                  <a href="#home-prijzen" aria-label={t('Verder naar de prijzen', 'Skip to prices')} className={storyButtonClass}>
                     <UIcon name="cross-small" className="text-2xl" />
                   </a>
                 </div>
               </div>
 
               <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-linear-to-t from-black/65 to-transparent p-2 lg:inset-y-24 lg:items-stretch lg:bg-none">
-                <button type="button" aria-label="Vorige video" disabled={activeIndex === 0} onClick={() => goToReel(activeIndex - 1)} className={`${storyNavClass} lg:justify-start`}>
+                <button type="button" aria-label={t('Vorige video', 'Previous video')} disabled={activeIndex === 0} onClick={() => goToReel(activeIndex - 1)} className={`${storyNavClass} lg:justify-start`}>
                   <span className="grid size-9 place-items-center rounded-full bg-black/55"><UIcon name="angle-left" /></span>
                 </button>
-                <span aria-hidden="true" className="text-xs font-semibold lg:hidden">Veeg omhoog voor meer</span>
-                <button type="button" aria-label="Volgende video" disabled={activeIndex === reels.length - 1} onClick={() => goToReel(activeIndex + 1)} className={`${storyNavClass} lg:justify-end`}>
+                <span aria-hidden="true" className="text-xs font-semibold lg:hidden">{t('Veeg omhoog voor meer', 'Swipe up for more')}</span>
+                <button type="button" aria-label={t('Volgende video', 'Next video')} disabled={activeIndex === reels.length - 1} onClick={() => goToReel(activeIndex + 1)} className={`${storyNavClass} lg:justify-end`}>
                   <span className="grid size-9 place-items-center rounded-full bg-black/55"><UIcon name="angle-right" /></span>
                 </button>
               </div>
-              <p className="sr-only" aria-live="polite">Video {activeIndex + 1} van {reels.length}</p>
+              <p className="sr-only" aria-live="polite">{t(`Video ${activeIndex + 1} van ${reels.length}`, `Video ${activeIndex + 1} of ${reels.length}`)}</p>
             </div>
           </div>
         </div>
@@ -240,7 +242,7 @@ export function InstagramReels() {
           </span>
           <span className="lg:hidden">@slijpmaat.nl</span>
           <span className="hidden items-center gap-2 lg:inline-flex">
-            Meer op Instagram
+            {t('Meer op Instagram', 'More on Instagram')}
             <UIcon name="arrow-small-right" className="text-lg motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
           </span>
         </a>
