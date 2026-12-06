@@ -70,7 +70,7 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate }) => {
     },
     {
       title: 'Betalen pas achteraf',
-      desc: 'Eenvoudig met contant, Tikkie of een betaalverzoek.',
+      desc: 'Betaal eenvoudig contant, via Tikkie, via SumUp of met een betaalverzoek.',
       icon: 'check',
     },
   ];
@@ -78,7 +78,7 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate }) => {
   // 4. Uitgelichte foto van Teun & Mike in actie
   const featuredPhoto = {
     image: '/assets/team/teun-en-mike-met-mes.webp',
-    alt: 'Teun en Mike van Slijpmaat bekijken het vlijmscherpe lemmet van een keukenmes',
+    alt: 'Teun en Mike staan voor een groene haag, met een keukenmes in de hand',
     title: 'Teun & Mike met het resultaat',
     subtitle: 'Trots op elk vlijmscherp geslepen lemmet',
   };
@@ -160,7 +160,7 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate }) => {
             <div className="mobile-media-frame relative z-10 aspect-[4/3] w-full overflow-hidden rounded-[2.5rem] border border-[#d9e1d7] bg-white shadow-lg lg:aspect-square">
               <img
                 src="/assets/team/teun-en-mike-samen.webp"
-                alt="Teun en Mike van Slijpmaat samen in Utrecht"
+                alt="Slijpmaat-oprichters Teun en Mike staan naast elkaar voor een groene haag"
                 className="h-full w-full object-cover object-[center_35%]"
               />
               <div className="absolute bottom-4 left-4 z-10 flex items-center gap-2 rounded-full bg-[#203728]/85 px-4 py-2 backdrop-blur-xs text-xs font-bold text-white shadow-md border border-white/10">
@@ -395,7 +395,7 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate }) => {
       />
 
       {/* 8. VEELGESTELDE VRAGEN OVER ONS */}
-      <section id="faq" className="relative scroll-mt-24 overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <section id="faq" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} className="relative scroll-mt-24 overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-20 top-1/3 h-64 w-64 rounded-full bg-[#F4F7F4] opacity-80"

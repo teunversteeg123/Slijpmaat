@@ -123,7 +123,6 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
     }
     onNavigate(pageId, sectionId);
     closeHeaderMenus();
-    if (!sectionId) window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   };
 
   const handleInternalClick = (event: React.MouseEvent<HTMLAnchorElement>, pageId: PageId, sectionId?: string) => {
@@ -183,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
             className="flex items-center gap-2 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B7F4B] rounded-lg p-1"
             aria-label="Slijpmaat home"
           >
-            <SlijpmaatLogo variant="dark" size="lg" />
+            <SlijpmaatLogo variant="dark" size="lg" className="max-sm:[&_img]:h-[2.4rem]" />
           </a>
 
           {/* Zone 2: Clean Text Navigation (color: #244A30, hover: #3B7F4B) */}

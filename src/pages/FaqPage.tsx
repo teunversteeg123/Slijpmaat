@@ -66,7 +66,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
             <div className="mobile-media-frame relative aspect-[4/3] overflow-hidden rounded-[2.5rem] border border-[#d9e1d7] bg-white shadow-lg lg:aspect-square">
               <img
                 src="/assets/faq-slijpmaat-kaartje-bessen.webp"
-                alt="Slijpmaat-kaartje tussen oranje bessen en groene bladeren"
+                alt="Groen Slijpmaat-kaartje tussen oranje bessen en groene bladeren"
                 className="h-full w-full object-cover object-center"
                 fetchPriority="high"
               />

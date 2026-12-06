@@ -28,15 +28,10 @@ const footerLinkClass = 'inline-flex min-h-8 items-center text-[14px] leading-[1
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const { openCookieSettings } = useCookieConsent();
 
-  const handleNav = (page: PageId) => {
-    onNavigate(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const handleInternalClick = (event: React.MouseEvent<HTMLAnchorElement>, page: PageId) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    handleNav(page);
+    onNavigate(page);
   };
 
   return (

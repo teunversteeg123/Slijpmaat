@@ -145,25 +145,25 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
       number: 'STAP 01',
       title: 'Beoordelen & inspectie',
       image: '/assets/werkwijze/01-beoordelen.webp',
-      alt: 'Slijpmaat beoordeelt de snede en het profiel van een keukenmes',
+      alt: 'Handen houden een keukenmes vast om de snede en het profiel te beoordelen',
     },
     {
       number: 'STAP 02',
       title: 'De juiste Japanse slijpsteen kiezen',
       image: '/assets/werkwijze/02-stenen-kiezen.webp',
-      alt: 'Japanse slijpstenen die Slijpmaat gebruikt',
+      alt: 'Gele en blauwe Japanse slijpsteen op een houten plank',
     },
     {
       number: 'STAP 03',
       title: 'Handmatig slijpen met water',
       image: '/assets/werkwijze/03-slijpen.webp',
-      alt: 'Een keukenmes wordt met de hand geslepen op een Japanse slijpsteen',
+      alt: 'Handen slijpen een keukenmes op een gele Japanse slijpsteen',
     },
     {
       number: 'STAP 04',
       title: 'Afwerken en ontbramen op leer',
       image: '/assets/werkwijze/04-afwerken.webp',
-      alt: 'Een keukenmes wordt gepolijst en afgestropt op een leren strop',
+      alt: 'Handen werken de snede van een keukenmes af op een leren strop',
     },
   ];
 
@@ -174,7 +174,7 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
       angle: 'Slijphoek ca. 15° - 20°',
       desc: 'Westerse messen hebben taaier staal en een rondere snijboog (voor de wiegende snijtechniek). We slijpen een stevige, duurzame snijrand die tegen een stootje kan.',
       image: '/assets/resultaten/slider/wusthof-classic-koksmes-thumb.webp',
-      alt: 'Westers koksmes op een houten snijplank',
+      alt: 'Westers Wüsthof Classic-koksmes met zwart handvat op een houten snijplank',
     },
     {
       title: 'Japanse messen',
@@ -182,7 +182,7 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
       angle: 'Slijphoek ca. 12° - 15°',
       desc: 'Veel Japanse messen combineren relatief hard staal met een dunne geometrie. We beoordelen de bestaande snijvouw en kiezen een passende Japanse slijpsteen en slijphoek voor het specifieke mes.',
       image: '/assets/resultaten/slider/japans-santokumes-thumb.webp',
-      alt: 'Japans santokumes op een houten snijplank',
+      alt: 'Japans santokumes met donker handvat op een houten snijplank',
     },
   ];
 

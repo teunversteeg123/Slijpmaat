@@ -126,13 +126,15 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
   }, []);
 
   const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      const topOffset = el.getBoundingClientRect().top + window.scrollY - 90;
-      window.scrollTo({ top: topOffset, behavior: 'smooth' });
-      setActiveSectionId(id);
-      setMobileMenuOpen(false);
-    }
+    setActiveSectionId(id);
+    setMobileMenuOpen(false);
+    // Measure after the mobile contents panel has collapsed.
+    window.requestAnimationFrame(() => {
+      const section = document.getElementById(id);
+      if (!section) return;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      section.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
+    });
   };
 
   return (
@@ -559,7 +561,7 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
             </section>
 
             {/* SECTIE 5: WELKE SLIJPHOEK GEBRUIKEN */}
-            <section id="slijphoek" className="scroll-mt-24 py-12 border-b border-[#E8EFE8]">
+            <section id="slijphoek" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} className="scroll-mt-24 py-12 border-b border-[#E8EFE8]">
               <h2 className="font-heading text-2xl sm:text-3xl font-black text-[#244A30]">
                 Welke slijphoek moet je aanhouden?
               </h2>

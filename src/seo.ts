@@ -5,7 +5,7 @@ export const SITE_URL = 'https://slijpmaat.nl';
 export const KNIFE_SHARPENING_ARTICLE_TITLE = 'Hoe slijp je een keukenmes op een slijpsteen?';
 export const JAPANESE_KNIVES_ARTICLE_TITLE = 'Japanse messen: soorten, staal en slijpen';
 const DEFAULT_SOCIAL_IMAGE = '/assets/slijpmaat-homepage-hero.jpg';
-const DEFAULT_SOCIAL_IMAGE_ALT = 'Slijpmaat slijpt messen met de hand in Utrecht';
+const DEFAULT_SOCIAL_IMAGE_ALT = 'Koksmes naast een groen kaartje met het Slijpmaat-logo';
 
 type RouteSeo = {
   pageId: PageId;
@@ -29,8 +29,8 @@ const ROUTES: RouteSeo[] = [
     title: 'Messen slijpen in Utrecht | Slijpmaat',
     description: 'Messen laten slijpen in Utrecht? Slijpmaat slijpt met de hand voor particulieren en horeca. Wij halen je messen op en bezorgen ze vaak binnen 2 dagen terug.',
     index: true,
-    image: '/assets/slijpmaat-homepage-hero.jpg',
-    imageAlt: 'Koksmes bij Slijpmaat in Utrecht',
+    image: DEFAULT_SOCIAL_IMAGE,
+    imageAlt: DEFAULT_SOCIAL_IMAGE_ALT,
   },
   {
     pageId: 'particulieren',
@@ -40,17 +40,17 @@ const ROUTES: RouteSeo[] = [
     description: 'Bereken wat het kost om je keukenmessen te laten slijpen. Binnen ons Utrechtse servicegebied halen en bezorgen we gratis vanaf €35 bestelwaarde.',
     index: true,
     image: '/assets/tomaat-video-poster.webp',
-    imageAlt: 'Scherp keukenmes snijdt een tomaat op een houten snijplank',
+    imageAlt: 'Koksmes snijdt dunne plakken van een rode tomaat op een houten plank',
   },
   {
     pageId: 'horeca',
     path: '/horeca/',
     label: 'Horeca',
     title: 'Messen slijpen voor horeca | Slijpmaat Utrecht',
-    description: 'Laat je koksmessen met de hand slijpen door Slijpmaat. Horeca uit heel Nederland kan messen op afspraak in Utrecht brengen en ophalen.',
+    description: 'Koksmessen laten slijpen voor je restaurant of horecakeuken? Slijpmaat slijpt met de hand. Breng je messen op afspraak naar Utrecht.',
     index: true,
     image: '/assets/tomaat-video-poster.webp',
-    imageAlt: 'Een scherp keukenmes snijdt een tomaat',
+    imageAlt: 'Koksmes snijdt dunne plakken van een rode tomaat op een houten plank',
   },
   {
     pageId: 'werkwijze',
@@ -60,7 +60,7 @@ const ROUTES: RouteSeo[] = [
     description: 'Bekijk hoe we je mes controleren, met de hand slijpen op Japanse slijpstenen en de snede op leer afwerken. Van eerste inspectie tot eindcontrole.',
     index: true,
     image: '/assets/werkwijze/03-slijpen.webp',
-    imageAlt: 'Handmatig slijpen op Japanse slijpstenen bij Slijpmaat',
+    imageAlt: 'Handen slijpen een keukenmes op een gele Japanse slijpsteen',
   },
   {
     pageId: 'ophalen-bezorgen',
@@ -70,7 +70,7 @@ const ROUTES: RouteSeo[] = [
     description: 'Check je postcode voor ophalen en bezorgen in Utrecht. Particulieren en horeca uit heel Nederland kunnen hun messen op afspraak in Utrecht langsbrengen.',
     index: true,
     image: '/assets/kaart-utrecht-bezorggebied-statisch-hd.webp',
-    imageAlt: 'Kaart van het Utrechtse servicegebied van Slijpmaat',
+    imageAlt: 'Kaart van Utrecht met het vaste bezorggebied en plaatsen op aanvraag',
   },
   {
     pageId: 'blogs',
@@ -80,7 +80,7 @@ const ROUTES: RouteSeo[] = [
     description: 'Leer zelf een keukenmes slijpen op een Japanse slijpsteen en ontdek welke Japanse messen en staalsoorten er zijn en hoe je ze onderhoudt.',
     index: true,
     image: '/assets/kennisbank-slijpmaat-kaartje-planten.webp',
-    imageAlt: 'Slijpmaat-kaartje tussen groene planten bij de blogs',
+    imageAlt: 'Groen Slijpmaat-kaartje tussen frisgroene bladeren',
   },
   {
     pageId: 'blog-hoe-slijp-je-een-mes',
@@ -90,7 +90,7 @@ const ROUTES: RouteSeo[] = [
     description: 'Slijp je keukenmes stap voor stap op een Japanse slijpsteen. Leer welke korrel je kiest, hoe je de slijphoek vasthoudt en hoe je de braam verwijdert.',
     index: true,
     image: '/assets/werkwijze/03-slijpen.webp',
-    imageAlt: 'Keukenmes wordt met de hand geslepen op een Japanse slijpsteen',
+    imageAlt: 'Handen slijpen een keukenmes op een gele Japanse slijpsteen',
     articleHeadline: KNIFE_SHARPENING_ARTICLE_TITLE,
     datePublished: '2026-10-15',
     dateModified: '2026-10-17',
@@ -103,7 +103,7 @@ const ROUTES: RouteSeo[] = [
     description: 'Leer welke Japanse messen en staalsoorten er zijn, hoe je een santoku, gyuto of nakiri zelf slijpt en wanneer je je Japanse mes kunt laten slijpen.',
     index: true,
     image: '/assets/resultaten/slider/japans-santokumes.webp',
-    imageAlt: 'Japans santokumes van Slijpmaat',
+    imageAlt: 'Japans santokumes met donker handvat op een houten snijplank',
     articleHeadline: JAPANESE_KNIVES_ARTICLE_TITLE,
     datePublished: '2026-11-16',
   },
@@ -115,7 +115,7 @@ const ROUTES: RouteSeo[] = [
     description: 'Maak kennis met Teun en Mike. Lees hoe Slijpmaat aan de keukentafel in Utrecht begon en waarom we messen voor thuiskoks en chefs met de hand slijpen.',
     index: true,
     image: '/assets/team/teun-en-mike-samen.webp',
-    imageAlt: 'Teun en Mike, de oprichters van Slijpmaat',
+    imageAlt: 'Slijpmaat-oprichters Teun en Mike staan naast elkaar voor een groene haag',
   },
   {
     pageId: 'faq',
@@ -125,7 +125,7 @@ const ROUTES: RouteSeo[] = [
     description: 'Welke messen kunnen we slijpen? Lees hoe we Japanse messen beoordelen, hoe lang een slijpbeurt duurt en hoe ophalen en bezorgen werkt.',
     index: true,
     image: '/assets/faq-slijpmaat-kaartje-bessen.webp',
-    imageAlt: 'Slijpmaat-kaartje tussen oranje bessen',
+    imageAlt: 'Groen Slijpmaat-kaartje tussen oranje bessen en groene bladeren',
   },
   {
     pageId: 'algemene-voorwaarden',

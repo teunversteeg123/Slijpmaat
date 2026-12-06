@@ -199,7 +199,7 @@ export const ParticulierenPage: React.FC = () => {
           </div>
 
           <section aria-labelledby="japanse-messen" className="mt-8 rounded-[2rem] border border-[#d9e1d7] bg-[#E8EFE8] p-5 sm:mt-10 sm:p-8">
-            <h2 id="japanse-messen" className="scroll-mt-28 font-heading text-2xl font-bold text-[#3B7F4B] sm:text-3xl">Japanse messen laten slijpen in Utrecht</h2>
+            <h2 id="japanse-messen" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} className="scroll-mt-28 font-heading text-2xl font-bold text-[#3B7F4B] sm:text-3xl">Japanse messen laten slijpen in Utrecht</h2>
             <p className="mt-3 max-w-3xl text-base leading-7 text-[#657068]">
               Ook voor een gladde santoku, gyuto of nakiri kun je bij ons terecht. Heb je een enkelzijdig mes of zie je schade aan de snede? Stuur vooraf een foto via WhatsApp, dan bekijken we wat mogelijk is.
             </p>
@@ -251,7 +251,7 @@ export const ParticulierenPage: React.FC = () => {
       <OrganicSectionDivider fromColor="#3B7F4B" middleColor="#A9C89E" toColor="#FFFFFF" variant="rolling" mirror />
 
       {/* 6. DE 5 BIJBEHORENDE FAQS (Exacte homepage stijl met draaiend plusje) */}
-      <section id="faq" className="relative scroll-mt-24 overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <section id="faq" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} className="relative scroll-mt-24 overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-20 top-1/3 h-64 w-64 rounded-full bg-[#F4F7F4] opacity-80"

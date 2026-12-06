@@ -10,7 +10,7 @@ import { PAGE_PATHS } from '../seo';
 import { createWhatsAppUrl } from '../utils/contact';
 
 interface HomePageProps {
-  onNavigate: (page: PageId) => void;
+  onNavigate: (page: PageId, sectionId?: string) => void;
 }
 
 const quickSteps = [
@@ -39,7 +39,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [isPlanExpanded, setIsPlanExpanded] = useState(false);
   const planRef = useRef<HTMLDivElement>(null);
   const planButtonRef = useRef<HTMLButtonElement>(null);
-  const firstPlanChoiceRef = useRef<HTMLButtonElement>(null);
+  const firstPlanChoiceRef = useRef<HTMLAnchorElement>(null);
   const restorePlanFocusRef = useRef(false);
 
   useEffect(() => {
@@ -71,18 +71,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     };
   }, [isPlanExpanded]);
 
-  const openCalculator = () => {
-    onNavigate('particulieren');
-    window.setTimeout(() => {
-      document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 60);
-  };
-
-  const openHoreca = (event: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleInternalClick = (event: React.MouseEvent<HTMLAnchorElement>, page: PageId, sectionId?: string) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     setIsPlanExpanded(false);
-    onNavigate('horeca');
+    onNavigate(page, sectionId);
   };
 
   return (
@@ -105,7 +98,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="order-2 w-full lg:order-1">
             <img
               src="/assets/slijpmaat-homepage-hero.jpg"
-              alt="Koksmes dat het Slijpmaat-logo zichtbaar maakt"
+              alt="Koksmes naast een groen kaartje met het Slijpmaat-logo"
               className="aspect-[4/3] w-full object-cover object-[38%_53%] sm:aspect-[16/11] lg:aspect-square lg:object-[40%_53%]"
               fetchPriority="high"
             />
@@ -135,20 +128,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </button>
                 ) : (
                   <div id="home-plan-options" role="group" aria-label="Kies je slijpbeurt" className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2 rounded-2xl sm:rounded-full bg-[#E87B5B] p-2.5 sm:p-1.5 shadow-md transition-all duration-300 ease-out animate-in fade-in zoom-in-95">
-                    <button
+                    <a
                       ref={firstPlanChoiceRef}
-                      type="button"
-                      onClick={() => {
-                        setIsPlanExpanded(false);
-                        openCalculator();
-                      }}
+                      href={`${PAGE_PATHS.particulieren}#calculator`}
+                      onClick={(event) => handleInternalClick(event, 'particulieren', 'calculator')}
                       className="w-full sm:w-auto text-center rounded-xl sm:rounded-full bg-white px-5 sm:px-6 py-3 sm:py-2.5 text-sm sm:text-base font-bold text-[#E87B5B] shadow-2xs hover:bg-[#FFF4EF] active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203728] cursor-pointer whitespace-nowrap"
                     >
                       Particulier
-                    </button>
+                    </a>
                     <a
-                      href={PAGE_PATHS.horeca}
-                      onClick={openHoreca}
+                      href={`${PAGE_PATHS.horeca}#zakelijk-formulier`}
+                      onClick={(event) => handleInternalClick(event, 'horeca', 'zakelijk-formulier')}
                       className="w-full sm:w-auto text-center rounded-xl sm:rounded-full bg-[#C95E3E] px-5 sm:px-6 py-3 sm:py-2.5 text-sm sm:text-base font-bold text-white hover:bg-white hover:text-[#E87B5B] active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#203728] cursor-pointer whitespace-nowrap"
                     >
                       Horeca
@@ -233,7 +223,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             {/* Horeca Card */}
             <a
               href={PAGE_PATHS.horeca}
-              onClick={openHoreca}
+              onClick={(event) => handleInternalClick(event, 'horeca')}
               className="group flex items-center gap-4 sm:gap-6 rounded-[2rem] border border-[#E87B5B]/35 bg-white p-5 sm:p-7 text-left shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#E87B5B] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#C95E3E] cursor-pointer"
             >
               <UIconBadge
@@ -300,7 +290,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             />
             <img
               src="/assets/team/teun-en-mike-met-mes.webp"
-              alt="Teun en Mike van Slijpmaat met een keukenmes"
+              alt="Teun en Mike staan voor een groene haag, met een keukenmes in de hand"
               className="mobile-media-frame relative z-10 aspect-[3/2] w-full rounded-[2rem] object-cover shadow-sm transition-transform duration-500 sm:hover:scale-[1.01]"
               loading="lazy"
             />
@@ -334,17 +324,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="relative px-7 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
             <div className="relative max-w-xl">
               <h2 className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">Bekijk direct wat jouw slijpbeurt kost</h2>
-              <button
-                type="button"
-                onClick={openCalculator}
+              <a
+                href={`${PAGE_PATHS.particulieren}#calculator`}
+                onClick={(event) => handleInternalClick(event, 'particulieren', 'calculator')}
                 className="group mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#E87B5B] px-7 py-3 text-sm font-bold text-white transition-all duration-200 hover:bg-[#C95E3E] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#244A30] cursor-pointer"
               >
                 <span>Bereken mijn prijs</span>
                 <UIcon name="arrow-small-right" className="text-lg transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-              </button>
+              </a>
               <a
-                href={PAGE_PATHS.horeca}
-                onClick={openHoreca}
+                href={`${PAGE_PATHS.horeca}#zakelijk-formulier`}
+                onClick={(event) => handleInternalClick(event, 'horeca', 'zakelijk-formulier')}
                 className="mt-4 block min-h-11 text-sm font-bold text-[#3B7F4B] underline decoration-[#A9C89E] decoration-2 underline-offset-4 hover:text-[#3B7F4B] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#3B7F4B] sm:min-h-0 cursor-pointer"
               >
                 Horeca of grotere aantallen?
@@ -471,7 +461,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <OrganicSectionDivider fromColor="#FFFFFF" middleColor="#F9E4DE" toColor="#E87B5B" variant="calm" />
 
       {/* 10. BOTTOM CONTACT BANNER with top and bottom wave dividers */}
-      <section id="home-contact" className="relative scroll-mt-20 overflow-hidden bg-[#E87B5B] px-4 pb-24 pt-20 text-white sm:px-6 sm:pb-32 sm:pt-28 lg:px-8">
+      <section id="home-contact" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} className="relative scroll-mt-20 overflow-hidden bg-[#E87B5B] px-4 pb-24 pt-20 text-white sm:px-6 sm:pb-32 sm:pt-28 lg:px-8">
         <div className="relative z-10 mx-auto max-w-7xl">
           <h2 className="max-w-5xl font-heading text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
             Neem contact op met je Maat

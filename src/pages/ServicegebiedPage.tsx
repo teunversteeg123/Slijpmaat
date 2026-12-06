@@ -149,7 +149,7 @@ export const ServicegebiedPage: React.FC = () => {
           <div className="site-hero-media site-hero-media-wide relative -order-1 mx-auto w-full max-w-xl px-4 sm:px-6 lg:order-1 lg:px-0">
             <div aria-hidden="true" className="pointer-events-none absolute -bottom-5 -left-5 hidden h-40 w-40 rounded-[42%_58%_62%_38%/55%_42%_58%_45%] bg-[#A9C89E] sm:block sm:h-52 sm:w-52" />
             <div className="mobile-media-frame relative aspect-[3/2] overflow-hidden rounded-[2.5rem] border border-[#d9e1d7] bg-[#E8EFE8] shadow-lg">
-              <img src="/assets/team/teun-en-mike-samen.webp" alt="Teun en Mike van Slijpmaat samen in Utrecht" fetchPriority="high" className="h-full w-full object-cover object-[center_35%]" />
+              <img src="/assets/team/teun-en-mike-samen.webp" alt="Slijpmaat-oprichters Teun en Mike staan naast elkaar voor een groene haag" fetchPriority="high" className="h-full w-full object-cover object-[center_35%]" />
             </div>
           </div>
         </div>

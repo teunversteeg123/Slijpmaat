@@ -35,7 +35,7 @@ const DEFAULT_RESULT_SLIDES: Slide[] = [
   {
     image: '/assets/resultaten/slider/japans-santokumes.webp',
     thumbnail: '/assets/resultaten/slider/japans-santokumes-thumb.webp',
-    alt: 'Japans santokumes op een houten snijplank',
+    alt: 'Japans santokumes met donker handvat op een houten snijplank',
     title: 'Japans santokumes',
   },
   {
@@ -107,14 +107,14 @@ const DEFAULT_RESULT_SLIDES: Slide[] = [
   {
     image: '/assets/resultaten/06-snede-bijl.webp',
     thumbnail: '/assets/resultaten/06-snede-bijl-thumb.webp',
-    alt: 'Close-up van de geslepen snede van een bijl',
-    title: 'Vlijmscherpe snede',
+    alt: 'Close-up van de geslepen snede langs het blad van een bijl',
+    title: 'Geslepen bijlsnede',
   },
   {
     image: '/assets/resultaten/07-mes-met-slijpmaat-sticker.webp',
     thumbnail: '/assets/resultaten/07-mes-met-slijpmaat-sticker-thumb.webp',
     alt: 'Hakmes met een Slijpmaat-sticker voor een groene achtergrond',
-    title: 'Klaar voor de keuken',
+    title: 'Hakmes met Slijpmaat-sticker',
   },
 ];
 

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect, type MouseEvent } from 'react';
 import { PageId } from './types';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -6,20 +6,33 @@ import { CookieConsentProvider } from './context/CookieConsentContext';
 import { PageLoadBoundary } from './components/PageLoadBoundary';
 import { trackAnalyticsEvent, trackPageView } from './utils/analytics';
 
+const routePreloads = new Map<PageId | null, () => Promise<unknown>>();
+
+function lazyPage<Component extends React.ComponentType<any>>(page: PageId | null, load: () => Promise<{ default: Component }>) {
+  let pending: ReturnType<typeof load> | undefined;
+  const preload = () => pending ??= load();
+  routePreloads.set(page, preload);
+  return lazy(preload);
+}
+
+export async function preloadCurrentRoute(pathname: string) {
+  await routePreloads.get(getRouteByPath(pathname)?.pageId ?? null)?.();
+}
+
 // Pages
-const HomePage = lazy(() => import('./pages/HomePage').then((module) => ({ default: module.HomePage })));
-const ParticulierenPage = lazy(() => import('./pages/ParticulierenPage').then((module) => ({ default: module.ParticulierenPage })));
-const HorecaPage = lazy(() => import('./pages/HorecaPage').then((module) => ({ default: module.HorecaPage })));
-const WerkwijzePage = lazy(() => import('./pages/WerkwijzePage').then((module) => ({ default: module.WerkwijzePage })));
-const ServicegebiedPage = lazy(() => import('./pages/ServicegebiedPage').then((module) => ({ default: module.ServicegebiedPage })));
-const KennisbankPage = lazy(() => import('./pages/KennisbankPage').then((module) => ({ default: module.KennisbankPage })));
-const BlogHoeSlijpJeEenMesPage = lazy(() => import('./pages/BlogHoeSlijpJeEenMesPage').then((module) => ({ default: module.BlogHoeSlijpJeEenMesPage })));
-const BlogJapanseMessenPage = lazy(() => import('./pages/blog-japanse-messen-page').then((module) => ({ default: module.BlogJapanseMessenPage })));
-const OverOnsPage = lazy(() => import('./pages/OverOnsPage').then((module) => ({ default: module.OverOnsPage })));
-const FaqPage = lazy(() => import('./pages/FaqPage').then((module) => ({ default: module.FaqPage })));
-const VoorwaardenPage = lazy(() => import('./pages/VoorwaardenPage').then((module) => ({ default: module.VoorwaardenPage })));
-const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then((module) => ({ default: module.PrivacyPage })));
-const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })));
+const HomePage = lazyPage('home', () => import('./pages/HomePage').then((module) => ({ default: module.HomePage })));
+const ParticulierenPage = lazyPage('particulieren', () => import('./pages/ParticulierenPage').then((module) => ({ default: module.ParticulierenPage })));
+const HorecaPage = lazyPage('horeca', () => import('./pages/HorecaPage').then((module) => ({ default: module.HorecaPage })));
+const WerkwijzePage = lazyPage('werkwijze', () => import('./pages/WerkwijzePage').then((module) => ({ default: module.WerkwijzePage })));
+const ServicegebiedPage = lazyPage('ophalen-bezorgen', () => import('./pages/ServicegebiedPage').then((module) => ({ default: module.ServicegebiedPage })));
+const KennisbankPage = lazyPage('blogs', () => import('./pages/KennisbankPage').then((module) => ({ default: module.KennisbankPage })));
+const BlogHoeSlijpJeEenMesPage = lazyPage('blog-hoe-slijp-je-een-mes', () => import('./pages/BlogHoeSlijpJeEenMesPage').then((module) => ({ default: module.BlogHoeSlijpJeEenMesPage })));
+const BlogJapanseMessenPage = lazyPage('blog-japanse-messen', () => import('./pages/blog-japanse-messen-page').then((module) => ({ default: module.BlogJapanseMessenPage })));
+const OverOnsPage = lazyPage('over-ons', () => import('./pages/OverOnsPage').then((module) => ({ default: module.OverOnsPage })));
+const FaqPage = lazyPage('faq', () => import('./pages/FaqPage').then((module) => ({ default: module.FaqPage })));
+const VoorwaardenPage = lazyPage('algemene-voorwaarden', () => import('./pages/VoorwaardenPage').then((module) => ({ default: module.VoorwaardenPage })));
+const PrivacyPage = lazyPage('privacy', () => import('./pages/PrivacyPage').then((module) => ({ default: module.PrivacyPage })));
+const NotFoundPage = lazyPage(null, () => import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })));
 import { getRouteByPage, getRouteByPath, getSocialImageAlt, getSocialImageUrl, jsonLdString, NOT_FOUND_SEO, PAGE_PATHS, SITE_URL } from './seo';
 
 const setMetaContent = (selector: string, attribute: 'name' | 'property', key: string, content: string) => {
@@ -56,11 +69,12 @@ const setStructuredData = (pathname: string) => {
 const scrollToSectionWhenReady = (id: string) => {
   const requestedUrl = window.location.href;
   const isOrderForm = id === 'calculator' || id === 'zakelijk-formulier';
+  const waitsForHydration = isOrderForm || id === 'home-contact' || id === 'slijphoek' || id === 'japanse-messen' || id === 'faq';
   const scroll = () => {
     const target = document.getElementById(id);
-    if (!target || (isOrderForm && target.dataset.navigationReady !== 'true')) return false;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: isOrderForm || reduceMotion ? 'instant' : 'smooth', block: 'start' });
+    if (!target || (waitsForHydration && target.dataset.navigationReady !== 'true')) return false;
+    const smoothScroll = window.matchMedia('(min-width: 64rem) and (prefers-reduced-motion: no-preference)').matches;
+    target.scrollIntoView({ behavior: isOrderForm || !smoothScroll ? 'instant' : 'smooth', block: 'start' });
     if (isOrderForm) target.focus({ preventScroll: true });
     return true;
   };
@@ -146,12 +160,31 @@ export default function App({ initialPath }: AppProps) {
     if (`${window.location.pathname}${window.location.hash}` !== nextUrl) {
       window.history.pushState(null, '', nextUrl);
     }
-    if (sectionId) {
-      // Wait for the lazy page and for the mobile menu to release its scroll lock.
-      window.requestAnimationFrame(() => scrollToSectionWhenReady(sectionId));
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    const requestedUrl = window.location.href;
+    // Let the mobile menu release its scroll lock before positioning the page.
+    window.requestAnimationFrame(() => {
+      if (window.location.href !== requestedUrl) return;
+      if (sectionId) {
+        scrollToSectionWhenReady(sectionId);
+        return;
+      }
+
+      const smoothScroll = window.matchMedia('(min-width: 64rem) and (prefers-reduced-motion: no-preference)').matches;
+      window.scrollTo({ top: 0, left: 0, behavior: smoothScroll ? 'smooth' : 'instant' });
+    });
+  };
+
+  const handleContentLink = (event: MouseEvent<HTMLElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('a[href]');
+    if (!link || link.target || link.hasAttribute('download') || link.origin !== window.location.origin) return;
+    if (!link.hash || link.search || link.pathname === window.location.pathname) return;
+
+    const route = getRouteByPath(link.pathname);
+    if (!route) return;
+    event.preventDefault();
+    handleNavigate(route.pageId, link.hash.slice(1));
   };
 
   // Ondersteun echte paden, browsernavigatie en oude hashlinks.
@@ -164,31 +197,16 @@ export default function App({ initialPath }: AppProps) {
         window.history.replaceState(null, '', `${pathname}${window.location.search}${window.location.hash}`);
       }
       const route = getRouteByPath(pathname);
-      if ((route?.pageId === 'particulieren' && (hash === 'calculator' || hash === 'japanse-messen')) ||
-          (hash === 'zakelijk-formulier' && route?.pageId === 'horeca') ||
-          (route?.pageId === 'ophalen-bezorgen' && (hash === 'postcodecheck' || hash === 'langskomen-van-buiten-utrecht'))) {
-        setCurrentPage(route.pageId);
-        window.requestAnimationFrame(() => scrollToSectionWhenReady(hash));
-        return;
-      }
       if (/^\/diensten\/(keukenmessen-slijpen|japanse-messen-slijpen|chips-herstellen|wat-slijpen-we)\/?$/.test(window.location.pathname)) {
         setCurrentPage('particulieren');
         window.history.replaceState(null, '', PAGE_PATHS.particulieren);
         return;
       }
-      if (window.location.pathname === '/contact' || window.location.pathname === '/contact/' || hash === 'contact') {
+      if (pathname === '/contact' || pathname === '/contact/' || hash === 'contact' ||
+          (hash === 'home-contact' && route?.pageId !== 'home')) {
         setCurrentPage('home');
         window.history.replaceState(null, '', '/#home-contact');
-        window.setTimeout(() => {
-          scrollToSectionWhenReady('home-contact');
-        }, 60);
-        return;
-      }
-      if (hash === 'home-contact') {
-        setCurrentPage('home');
-        window.setTimeout(() => {
-          scrollToSectionWhenReady('home-contact');
-        }, 60);
+        window.requestAnimationFrame(() => scrollToSectionWhenReady('home-contact'));
         return;
       }
       if (hash === 'prijzen-bestellen') {
@@ -207,14 +225,23 @@ export default function App({ initialPath }: AppProps) {
         }, 60);
         return;
       }
-      if (LEGACY_HASH_PAGES[hash]) {
-        const page = LEGACY_HASH_PAGES[hash];
+      const isLocalFaq = hash === 'faq' && (
+        route?.pageId === 'particulieren' || route?.pageId === 'horeca' || route?.pageId === 'over-ons'
+      );
+      const page = Object.hasOwn(LEGACY_HASH_PAGES, hash) ? LEGACY_HASH_PAGES[hash] : undefined;
+      if (page && !isLocalFaq) {
         setCurrentPage(page);
         window.history.replaceState(null, '', PAGE_PATHS[page]);
         return;
       }
 
       setCurrentPage(route?.pageId ?? null);
+      if (route && hash) {
+        const requestedUrl = window.location.href;
+        window.requestAnimationFrame(() => {
+          if (window.location.href === requestedUrl) scrollToSectionWhenReady(hash);
+        });
+      }
     };
 
     window.addEventListener('popstate', syncLocation);
@@ -264,7 +291,7 @@ export default function App({ initialPath }: AppProps) {
         <Header currentPage={currentPage} onNavigate={handleNavigate} />
 
         {/* Main Page Area */}
-        <main className="flex-1 focus:outline-none" tabIndex={-1}>
+        <main className="flex-1 focus:outline-none" tabIndex={-1} onClick={handleContentLink}>
           <PageLoadBoundary key={currentPage}>
             <Suspense fallback={<div role="status" className="min-h-[70svh] px-6 py-20 text-center text-[#3B7F4B]">Pagina laden…</div>}>
               {renderCurrentPage()}
