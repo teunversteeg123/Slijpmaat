@@ -21,12 +21,13 @@ export const createOrderFunnel = (formType: FormType, track: Track) => {
       start();
       track('order_validation_error', { form_type: formType, field });
     },
-    open: (method: 'whatsapp' | 'email') => {
+    open: (method: 'whatsapp' | 'email', landingPath?: string) => {
       start();
       track('request_open', {
         form_type: formType,
         contact_method: method,
         request_status: 'draft_opened_not_sent',
+        ...(landingPath ? { landing_path: landingPath } : {}),
       });
     },
   };

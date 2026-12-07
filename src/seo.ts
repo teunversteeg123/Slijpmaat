@@ -1,6 +1,7 @@
 import type { Language, PageId } from './types';
 import { FAQS, SERVICEGEBIED_FAQS } from './data/siteData';
 import { EN_FAQS, EN_SERVICEGEBIED_FAQS } from './data/site-data-en';
+import { getLocalHorecaSlug, isLocalHorecaSlug, localHorecaLocations, localHorecaPath, type LocalHorecaPageId } from './data/local-horeca';
 
 export const SITE_URL = 'https://slijpmaat.nl';
 export const KNIFE_SHARPENING_ARTICLE_TITLE = 'Hoe slijp je een keukenmes op een slijpsteen?';
@@ -23,7 +24,9 @@ type RouteSeo = {
   articleHeadline?: string;
 };
 
-const DUTCH_ROUTES: RouteSeo[] = [
+type SharedPageId = Exclude<PageId, LocalHorecaPageId>;
+
+const DUTCH_ROUTES: (RouteSeo & { pageId: SharedPageId })[] = [
   {
     pageId: 'home',
     path: '/',
@@ -147,7 +150,7 @@ const DUTCH_ROUTES: RouteSeo[] = [
   },
 ];
 
-const ENGLISH_COPY: Record<PageId, Pick<RouteSeo, 'path' | 'label' | 'title' | 'description' | 'imageAlt' | 'articleHeadline'>> = {
+const ENGLISH_COPY: Record<SharedPageId, Pick<RouteSeo, 'path' | 'label' | 'title' | 'description' | 'imageAlt' | 'articleHeadline'>> = {
   home: {
     path: '/en/', label: 'Home', title: 'Knife sharpening in Utrecht | Slijpmaat',
     description: 'Hand-sharpened knives for home cooks and restaurants in Utrecht. We collect and return your knives, often within two days.',
@@ -214,8 +217,22 @@ const ENGLISH_COPY: Record<PageId, Pick<RouteSeo, 'path' | 'label' | 'title' | '
   },
 };
 
+const localHorecaRoutes: RouteSeo[] = Object.keys(localHorecaLocations).filter(isLocalHorecaSlug).map((slug) => {
+  const location = localHorecaLocations[slug];
+  return {
+    pageId: `horeca-${slug}`,
+    path: localHorecaPath(slug),
+    label: `Horeca ${location.place}`,
+    title: location.title,
+    description: location.description,
+    index: false, // Keep the pilot out of the sitemap until publication is approved.
+    image: location.photo.src,
+    imageAlt: location.photo.alt,
+  };
+});
+
 const localisedRoutes: Record<Language, RouteSeo[]> = {
-  nl: DUTCH_ROUTES,
+  nl: [...DUTCH_ROUTES, ...localHorecaRoutes],
   en: DUTCH_ROUTES.map((route) => ({ ...route, ...ENGLISH_COPY[route.pageId] })),
 };
 const ROUTES = [...localisedRoutes.nl, ...localisedRoutes.en];
@@ -242,7 +259,10 @@ const EN_NOT_FOUND_SEO = {
 export const getLanguageByPath = (pathname: string): Language => /^\/en(?:\/|$)/.test(pathname) ? 'en' : 'nl';
 export const getNotFoundSeo = (language: Language) => language === 'en' ? EN_NOT_FOUND_SEO : NOT_FOUND_SEO;
 export const PAGE_PATHS = Object.fromEntries(localisedRoutes.nl.map((route) => [route.pageId, route.path])) as Record<PageId, string>;
-const EN_PAGE_PATHS = Object.fromEntries(localisedRoutes.en.map((route) => [route.pageId, route.path])) as Record<PageId, string>;
+const EN_PAGE_PATHS = Object.fromEntries([
+  ...localisedRoutes.en.map((route) => [route.pageId, route.path]),
+  ...localHorecaRoutes.map((route) => [route.pageId, ENGLISH_COPY.horeca.path]),
+]) as Record<PageId, string>;
 export const getPagePaths = (language: Language) => language === 'en' ? EN_PAGE_PATHS : PAGE_PATHS;
 export const INDEXABLE_ROUTES = ROUTES.filter((route) => route.index);
 export const PRERENDER_PATHS = [...ROUTES.map((route) => route.path), NOT_FOUND_SEO.path, EN_NOT_FOUND_SEO.path];
@@ -263,7 +283,7 @@ export const getRouteByPath = (pathname: string) => {
 export const getRouteByPage = (pageId: PageId, language: Language = 'nl') =>
   localisedRoutes[language].find((route) => route.pageId === pageId)!;
 
-export const getLanguageAlternates = (pageId: PageId | null) => pageId ? [
+export const getLanguageAlternates = (pageId: PageId | null) => pageId && !getLocalHorecaSlug(pageId) ? [
   { language: 'nl', path: PAGE_PATHS[pageId] },
   { language: 'en', path: EN_PAGE_PATHS[pageId] },
   { language: 'x-default', path: PAGE_PATHS[pageId] },

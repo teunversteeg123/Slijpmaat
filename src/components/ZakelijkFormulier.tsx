@@ -3,6 +3,7 @@ import { useTranslation } from '../context/language';
 import { AlertCircle, Check, ChevronDown, Mail, MapPin, MessageCircle, ReceiptText } from 'lucide-react';
 import { getDeliveryZone, isValidDutchPostcode, normalizeDutchPostcode } from '../data/delivery';
 import { SLIJPMAAT_INFO } from '../data/siteData';
+import { isLocalHorecaSlug, localHorecaPath } from '../data/local-horeca';
 import { createWhatsAppUrl } from '../utils/contact';
 import { isValidContactPhone } from '../utils/validation';
 import { useOrderFunnel } from '../hooks/useOrderFunnel';
@@ -26,6 +27,11 @@ const FIELD_IDS = {
 } as const;
 type RequestField = keyof typeof FIELD_IDS;
 const SELF_DROPOFF_ADDRESS = SLIJPMAAT_INFO.fullAddress;
+
+const getLandingSource = () => {
+  const source = new URLSearchParams(window.location.search).get('herkomst');
+  return source && isLocalHorecaSlug(source) ? source : null;
+};
 
 export const ZakelijkFormulier: React.FC = () => {
   const { t } = useTranslation();
@@ -61,6 +67,10 @@ export const ZakelijkFormulier: React.FC = () => {
   const hasValidPostcode = isValidDutchPostcode(postcode);
   const deliveryZone = hasValidPostcode ? getDeliveryZone(postcode) : 'outside';
   const isOutsideArea = hasValidPostcode && deliveryZone === 'outside';
+
+  useEffect(() => {
+    if (getLandingSource()) setServiceType('langskomen');
+  }, []);
 
   useEffect(() => {
     if (!estimateOpen) return;
@@ -159,7 +169,10 @@ export const ZakelijkFormulier: React.FC = () => {
     const messageLines = buildMessageLines();
     if (!messageLines) return;
     setErrorField(null);
-    funnel.open(contactMethod);
+    const source = getLandingSource();
+    const landingPath = source ? localHorecaPath(source) : undefined;
+    if (landingPath) messageLines.push('', `${t('Herkomstpagina', 'Landing page')}: ${landingPath}`);
+    funnel.open(contactMethod, landingPath);
 
     if (contactMethod === 'whatsapp') {
       window.open(createWhatsAppUrl(messageLines.join('\n')), '_blank', 'noopener,noreferrer');

@@ -15,6 +15,45 @@ const routes = [
   ['/veelgestelde-vragen/', true, 'Veelgestelde vragen over messen slijpen'],
   ['/algemene-voorwaarden/', false, 'Algemene voorwaarden Slijpmaat'],
   ['/privacyverklaring/', false, 'Privacyverklaring Slijpmaat'],
+  ['/horeca/woerden/', false, 'Horecamessen laten slijpen vanuit Woerden'],
+  ['/horeca/hilversum/', false, 'Horecamessen laten slijpen vanuit Hilversum'],
+  ['/horeca/zeist/', false, 'Horecamessen laten slijpen vanuit Zeist'],
+  ['/horeca/de-bilt/', false, 'Horecamessen laten slijpen vanuit De Bilt'],
+  ['/horeca/nieuwegein/', false, 'Horecamessen laten slijpen vanuit Nieuwegein'],
+  ['/horeca/amersfoort/', false, 'Horecamessen laten slijpen vanuit Amersfoort'],
+  ['/horeca/bussum/', false, 'Horecamessen laten slijpen vanuit Bussum'],
+  ['/horeca/baarn/', false, 'Horecamessen laten slijpen vanuit Baarn'],
+  ['/horeca/laren/', false, 'Horecamessen laten slijpen vanuit Laren'],
+  ['/horeca/driebergen-rijsenburg/', false, 'Horecamessen laten slijpen vanuit Driebergen-Rijsenburg'],
+  ['/horeca/houten/', false, 'Horecamessen laten slijpen vanuit Houten'],
+  ['/horeca/ijsselstein/', false, 'Horecamessen laten slijpen vanuit IJsselstein'],
+  ['/horeca/breukelen/', false, 'Horecamessen laten slijpen vanuit Breukelen'],
+  ['/horeca/bunnik/', false, 'Horecamessen laten slijpen vanuit Bunnik'],
+  ['/horeca/vianen/', false, 'Horecamessen laten slijpen vanuit Vianen'],
+  ['/horeca/soest/', false, 'Horecamessen laten slijpen vanuit Soest'],
+  ['/horeca/leusden/', false, 'Horecamessen laten slijpen vanuit Leusden'],
+  ['/horeca/odijk/', false, 'Horecamessen laten slijpen vanuit Odijk'],
+  ['/horeca/culemborg/', false, 'Horecamessen laten slijpen vanuit Culemborg'],
+  ['/horeca/doorn/', false, 'Horecamessen laten slijpen vanuit Doorn'],
+  ['/horeca/montfoort/', false, 'Horecamessen laten slijpen vanuit Montfoort'],
+  ['/horeca/soesterberg/', false, 'Horecamessen laten slijpen vanuit Soesterberg'],
+  ['/horeca/wijk-bij-duurstede/', false, 'Horecamessen laten slijpen vanuit Wijk bij Duurstede'],
+  ['/horeca/loenen-aan-de-vecht/', false, 'Horecamessen laten slijpen vanuit Loenen aan de Vecht'],
+  ['/horeca/maartensdijk/', false, 'Horecamessen laten slijpen vanuit Maartensdijk'],
+  ['/horeca/wilnis/', false, 'Horecamessen laten slijpen vanuit Wilnis'],
+  ['/horeca/harmelen/', false, 'Horecamessen laten slijpen vanuit Harmelen'],
+  ['/horeca/vinkeveen/', false, 'Horecamessen laten slijpen vanuit Vinkeveen'],
+  ['/horeca/woudenberg/', false, 'Horecamessen laten slijpen vanuit Woudenberg'],
+  ['/horeca/linschoten/', false, 'Horecamessen laten slijpen vanuit Linschoten'],
+  ['/horeca/loosdrecht/', false, 'Horecamessen laten slijpen vanuit Loosdrecht'],
+  ['/horeca/kortenhoef/', false, 'Horecamessen laten slijpen vanuit Kortenhoef'],
+  ['/horeca/maarn/', false, 'Horecamessen laten slijpen vanuit Maarn'],
+  ['/horeca/eemnes/', false, 'Horecamessen laten slijpen vanuit Eemnes'],
+  ['/horeca/oudewater/', false, 'Horecamessen laten slijpen vanuit Oudewater'],
+  ['/horeca/lopik/', false, 'Horecamessen laten slijpen vanuit Lopik'],
+  ['/horeca/beusichem/', false, 'Horecamessen laten slijpen vanuit Beusichem'],
+  ['/horeca/nederhorst-den-berg/', false, 'Horecamessen laten slijpen vanuit Nederhorst den Berg'],
+  ['/horeca/ameide/', false, 'Horecamessen laten slijpen vanuit Ameide'],
 ];
 
 const englishPaths = [
@@ -91,6 +130,9 @@ try {
     const twitterImage = match(html, /<meta name="twitter:image" content="(.*?)"/s, 'twitter:image', pathname);
 
     if (!rootHtml.includes(expectedH1)) throw new Error(`${pathname}: verwachte primaire tekst ontbreekt in ruwe HTML`);
+    if (pathname.startsWith('/horeca/') && pathname !== '/horeca/' && (
+      !rootHtml.includes(`href="/horeca/?herkomst=${pathname.split('/')[2]}#zakelijk-formulier"`) || html.includes('hreflang=')
+    )) throw new Error(`${pathname}: formulierlink of Nederlandse route zonder taalalternatief klopt niet`);
     if (h1Count !== 1) throw new Error(`${pathname}: ${h1Count} H1-elementen gevonden, verwacht exact 1`);
     if (canonical !== `https://slijpmaat.nl${pathname}`) throw new Error(`${pathname}: onjuiste canonical ${canonical}`);
     if (robots !== (indexable ? 'index,follow' : 'noindex,follow')) throw new Error(`${pathname}: onjuiste robots ${robots}`);

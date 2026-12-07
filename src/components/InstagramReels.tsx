@@ -16,7 +16,10 @@ function scrollToReel(track: HTMLDivElement, index: number) {
   if (slide instanceof HTMLElement) track.scrollTo({ top: slide.offsetTop });
 }
 
-export function InstagramReels() {
+export function InstagramReels({ copy, skipLink }: {
+  copy?: { title: string; description: string };
+  skipLink?: { href: string; label: string };
+}) {
   const { t } = useTranslation();
   const trackRef = useRef<HTMLDivElement>(null);
   const touchingTrack = useRef(false);
@@ -113,10 +116,12 @@ export function InstagramReels() {
   }, [activeIndex, inView]);
 
   function updateActiveReel(track: HTMLDivElement) {
+    if (!track.clientHeight) return;
     const index = reelIndex(track);
     if (index === activeIndex) return;
 
     const video = track.querySelectorAll('video')[index];
+    if (!video) return;
     setProgress(Number.isFinite(video.duration) ? video.currentTime / video.duration : 0);
     setPlaying(!video.paused);
     setActiveIndex(index);
@@ -139,11 +144,11 @@ export function InstagramReels() {
     <section aria-labelledby="instagram-reels-title" className="bg-[#FAFAF8] px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-7 text-center lg:grid lg:grid-cols-2 lg:grid-rows-[1fr_auto_1fr] lg:gap-x-16 lg:gap-y-5 lg:text-left">
         <h2 id="instagram-reels-title" className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl lg:col-start-1 lg:row-start-1 lg:self-end">
-          {t('Check je Maat op instagram', 'Find Slijpmaat on Instagram')}
+          {copy?.title ?? t('Check je Maat op instagram', 'Find Slijpmaat on Instagram')}
         </h2>
 
         <p className="hidden max-w-lg text-lg leading-relaxed text-[#657068] lg:col-start-1 lg:row-start-2 lg:block">
-          {t('Kijk mee over de schouder van je Maat terwijl we je favoriete mes met de hand slijpen. Je ziet de eerste halen over de Japanse slijpsteen en de scherpteproef aan het eind. Volg je Maat voor meer scherpe resultaten uit Utrecht.', 'See how we sharpen your favourite knife by hand, from the first passes on a Japanese whetstone to the final sharpness test. Follow Slijpmaat for more from our Utrecht workshop.')}
+          {copy?.description ?? t('Kijk mee over de schouder van je Maat terwijl we je favoriete mes met de hand slijpen. Je ziet de eerste halen over de Japanse slijpsteen en de scherpteproef aan het eind. Volg je Maat voor meer scherpe resultaten uit Utrecht.', 'See how we sharpen your favourite knife by hand, from the first passes on a Japanese whetstone to the final sharpness test. Follow Slijpmaat for more from our Utrecht workshop.')}
         </p>
 
         <div className="mx-auto w-full max-w-[min(25rem,43.875svh)] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mr-8 lg:max-w-[min(25rem,46svh)] lg:-translate-x-9 xl:mr-16">
@@ -211,7 +216,7 @@ export function InstagramReels() {
                   <button type="button" aria-label={playing ? t('Pauzeer video', 'Pause video') : t('Speel video af', 'Play video')} onClick={togglePlayback} className={storyButtonClass}>
                     <UIcon name={playing ? 'pause' : 'play'} />
                   </button>
-                  <a href="#home-prijzen" aria-label={t('Verder naar de prijzen', 'Skip to prices')} className={storyButtonClass}>
+                  <a href={skipLink?.href ?? '#home-prijzen'} aria-label={skipLink?.label ?? t('Verder naar de prijzen', 'Skip to prices')} className={storyButtonClass}>
                     <UIcon name="cross-small" className="text-2xl" />
                   </a>
                 </div>

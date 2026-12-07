@@ -1,3 +1,5 @@
+import type { LocalHorecaPageId } from './data/local-horeca';
+
 export type Language = 'nl' | 'en';
 
 export type PageId =
@@ -12,4 +14,5 @@ export type PageId =
   | 'over-ons'
   | 'faq'
   | 'algemene-voorwaarden'
-  | 'privacy';
+  | 'privacy'
+  | LocalHorecaPageId;

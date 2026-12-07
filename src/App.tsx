@@ -6,6 +6,7 @@ import { CookieConsentProvider } from './context/CookieConsentContext';
 import { LanguageProvider } from './context/language';
 import { PageLoadBoundary } from './components/PageLoadBoundary';
 import { trackAnalyticsEvent, trackPageView } from './utils/analytics';
+import { getLocalHorecaSlug } from './data/local-horeca';
 
 const routePreloads = new Map<PageId | null, () => Promise<unknown>>();
 
@@ -17,13 +18,20 @@ function lazyPage<Component extends React.ComponentType<any>>(page: PageId | nul
 }
 
 export async function preloadCurrentRoute(pathname: string) {
-  await routePreloads.get(getRouteByPath(pathname)?.pageId ?? null)?.();
+  const pageId = getRouteByPath(pathname)?.pageId ?? null;
+  if (getLocalHorecaSlug(pageId)) {
+    await loadLocalHorecaPage();
+    return;
+  }
+  await routePreloads.get(pageId)?.();
 }
 
 // Pages
 const HomePage = lazyPage('home', () => import('./pages/HomePage').then((module) => ({ default: module.HomePage })));
 const ParticulierenPage = lazyPage('particulieren', () => import('./pages/ParticulierenPage').then((module) => ({ default: module.ParticulierenPage })));
 const HorecaPage = lazyPage('horeca', () => import('./pages/HorecaPage').then((module) => ({ default: module.HorecaPage })));
+const loadLocalHorecaPage = () => import('./pages/local-horeca-page');
+const LocalHorecaPage = lazy(loadLocalHorecaPage);
 const WerkwijzePage = lazyPage('werkwijze', () => import('./pages/WerkwijzePage').then((module) => ({ default: module.WerkwijzePage })));
 const ServicegebiedPage = lazyPage('ophalen-bezorgen', () => import('./pages/ServicegebiedPage').then((module) => ({ default: module.ServicegebiedPage })));
 const KennisbankPage = lazyPage('blogs', () => import('./pages/KennisbankPage').then((module) => ({ default: module.KennisbankPage })));
@@ -192,6 +200,10 @@ export default function App({ initialPath }: AppProps) {
   };
 
   const handleLanguageChange = (nextLanguage: Language) => {
+    if (nextLanguage === 'en' && getLocalHorecaSlug(currentPage)) {
+      handleNavigate('horeca', undefined, 'en');
+      return;
+    }
     handleNavigate(currentPage ?? 'home', window.location.hash.slice(1) || undefined, nextLanguage);
   };
 
@@ -277,6 +289,9 @@ export default function App({ initialPath }: AppProps) {
   }, []);
 
   const renderCurrentPage = () => {
+    const localHorecaSlug = getLocalHorecaSlug(currentPage);
+    if (localHorecaSlug) return <LocalHorecaPage slug={localHorecaSlug} />;
+
     switch (currentPage) {
       case 'home':
         return <HomePage onNavigate={handleNavigate} />;
