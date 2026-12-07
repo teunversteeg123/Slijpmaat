@@ -262,6 +262,22 @@ i[class*="fi-brands-"] {
 }
 
 /* Move exactly one measured group; extra copies keep wider screens filled. */
+@media (width < 40rem) and (prefers-reduced-motion: no-preference) {
+  .header-announcements > span {
+    grid-area: 1 / 1;
+    animation: header-announcements-switch 12s steps(1, end) infinite;
+  }
+
+  .header-announcements > span + span {
+    animation-delay: -6s;
+  }
+}
+
+@keyframes header-announcements-switch {
+  0%, 100% { visibility: visible; }
+  50% { visibility: hidden; }
+}
+
 @keyframes slijpmaat-review-marquee {
   to { transform: translateX(calc(-1 * var(--review-loop-distance, 0px))); }
 }
