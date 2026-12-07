@@ -225,7 +225,7 @@ const localHorecaRoutes: RouteSeo[] = Object.keys(localHorecaLocations).filter(i
     label: `Horeca ${location.place}`,
     title: location.title,
     description: location.description,
-    index: false, // Keep the pilot out of the sitemap until publication is approved.
+    index: true,
     image: location.photo.src,
     imageAlt: location.photo.alt,
   };
