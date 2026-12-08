@@ -200,10 +200,6 @@ export default function App({ initialPath }: AppProps) {
   };
 
   const handleLanguageChange = (nextLanguage: Language) => {
-    if (nextLanguage === 'en' && getLocalHorecaSlug(currentPage)) {
-      handleNavigate('horeca', undefined, 'en');
-      return;
-    }
     handleNavigate(currentPage ?? 'home', window.location.hash.slice(1) || undefined, nextLanguage);
   };
 

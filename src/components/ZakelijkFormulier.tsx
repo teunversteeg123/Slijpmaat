@@ -34,7 +34,7 @@ const getLandingSource = () => {
 };
 
 export const ZakelijkFormulier: React.FC = () => {
-  const { t } = useTranslation();
+  const { language, t } = useTranslation();
   const estimateMenuRef = useRef<HTMLDivElement>(null);
   const estimateButtonRef = useRef<HTMLButtonElement>(null);
   const [estimateOpen, setEstimateOpen] = useState(false);
@@ -170,7 +170,7 @@ export const ZakelijkFormulier: React.FC = () => {
     if (!messageLines) return;
     setErrorField(null);
     const source = getLandingSource();
-    const landingPath = source ? localHorecaPath(source) : undefined;
+    const landingPath = source ? localHorecaPath(source, language) : undefined;
     if (landingPath) messageLines.push('', `${t('Herkomstpagina', 'Landing page')}: ${landingPath}`);
     funnel.open(contactMethod, landingPath);
 

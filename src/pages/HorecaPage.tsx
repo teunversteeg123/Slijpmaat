@@ -404,26 +404,24 @@ export const HorecaPage: React.FC = () => {
         </div>
       </section>
 
-      {language === 'nl' && (
-        <div className="bg-white px-4 pb-12 sm:px-6 lg:px-8">
-          <details className="mx-auto max-w-7xl rounded-2xl border border-[#d9e1d7] bg-[#FAFAF8] p-5">
-            <summary className="cursor-pointer rounded-sm font-heading font-bold text-[#3B7F4B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B7F4B]">
-              Horecaslijpservice per plaats
-            </summary>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-              {Object.keys(localHorecaLocations).filter(isLocalHorecaSlug)
-                .sort((a, b) => localHorecaLocations[a].place.localeCompare(localHorecaLocations[b].place, 'nl'))
-                .map((slug) => (
-                  <li key={slug}>
-                    <a href={localHorecaPath(slug)} className="inline-flex min-h-11 items-center rounded-sm font-semibold text-[#244A30] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B7F4B]">
-                      {localHorecaLocations[slug].place}
-                    </a>
-                  </li>
-                ))}
-            </ul>
-          </details>
-        </div>
-      )}
+      <div className="bg-white px-4 pb-12 sm:px-6 lg:px-8">
+        <details className="mx-auto max-w-7xl rounded-2xl border border-[#d9e1d7] bg-[#FAFAF8] p-5">
+          <summary className="cursor-pointer rounded-sm font-heading font-bold text-[#3B7F4B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B7F4B]">
+            {t('Horecaslijpservice per plaats', 'Restaurant knife sharpening by town')}
+          </summary>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {Object.keys(localHorecaLocations).filter(isLocalHorecaSlug)
+              .sort((a, b) => localHorecaLocations[a].place.localeCompare(localHorecaLocations[b].place, language))
+              .map((slug) => (
+                <li key={slug}>
+                  <a href={localHorecaPath(slug, language)} className="inline-flex min-h-11 items-center rounded-sm font-semibold text-[#244A30] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B7F4B]">
+                    {localHorecaLocations[slug].place}
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </details>
+      </div>
 
       <OrganicSectionDivider fromColor="#FFFFFF" middleColor="#F9E4DE" toColor="#E87B5B" variant="rolling" />
 

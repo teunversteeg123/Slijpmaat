@@ -60,6 +60,7 @@ const englishPaths = [
   '/en/', '/en/home-cooks/', '/en/restaurants/', '/en/how-we-sharpen/', '/en/service-area/', '/en/blog/',
   '/en/blog/how-to-sharpen-a-knife/', '/en/blog/japanese-knives/', '/en/about/', '/en/faq/',
   '/en/terms-and-conditions/', '/en/privacy-policy/',
+  ...routes.filter(([path]) => /^\/horeca\/[^/]+\/$/.test(path)).map(([path]) => path.replace('/horeca/', '/en/restaurants/')),
 ];
 
 const match = (html, expression, label, pathname) => {
@@ -131,8 +132,8 @@ try {
 
     if (!rootHtml.includes(expectedH1)) throw new Error(`${pathname}: verwachte primaire tekst ontbreekt in ruwe HTML`);
     if (pathname.startsWith('/horeca/') && pathname !== '/horeca/' && (
-      !rootHtml.includes(`href="/horeca/?herkomst=${pathname.split('/')[2]}#zakelijk-formulier"`) || html.includes('hreflang=')
-    )) throw new Error(`${pathname}: formulierlink of Nederlandse route zonder taalalternatief klopt niet`);
+      !rootHtml.includes(`href="/horeca/?herkomst=${pathname.split('/')[2]}#zakelijk-formulier"`)
+    )) throw new Error(`${pathname}: Nederlandse formulierlink klopt niet`);
     if (h1Count !== 1) throw new Error(`${pathname}: ${h1Count} H1-elementen gevonden, verwacht exact 1`);
     if (canonical !== `https://slijpmaat.nl${pathname}`) throw new Error(`${pathname}: onjuiste canonical ${canonical}`);
     if (robots !== (indexable ? 'index,follow' : 'noindex,follow')) throw new Error(`${pathname}: onjuiste robots ${robots}`);
@@ -225,6 +226,10 @@ try {
         !dutchHtml.includes(`href="${pathname}"`) || !html.includes(`href="${dutchPath}"`)) {
       throw new Error(`${pathname}: taalpaden zijn niet wederkerig`);
     }
+    const localSlug = pathname.match(/^\/en\/restaurants\/([^/]+)\/$/)?.[1];
+    if (localSlug && !html.includes(`href="/en/restaurants/?herkomst=${localSlug}#zakelijk-formulier"`)) {
+      throw new Error(`${pathname}: Engelse formulierlink klopt niet`);
+    }
     const schema = JSON.parse(match(html, /<script id="route-jsonld" type="application\/ld\+json">(.*?)<\/script>/s, 'JSON-LD', pathname));
     const webPage = schema['@graph'].find((item) => item['@type'] === 'WebPage');
     if (webPage?.inLanguage !== 'en') throw new Error(`${pathname}: Engelse schema-taal ontbreekt`);
@@ -241,6 +246,11 @@ try {
     }
     return { title, description };
   }));
+  const englishHorecaResponse = await fetch(`${baseUrl}/en/restaurants/`);
+  const englishHorecaHtml = await englishHorecaResponse.text();
+  for (const pathname of englishPaths.filter((path) => /^\/en\/restaurants\/[^/]+\/$/.test(path))) {
+    if (!englishHorecaHtml.includes(`href="${pathname}"`)) throw new Error(`${pathname}: ontbreekt in het Engelse locatieoverzicht`);
+  }
   if (!unique([...results, ...englishResults].map(({ title }) => title)) ||
       !unique([...results, ...englishResults].map(({ description }) => description))) {
     throw new Error('Meertalige titles of descriptions zijn niet uniek');
