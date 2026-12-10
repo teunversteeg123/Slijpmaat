@@ -1,0 +1,88 @@
+/* Flaticon UIcons 3.3.1 subset. Keep these glyphs in sync with UIcon usage. License: public/licenses/flaticon-uicons.txt. */
+
+@font-face {
+  font-family: uicons-regular-rounded;
+  src: url("./assets/fonts/uicons-regular-rounded.woff2") format("woff2");
+  font-display: swap;
+}
+
+i[class^=fi-rr-]::before,
+i[class*=" fi-rr-"]::before,
+span[class^=fi-rr-]::before,
+span[class*=fi-rr-]::before {
+  font-family: uicons-regular-rounded !important;
+  font-style: normal;
+  font-weight: 400 !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.fi-rr-angle-left::before { content: "\f151"; }
+.fi-rr-angle-right::before { content: "\f152"; }
+.fi-rr-angle-small-down::before { content: "\f153"; }
+.fi-rr-angle-small-left::before { content: "\f154"; }
+.fi-rr-angle-small-right::before { content: "\f155"; }
+.fi-rr-angle-small-up::before { content: "\f156"; }
+.fi-rr-arrow-left::before { content: "\f197"; }
+.fi-rr-arrow-right::before { content: "\f19b"; }
+.fi-rr-arrow-small-down::before { content: "\f19c"; }
+.fi-rr-arrow-small-right::before { content: "\f19e"; }
+.fi-rr-badge-check::before { content: "\f1eb"; }
+.fi-rr-box-alt::before { content: "\f2ab"; }
+.fi-rr-building::before { content: "\f303"; }
+.fi-rr-calendar::before { content: "\f339"; }
+.fi-rr-check::before { content: "\f3c8"; }
+.fi-rr-clock-three::before { content: "\f453"; }
+.fi-rr-comment-alt::before { content: "\f4a1"; }
+.fi-rr-compass-alt::before { content: "\f4bd"; }
+.fi-rr-credit-card::before { content: "\f4ee"; }
+.fi-rr-cross-small::before { content: "\f4f6"; }
+.fi-rr-document::before { content: "\f57a"; }
+.fi-rr-euro::before { content: "\f5e6"; }
+.fi-rr-exclamation::before { content: "\f5eb"; }
+.fi-rr-hand-holding-heart::before { content: "\f75a"; }
+.fi-rr-heart::before { content: "\f7a0"; }
+.fi-rr-interrogation::before { content: "\f81e"; }
+.fi-rr-knife-kitchen::before { content: "\f856"; }
+.fi-rr-leaf::before { content: "\f88c"; }
+.fi-rr-list::before { content: "\f8c4"; }
+.fi-rr-marker::before { content: "\f8fd"; }
+.fi-rr-menu-burger::before { content: "\f925"; }
+.fi-rr-pause::before { content: "\fa0c"; }
+.fi-rr-phone-call::before { content: "\fa61"; }
+.fi-rr-play::before { content: "\fa9e"; }
+.fi-rr-plus::before { content: "\faac"; }
+.fi-rr-quote-right::before { content: "\fafb"; }
+.fi-rr-recycle::before { content: "\fb27"; }
+.fi-rr-search::before { content: "\fbba"; }
+.fi-rr-settings::before { content: "\fbd2"; }
+.fi-rr-shield-check::before { content: "\fbdb"; }
+.fi-rr-target::before { content: "\fd5f"; }
+.fi-rr-utensils::before { content: "\fea8"; }
+
+@font-face {
+  font-family: uicons-brands;
+  src: url("./assets/fonts/uicons-brands.woff2") format("woff2");
+  font-display: swap;
+}
+
+i[class^=fi-brands-]::before,
+i[class*=" fi-brands-"]::before,
+span[class^=fi-brands-]::before,
+span[class*=fi-brands-]::before {
+  font-family: uicons-brands !important;
+  font-style: normal;
+  font-weight: 400 !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.fi-brands-facebook::before { content: "\f14f"; }
+.fi-brands-instagram::before { content: "\f16e"; }
+.fi-brands-whatsapp::before { content: "\f1d2"; }

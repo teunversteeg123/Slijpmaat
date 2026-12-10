@@ -168,7 +168,7 @@ try {
 
   // Verify delayed route chunks preserve old anchors and CSR navigation.
   const navigation = await setup(390);
-  await navigation.context.route('**/assets/ParticulierenPage-*.js', async (route) => { await new Promise((resolve) => setTimeout(resolve, 300)); await route.continue(); });
+  await navigation.context.route('**/build/ParticulierenPage-*.js', async (route) => { await new Promise((resolve) => setTimeout(resolve, 300)); await route.continue(); });
   await visit(navigation.page, '/#prijzen-bestellen');
   await navigation.page.waitForFunction(() => document.querySelector('#calculator') && scrollY > 300);
   await navigation.page.locator('footer').getByRole('link', { name: 'Over ons', exact: true }).click();

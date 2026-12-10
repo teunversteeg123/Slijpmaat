@@ -146,6 +146,12 @@ export default function PolaroidLineCarousel({
 
   const spacing = size.cw * 1.08
   const totalSpan = totalItems * spacing
+  const thumbnailRadius = Math.ceil(size.w / (2 * spacing)) + 1
+
+  const isNearby = (index: number) => {
+    const distance = Math.abs(index % numBase - active)
+    return Math.min(distance, numBase - distance) <= thumbnailRadius
+  }
 
   React.useEffect(() => {
     const root = rootRef.current
@@ -410,7 +416,7 @@ export default function PolaroidLineCarousel({
         >
           <div className="pl-print">
             <div className="pl-shot">
-              {thumbnailSrcs[i] ? (
+              {thumbnailSrcs[i] && isNearby(i) ? (
                 <img
                   src={thumbnailSrcs[i]}
                   alt={sl.alt || sl.title || ""}
@@ -422,7 +428,7 @@ export default function PolaroidLineCarousel({
             </div>
             <div className="pl-note-wrap">
               <div className="pl-brand" aria-label="Slijpmaat">
-                <img src="/assets/image08.png" alt="Slijpmaat" />
+                <img src="/assets/image08.png" alt="Slijpmaat" width={412} height={110} />
               </div>
             </div>
           </div>

@@ -25,6 +25,7 @@ export function InstagramReels({ copy, skipLink }: {
   const touchingTrack = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [inView, setInView] = useState(false);
+  const [loadPosters, setLoadPosters] = useState(false);
   const [progress, setProgress] = useState(0);
   const [playing, setPlaying] = useState(false);
 
@@ -35,8 +36,17 @@ export function InstagramReels({ copy, skipLink }: {
     const observer = new IntersectionObserver(([entry]) => {
       setInView(entry.intersectionRatio >= 0.5);
     }, { threshold: 0.5 });
+    const posterObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setLoadPosters(true);
+      posterObserver.disconnect();
+    }, { rootMargin: '800px 0px' });
     observer.observe(track);
-    return () => observer.disconnect();
+    posterObserver.observe(track);
+    return () => {
+      observer.disconnect();
+      posterObserver.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -180,7 +190,7 @@ export function InstagramReels({ copy, skipLink }: {
                         muted
                         playsInline
                         preload="none"
-                        poster={`${src}.webp`}
+                        poster={loadPosters ? `${src}.webp` : undefined}
                         src={`${src}-stil.mp4`}
                         onTimeUpdate={(event) => {
                           const video = event.currentTarget;

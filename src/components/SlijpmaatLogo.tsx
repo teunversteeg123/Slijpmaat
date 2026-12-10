@@ -22,6 +22,8 @@ export const SlijpmaatLogo: React.FC<LogoProps> = ({
     <img
       src="/assets/image08.png"
       alt="Slijpmaat"
+      width={412}
+      height={110}
       className={`${logoHeight[size]} w-auto object-contain ${variant === 'light' || variant === 'green-badge' ? 'brightness-0 invert' : ''}`}
     />
   );
