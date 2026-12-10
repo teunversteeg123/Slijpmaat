@@ -5,6 +5,7 @@ import { UtrechtQuotesSection } from '../components/UtrechtQuotesSection';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { UIcon, UIconBadge } from '../components/ui/UIcon';
 import { TrustBar } from '../components/TrustBar';
+import { usePageReveal } from '../hooks/usePageReveal';
 import { createWhatsAppUrl } from '../utils/contact';
 
 interface OverOnsPageProps {
@@ -13,6 +14,7 @@ interface OverOnsPageProps {
 
 export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate }) => {
   const { t } = useTranslation();
+  const pageRef = usePageReveal();
   const whatsappUrl = createWhatsAppUrl(t("Hoi Teun en Mike, ik las over jullie op de Over Ons pagina en wil graag kennismaken!", "Hi Teun and Mike, I read about you on the About page and would love to get in touch!"));
 
   // 1. Hoe zijn we begonnen? (3 Mijlpalen in warm cream #F7F4EC)
@@ -106,7 +108,7 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <div className="overflow-hidden bg-[#FAFAF8]">
+    <div ref={pageRef} className="overflow-hidden bg-[#FAFAF8]">
       {/* 1. HERO SECTION (Zelfde lay-out als Particulieren: links tekst, rechts foto van Teun & Mike samen) */}
       <section className="site-hero site-hero-inset relative overflow-hidden bg-[#FAFAF8] pb-4 pt-2 sm:pb-8 sm:pt-4 lg:min-h-[580px] lg:pb-12">
         {/* Crisp organic SVG blob in top-right background (geen wazige gloed) */}
@@ -124,10 +126,10 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate }) => {
         <div className="site-hero-grid relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 py-6 sm:py-10 lg:min-h-[540px] lg:grid-cols-2 lg:gap-14 lg:py-8 xl:gap-20">
           {/* Left: Copy & CTAs */}
           <div className="site-hero-copy order-1 px-4 sm:px-6 lg:order-1 lg:max-w-2xl lg:px-0">
-            <h1 className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-6xl">
+            <h1 data-page-intro="subtle" className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-6xl">
               {t("De twee maten achter Slijpmaat", "The two friends behind Slijpmaat")}
             </h1>
-            <p className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
+            <p data-page-intro="subtle" className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
               {t("Wij zijn Teun en Mike. Slijpmaat begon aan onze eigen keukentafel in Utrecht, waar we ons stoorden aan botte messen. Nu slijpen we met de hand voor thuiskoks en chefs die, net als wij, graag met een scherp mes koken.", "We’re Teun and Mike. Slijpmaat began at our kitchen table in Utrecht, where blunt knives kept getting in the way. Today we sharpen by hand for home cooks and chefs who, like us, enjoy cooking with a sharp knife.")}
             </p>
 
@@ -201,6 +203,7 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate }) => {
             {originSteps.map((item) => (
               <div
                 key={item.num}
+                data-page-reveal="subtle"
                 className="group relative rounded-[2rem] border border-[#d9e1d7] bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#3B7F4B]/50 hover:shadow-md"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F9E4DE] font-heading text-sm font-bold text-[#C95E3E]">

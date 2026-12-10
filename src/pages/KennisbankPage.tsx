@@ -5,6 +5,7 @@ import type { PageId } from '../types';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { ResultatenSlider } from '../components/ResultatenSlider';
 import { TrustBar } from '../components/TrustBar';
+import { usePageReveal } from '../hooks/usePageReveal';
 import { getRouteByPage } from '../seo';
 import { createWhatsAppUrl } from '../utils/contact';
 
@@ -14,6 +15,7 @@ interface KennisbankPageProps {
 
 export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
   const { t, language } = useTranslation();
+  const pageRef = usePageReveal();
   const articles = [getRouteByPage('blog-japanse-messen', language), getRouteByPage('blog-hoe-slijp-je-een-mes', language)];
   const articleDate = new Intl.DateTimeFormat(t('nl-NL', 'en-GB'), { dateStyle: 'long', timeZone: 'UTC' });
   const whatsappUrl = createWhatsAppUrl(t("Hoi Teun en Mike, ik las jullie blogs en heb een vraag over het onderhoud van mijn messen!", "Hi Teun and Mike, I read your articles and have a question about caring for my knives!"));
@@ -24,15 +26,15 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="overflow-hidden bg-[#FAFAF8]">
+    <div ref={pageRef} className="overflow-hidden bg-[#FAFAF8]">
       {/* 1. HERO SECTIE */}
       <section className="site-hero relative overflow-hidden px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8 lg:pb-24 lg:pt-16">
         <div className="site-hero-grid mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="site-hero-copy">
-            <h1 className="site-hero-title font-heading text-4xl font-bold leading-[1.04] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-6xl">
+            <h1 data-page-intro className="site-hero-title font-heading text-4xl font-bold leading-[1.04] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-6xl">
               {t("Blogs over messen slijpen en onderhoud", "Knife sharpening and knife care articles")}
             </h1>
-            <p className="site-hero-description mt-5 max-w-xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
+            <p data-page-intro className="site-hero-description mt-5 max-w-xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
               {t("Praktische gidsen, stappenplannen en vakkennis over messen. Leer hoe je je messen in topconditie houdt en wanneer handmatig slijpen op Japanse slijpstenen het verschil maakt.", "Practical guides and step-by-step advice. Learn how to keep your knives in good condition and when sharpening by hand on Japanese whetstones makes a difference.")}
             </p>
 
@@ -98,7 +100,7 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
 
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="mb-10 max-w-2xl sm:mb-14">
-            <h2 className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">
+            <h2 data-page-reveal className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">
               {t("Uitgelichte kennis uit onze werkplaats", "From our workshop")}
             </h2>
           </div>
@@ -220,7 +222,7 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
       {/* 4. RESULTATEN SLIDER (De authentieke waslijn met echte geslepen messen) */}
       <section className="relative w-full overflow-hidden bg-white py-12 sm:py-16">
         <div className="mb-6 px-4 text-center sm:mb-8 sm:px-6">
-          <h2 className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">
+          <h2 data-page-reveal="subtle" className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">
             {t("Vers van de Japanse slijpsteen", "Fresh off the Japanese whetstone")}
           </h2>
         </div>

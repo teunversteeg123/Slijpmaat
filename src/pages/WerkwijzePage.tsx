@@ -6,6 +6,7 @@ import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { UIcon } from '../components/ui/UIcon';
 import { TrustBar } from '../components/TrustBar';
 import { LogoCloud } from '../components/ui/logo-cloud-3';
+import { usePageReveal } from '../hooks/usePageReveal';
 import { createWhatsAppUrl } from '../utils/contact';
 
 interface WerkwijzePageProps {
@@ -119,6 +120,7 @@ const SlijpenVideo: React.FC = () => {
 
 export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
   const { t } = useTranslation();
+  const pageRef = usePageReveal();
   const whatsappUrl = createWhatsAppUrl(t(
     'Hoi Teun en Mike, ik heb een vraag over jullie werkwijze en het slijpen van mijn messen!',
     'Hi Teun and Mike, I have a question about how you sharpen knives and what you can do for mine!',
@@ -259,7 +261,7 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <div className="overflow-hidden bg-[#FAFAF8]">
+    <div ref={pageRef} className="overflow-hidden bg-[#FAFAF8]">
       {/* 1. HERO SECTION (Strakke lay-out: tekst links, foto rechts met saliegroene blob) */}
       <section className="site-hero site-hero-inset relative overflow-hidden bg-[#FAFAF8] pb-4 pt-2 sm:pb-8 sm:pt-4 lg:min-h-[580px] lg:pb-12">
         {/* Crisp organic SVG blob in top-right background */}
@@ -277,10 +279,10 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
         <div className="site-hero-grid relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 py-6 sm:py-10 lg:min-h-[540px] lg:grid-cols-2 lg:gap-14 lg:py-8 xl:gap-20">
           {/* Left: Copy & CTAs */}
           <div className="site-hero-copy order-1 px-4 sm:px-6 lg:order-1 lg:max-w-2xl lg:px-0">
-            <h1 className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-5xl xl:text-6xl">
+            <h1 data-page-intro className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-5xl xl:text-6xl">
               {t('Ieder mes met de hand geslepen.', 'Every knife sharpened by hand.')}
             </h1>
-            <p className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
+            <p data-page-intro className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
               {t(
                 'Bij Slijpmaat kiezen we bewust voor handmatig slijpen. We behandelen ieder mes met de hand op Japanse slijpstenen en werken de snede zorgvuldig af op leer. Zo zorgen we voor minimale materiaalafname, behoud van het originele lemmetprofiel en een lange levensduur van je mes.',
                 'We sharpen each knife by hand on Japanese whetstones and finish the edge carefully on leather. By removing as little steel as possible, we preserve the original blade shape and help your knife last longer.',
@@ -375,7 +377,7 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
                   <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-[#E8EFE8] font-heading text-sm font-bold text-[#244A30] sm:size-10">
                     {index + 1}
                   </span>
-                  <div className="pt-0.5">
+                  <div data-page-reveal="subtle" className="pt-0.5">
                     <h3 className="font-heading text-lg font-bold leading-snug text-[#203728] sm:text-xl">{phase.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-[#657068] sm:text-base">{phase.desc}</p>
                   </div>

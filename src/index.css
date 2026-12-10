@@ -239,6 +239,36 @@ div[class~="bg-[#E87B5B]"][class~="text-white"] :is(h3, p) {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  [data-page-intro],
+  [data-page-revealed] {
+    animation: page-reveal var(--page-reveal-duration, 640ms) cubic-bezier(0.2, 0.7, 0.3, 1)
+      var(--page-reveal-delay, 0ms) backwards;
+  }
+
+  [data-page-intro] + [data-page-intro] {
+    --page-reveal-delay: 110ms;
+  }
+
+  [data-page-intro="subtle"],
+  [data-page-reveal="subtle"] {
+    --page-reveal-duration: 480ms;
+    --page-reveal-distance: 8px;
+    --page-reveal-opacity: 0.72;
+  }
+}
+
+@keyframes page-reveal {
+  from {
+    opacity: var(--page-reveal-opacity, 0.44);
+    transform: translateY(var(--page-reveal-distance, 18px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Flaticon UIcons responsive rendering & alignment */
 i[class*="fi-rr-"],
 i[class*="fi-brands-"] {

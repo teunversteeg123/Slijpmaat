@@ -20,7 +20,7 @@ export const BlogJapanseMessenPage = () => {
             <span aria-hidden="true">/</span>
             <span aria-current="page">{article.label}</span>
           </nav>
-          <h1 className="text-balance font-heading text-[clamp(1.75rem,7.5vw,2.25rem)] font-black leading-tight tracking-tight text-[#244A30] sm:text-5xl">
+          <h1 data-page-intro="subtle" className="text-balance font-heading text-[clamp(1.75rem,7.5vw,2.25rem)] font-black leading-tight tracking-tight text-[#244A30] sm:text-5xl">
             {article.label}
           </h1>
           <p className="mt-4 text-sm text-[#505d54]">

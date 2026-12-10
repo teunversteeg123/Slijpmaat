@@ -6,6 +6,7 @@ import { ResultatenSlider } from '../components/ResultatenSlider';
 import { InstagramReels } from '../components/InstagramReels';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { TrustBar } from '../components/TrustBar';
+import { usePageReveal } from '../hooks/usePageReveal';
 import { PageId } from '../types';
 import { createWhatsAppUrl } from '../utils/contact';
 
@@ -58,6 +59,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   ];
   const whatsappUrl = createWhatsAppUrl(t('Hoi Teun en Mike, ik wil graag mijn messen laten slijpen!', 'Hi Teun and Mike, I’d like to have my knives sharpened!'));
   const [isPlanExpanded, setIsPlanExpanded] = useState(false);
+  const homeRef = usePageReveal();
   const planRef = useRef<HTMLDivElement>(null);
   const planButtonRef = useRef<HTMLButtonElement>(null);
   const firstPlanChoiceRef = useRef<HTMLAnchorElement>(null);
@@ -100,7 +102,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="overflow-hidden bg-[#FAFAF8]">
+    <div ref={homeRef} className="overflow-hidden bg-[#FAFAF8]">
       {/* 1. HERO SECTION (Image 2) */}
       <section className="site-hero site-hero-home relative overflow-hidden bg-[#FAFAF8] pb-4 pt-2 sm:pb-8 sm:pt-4 lg:min-h-[580px] lg:pb-12">
         <svg
@@ -127,10 +129,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           {/* Right: Copy & CTAs */}
           <div className="site-hero-copy order-1 px-4 sm:px-6 lg:order-2 lg:max-w-2xl lg:px-0 lg:pr-10 xl:pr-16">
-            <h1 className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-5xl xl:text-6xl">
+            <h1 data-page-intro className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-5xl xl:text-6xl">
               {t('Jouw messenslijper in Utrecht', 'Your knife sharpeners in Utrecht')}
             </h1>
-            <p className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
+            <p data-page-intro className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
               {t(
                 'Voor chefs, thuiskoks en horeca. Slijpmaat haalt je messen thuis of op de zaak op, slijpt ze zorgvuldig met de hand op Japanse slijpstenen en brengt ze vlijmscherp terug.',
                 'For chefs, home cooks and restaurants. Slijpmaat collects your knives from your home or workplace, sharpens them carefully by hand on Japanese whetstones and returns them ready to use.',
@@ -218,7 +220,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
 
         <div className="relative mx-auto max-w-7xl">
-          <div className="mb-8 max-w-2xl sm:mb-10">
+          <div data-page-reveal className="mb-8 max-w-2xl sm:mb-10">
             <h2 className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">{t('Thuiskeuken of professionele keuken?', 'Home or professional kitchen?')}</h2>
           </div>
 
@@ -273,7 +275,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {/* 4. ZO EENVOUDIG WERKT HET - Vibrant Slijpmaat Green #3B7F4B with organic wave dividers top and bottom */}
       <section className="relative overflow-hidden bg-[#3B7F4B] px-4 pb-28 pt-20 sm:px-6 sm:pb-36 sm:pt-24 lg:px-8">
         <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="mb-10 max-w-2xl sm:mb-12">
+          <div data-page-reveal className="mb-10 max-w-2xl sm:mb-12">
             <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">{t('Zo eenvoudig werkt het', 'How it works')}</h2>
           </div>
 
@@ -281,6 +283,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             {quickSteps.map((step, index) => (
               <li
                 key={step.title}
+                data-page-reveal
                 className="group relative rounded-[1.75rem] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="flex items-center justify-between">

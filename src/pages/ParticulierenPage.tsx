@@ -7,9 +7,11 @@ import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { TrustBar } from '../components/TrustBar';
 import { createWhatsAppUrl } from '../utils/contact';
 import { HeroVideo } from '../components/HeroVideo';
+import { usePageReveal } from '../hooks/usePageReveal';
 
 export const ParticulierenPage: React.FC = () => {
   const { t, paths } = useTranslation();
+  const stepsRef = usePageReveal<HTMLElement>();
   const whatsappUrl = createWhatsAppUrl(t('Hoi Teun en Mike, ik wil graag mijn messen laten slijpen!', 'Hi Teun and Mike, I’d like to have my knives sharpened!'));
 
   const stepsBefore = [
@@ -132,10 +134,10 @@ export const ParticulierenPage: React.FC = () => {
         <div className="site-hero-grid relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 py-6 sm:py-10 lg:min-h-[540px] lg:grid-cols-2 lg:gap-14 lg:py-8 xl:gap-20">
           {/* Left: Copy & CTAs */}
           <div className="site-hero-copy order-1 px-4 sm:px-6 lg:order-1 lg:max-w-2xl lg:px-0">
-            <h1 className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-5xl xl:text-6xl">
+            <h1 data-page-intro className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-5xl xl:text-6xl">
               {t('Laat je keukenmessen slijpen', 'Get your kitchen knives sharpened')}
             </h1>
-            <p className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
+            <p data-page-intro className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
               {t(
                 'Je messen weer scherp. Zonder gedoe. We halen je keukenmessen op binnen ons Utrechtse bezorggebied, slijpen ze met de hand op Japanse slijpstenen en brengen ze scherp terug. Zelf langsbrengen kan op afspraak.',
                 'Sharp knives again, without the hassle. We collect your kitchen knives within our Utrecht delivery area, sharpen them by hand on Japanese whetstones and bring them back ready to use. You can also drop them off by appointment.',
@@ -187,7 +189,7 @@ export const ParticulierenPage: React.FC = () => {
       />
 
       {/* 3. VOORAF: KORTE BEZOEKERSFLOW (Warm cream #F7F4EC) - Compact & horizontaal */}
-      <section className="relative overflow-hidden bg-[#F7F4EC] px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
+      <section ref={stepsRef} className="relative overflow-hidden bg-[#F7F4EC] px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-20 top-1/4 h-72 w-72 rounded-[55%_45%_60%_40%/50%_55%_45%_50%] bg-[#E8EFE8]/70"
@@ -204,6 +206,7 @@ export const ParticulierenPage: React.FC = () => {
             {stepsBefore.map((item) => (
               <div
                 key={item.num}
+                data-page-reveal
                 className="group relative flex items-start gap-3.5 rounded-2xl border border-[#d9e1d7] bg-white p-4 sm:p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#3B7F4B]/50 hover:shadow-md"
               >
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F9E4DE] font-heading text-xs font-bold text-[#C95E3E] mt-0.5">

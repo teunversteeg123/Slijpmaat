@@ -5,6 +5,7 @@ import { PageId } from '../types';
 import { SlijpmaatFaqSection } from '../components/SlijpmaatFaqSection';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { TrustBar } from '../components/TrustBar';
+import { usePageReveal } from '../hooks/usePageReveal';
 import { createWhatsAppUrl } from '../utils/contact';
 
 interface FaqPageProps {
@@ -13,10 +14,11 @@ interface FaqPageProps {
 
 export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
   const { t } = useTranslation();
+  const pageRef = usePageReveal();
   const whatsappUrl = createWhatsAppUrl(t("Hoi Teun en Mike, ik heb een vraag over het slijpen van mijn messen!", "Hi Teun and Mike, I have a question about getting my knives sharpened!"));
 
   return (
-    <div className="overflow-hidden bg-[#FAFAF8]">
+    <div ref={pageRef} className="overflow-hidden bg-[#FAFAF8]">
       {/* 1. HERO SECTION */}
       <section className="site-hero relative overflow-hidden bg-[#FAFAF8] px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-12 lg:px-8 lg:pb-28 lg:pt-16">
         <svg
@@ -32,10 +34,10 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
 
         <div className="site-hero-grid relative z-10 mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-20">
           <div className="site-hero-copy max-w-2xl">
-            <h1 className="site-hero-title font-heading text-4xl font-bold leading-[1.05] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-6xl">
+            <h1 data-page-intro="subtle" className="site-hero-title font-heading text-4xl font-bold leading-[1.05] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-6xl">
               {t("Veelgestelde vragen over messen slijpen", "Knife sharpening frequently asked questions")}
             </h1>
-            <p className="site-hero-description mt-5 text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
+            <p data-page-intro="subtle" className="site-hero-description mt-5 text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
               {t("Van veilig verpakken tot ophalen, soorten messen en het slijpproces zelf. Hieronder vind je alle antwoorden overzichtelijk bij elkaar.", "Find answers about packing knives safely, collection, the knives we accept and how we sharpen them.")}
             </p>
 
@@ -88,7 +90,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
       <section className="relative px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.42fr_1fr] lg:gap-16">
           <aside className="lg:sticky lg:top-32 lg:self-start space-y-4">
-            <h2 className="font-heading text-3xl font-bold text-[#3B7F4B]">
+            <h2 data-page-reveal="subtle" className="font-heading text-3xl font-bold text-[#3B7F4B]">
               {t("Snel naar het antwoord dat je zoekt", "Find the answer you need")}
             </h2>
             <p className="text-base text-[#657068]">

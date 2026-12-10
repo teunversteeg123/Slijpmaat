@@ -9,6 +9,7 @@ import { TrustBar } from '../components/TrustBar';
 import { HorecaContactWidget } from '../components/HorecaContactWidget';
 import { createWhatsAppUrl } from '../utils/contact';
 import { isLocalHorecaSlug, localHorecaLocations, localHorecaPath } from '../data/local-horeca';
+import { usePageReveal } from '../hooks/usePageReveal';
 import {
   ArrowRight,
   Clock3,
@@ -22,6 +23,7 @@ import {
 
 export const HorecaPage: React.FC = () => {
   const { t, language } = useTranslation();
+  const afterQuoteRef = usePageReveal<HTMLElement>();
   const whatsappUrl = createWhatsAppUrl(t(
     'Hoi Slijpmaat, ik wil graag overleggen over het slijpen van onze horecamessen.',
     'Hi Slijpmaat, I’d like to discuss sharpening the knives in our professional kitchen.',
@@ -170,10 +172,10 @@ export const HorecaPage: React.FC = () => {
         <div className="site-hero-grid relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 py-6 sm:py-10 lg:min-h-[540px] lg:grid-cols-2 lg:gap-14 lg:py-8 xl:gap-20">
           {/* Left: Copy & CTAs */}
           <div className="site-hero-copy order-1 px-4 sm:px-6 lg:order-1 lg:max-w-2xl lg:px-0">
-            <h1 className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-5xl xl:text-6xl">
+            <h1 data-page-intro className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-5xl xl:text-6xl">
               {t('Koksmessen laten slijpen voor horeca', 'Knife sharpening for restaurants')}
             </h1>
-            <p className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
+            <p data-page-intro className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
               {t(
                 'Wij slijpen jullie messen met de hand op Japanse slijpstenen. Horecaklanten uit heel Nederland kunnen hun messen op afspraak in Utrecht brengen en ophalen. Binnen Utrecht is ook lokale haal- en brengservice mogelijk.',
                 'We sharpen your kitchen knives by hand on Japanese whetstones. Restaurants across the Netherlands can drop off and collect knives in Utrecht by appointment. We can also arrange collection and return delivery within Utrecht.',
@@ -318,7 +320,7 @@ export const HorecaPage: React.FC = () => {
       <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#A9C89E" toColor="#3B7F4B" variant="calm" />
 
       {/* 6. WAT GEBEURT ER NA JE AANVRAAG? (Green section with wave dividers) - Compact & horizontaal */}
-      <section className="relative overflow-hidden bg-[#3B7F4B] px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
+      <section ref={afterQuoteRef} className="relative overflow-hidden bg-[#3B7F4B] px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="mb-8 max-w-2xl sm:mb-10">
             <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">{t('Wat gebeurt er na je aanvraag?', 'What happens after you enquire?')}</h2>
@@ -330,6 +332,7 @@ export const HorecaPage: React.FC = () => {
               return (
                 <div
                   key={step.step}
+                  data-page-reveal
                   className="group relative flex items-start gap-3.5 rounded-2xl bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg sm:p-5"
                 >
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F9E4DE] font-heading text-xs font-bold text-[#C95E3E]">

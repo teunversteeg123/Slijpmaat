@@ -63,7 +63,7 @@ export const LegalDocumentPage: React.FC<LegalDocumentPageProps> = ({
       </button>
 
       <header className="border-b border-[#dfe7df] pb-8">
-        <h1 className="font-heading text-3xl font-bold tracking-tight text-[#244A30] sm:text-4xl lg:text-5xl">
+        <h1 data-page-intro="subtle" className="font-heading text-3xl font-bold tracking-tight text-[#244A30] sm:text-4xl lg:text-5xl">
           {title}
         </h1>
         {subtitle && <p className="mt-3 text-sm text-[#657068] sm:text-base">{subtitle}</p>}

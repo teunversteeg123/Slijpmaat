@@ -5,6 +5,7 @@ import { EN_SERVICEGEBIED_FAQS } from '../data/site-data-en';
 import { FREE_DELIVERY_THRESHOLD_CENTS, getDeliveryFeeCents, isValidDutchPostcode } from '../data/delivery';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { TrustBar } from '../components/TrustBar';
+import { usePageReveal } from '../hooks/usePageReveal';
 import { createWhatsAppUrl } from '../utils/contact';
 import { formatEuroCents } from '../utils/format';
 import {
@@ -25,6 +26,7 @@ type PostcodeResult = { status: 'warning' } | { status: 'info' } | { status: 'su
 
 export const ServicegebiedPage: React.FC = () => {
   const { t, paths, language } = useTranslation();
+  const deliveryStepsRef = usePageReveal<HTMLElement>();
   const serviceMap = t('/assets/servicegebied-utrecht-overzicht.svg', '/assets/servicegebied-utrecht-overzicht-en.svg');
   const freeDeliveryThreshold = formatEuroCents(FREE_DELIVERY_THRESHOLD_CENTS, language).replace(/[,.]00$/, '');
   const faqs = language === 'en' ? EN_SERVICEGEBIED_FAQS : SERVICEGEBIED_FAQS;
@@ -146,10 +148,10 @@ export const ServicegebiedPage: React.FC = () => {
 
         <div className="site-hero-grid relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 py-6 sm:py-10 lg:min-h-[540px] lg:grid-cols-2 lg:gap-14 lg:py-8 xl:gap-20">
           <div className="site-hero-copy px-4 pt-2! sm:px-6 sm:pt-0! lg:max-w-2xl lg:px-0">
-            <h1 className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-5xl xl:text-6xl">
+            <h1 data-page-intro="subtle" className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-5xl xl:text-6xl">
               {t('Messen ophalen en bezorgen in Utrecht', 'Knife collection and delivery in Utrecht')}
             </h1>
-            <p className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
+            <p data-page-intro="subtle" className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
               {t(
                 'Laat je messen ophalen in Utrecht of breng ze zelf langs op afspraak. Ook thuiskoks en horeca uit de rest van Nederland kunnen hun messen in Utrecht brengen en ophalen.',
                 'Have your knives collected in Utrecht or drop them off by appointment. Home cooks and restaurants from anywhere in the Netherlands can drop off and collect knives in Utrecht.',
@@ -290,7 +292,7 @@ export const ServicegebiedPage: React.FC = () => {
       <OrganicSectionDivider fromColor="#FFFFFF" middleColor="#E8EFE8" toColor="#3B7F4B" variant="scalloped" />
 
       {/* 6. HOE WERKT DE OPHAALSERVICE (Green section with organic wave dividers matching HomePage) */}
-      <section className="relative overflow-hidden bg-[#3B7F4B] px-4 pb-28 pt-20 sm:px-6 sm:pb-36 sm:pt-24 lg:px-8">
+      <section ref={deliveryStepsRef} className="relative overflow-hidden bg-[#3B7F4B] px-4 pb-28 pt-20 sm:px-6 sm:pb-36 sm:pt-24 lg:px-8">
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="mb-8 max-w-2xl sm:mb-10">
             <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">{t('Zo werkt ophalen en bezorgen in Utrecht', 'How collection and delivery in Utrecht work')}</h2>
@@ -300,6 +302,7 @@ export const ServicegebiedPage: React.FC = () => {
             {serviceSteps.map((step, index) => (
               <li
                 key={step.title}
+                data-page-reveal
                 className="group relative rounded-[1.75rem] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="flex items-center justify-between">

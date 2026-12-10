@@ -7,6 +7,7 @@ import { UIcon, UIconBadge } from '../components/ui/UIcon';
 import { SLIJPMAAT_INFO } from '../data/siteData';
 import { getLocalHorecaContent, localHorecaPath, type LocalHorecaSlug } from '../data/local-horeca';
 import { useTranslation } from '../context/language';
+import { usePageReveal } from '../hooks/usePageReveal';
 import { trackAnalyticsEvent } from '../utils/analytics';
 import { createWhatsAppUrl } from '../utils/contact';
 
@@ -35,6 +36,7 @@ const faqs = (place: string, t: Translate) => [
 
 export default function LocalHorecaPage({ slug }: { slug: LocalHorecaSlug }) {
   const { language, paths, t } = useTranslation();
+  const serviceDetailsRef = usePageReveal<HTMLElement>();
   const { place, heading, intro, visitDetails } = getLocalHorecaContent(slug, language);
   const landingPath = localHorecaPath(slug, language);
   const teamPhoto = '/assets/team/teun-en-mike-met-kaartje';
@@ -50,8 +52,8 @@ export default function LocalHorecaPage({ slug }: { slug: LocalHorecaSlug }) {
       <section className="site-hero site-hero-inset relative overflow-hidden bg-[#FAFAF8] pb-4 pt-2 sm:pb-8 sm:pt-4 lg:min-h-[580px] lg:pb-12">
         <div className="site-hero-grid relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 py-6 sm:py-10 lg:min-h-[540px] lg:grid-cols-2 lg:gap-14 lg:py-8 xl:gap-20">
           <div className="site-hero-copy px-4 sm:px-6 lg:px-0">
-          <h1 className="max-w-3xl text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-6xl">{heading}</h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-[#465B4A] sm:mt-5 sm:text-lg sm:leading-8">{intro}</p>
+          <h1 data-page-intro="subtle" className="max-w-3xl text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-6xl">{heading}</h1>
+          <p data-page-intro="subtle" className="mt-4 max-w-2xl text-base leading-7 text-[#465B4A] sm:mt-5 sm:text-lg sm:leading-8">{intro}</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a href={quoteHref} onClick={trackQuoteClick} className={buttonClass}>
               {t("Vraag een horecaofferte aan", "Request a sharpening quote")}
@@ -81,11 +83,11 @@ export default function LocalHorecaPage({ slug }: { slug: LocalHorecaSlug }) {
 
       <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#E8EFE8" toColor="#F7F4EC" variant="calm" />
 
-      <section id="horecamessen" className="relative scroll-mt-32 overflow-hidden bg-[#F7F4EC] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <section ref={serviceDetailsRef} id="horecamessen" className="relative scroll-mt-32 overflow-hidden bg-[#F7F4EC] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-16 h-72 w-72 rounded-full bg-[#E8EFE8]/70 blur-2xl" />
         <div className="relative mx-auto max-w-7xl">
           <div className="grid items-end gap-3 lg:grid-cols-[1fr_auto]">
-            <div className="max-w-2xl">
+            <div data-page-reveal className="max-w-2xl">
               <h2 className={titleClass}>{t("Goed slijpwerk voor je horecakeuken", "Knife sharpening for your kitchen")}</h2>
               <p className="mt-4 leading-7 text-[#657068]">{visitDetails}</p>
             </div>
@@ -95,7 +97,7 @@ export default function LocalHorecaPage({ slug }: { slug: LocalHorecaSlug }) {
           </div>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {serviceCards(t).map(({ icon, title, text }) => (
-              <article key={title} className="rounded-[1.75rem] bg-white p-6 shadow-xs">
+              <article key={title} data-page-reveal={icon === 'marker' ? undefined : true} className="rounded-[1.75rem] bg-white p-6 shadow-xs">
                 <UIconBadge name={icon} variant="soft" size="md" rounded="2xl" className="mb-4" />
                 <h3 className="font-heading text-xl font-bold text-[#3B7F4B]">{title}</h3>
                 <p className="mt-2 text-sm leading-6 text-[#657068]">{text}</p>
