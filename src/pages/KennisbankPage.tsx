@@ -69,10 +69,6 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
                 className="h-full w-full object-cover object-center"
                 fetchPriority="high"
               />
-              <div className="absolute bottom-4 left-4 z-10 flex items-center gap-2 rounded-full bg-[#203728]/85 px-4 py-2 text-xs font-bold text-white shadow-md backdrop-blur-xs border border-white/10">
-                <span className="flex h-2.5 w-2.5 rounded-full bg-[#4CAF50] animate-pulse" />
-                <span>{t("Teun & Mike · Kennisbank & Tips", "Teun & Mike · Guides and tips")}</span>
-              </div>
             </div>
           </div>
         </div>

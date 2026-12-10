@@ -317,10 +317,6 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
             />
             <div className="relative z-10">
               <SlijpenVideo />
-              <div className="pointer-events-none absolute bottom-4 left-4 z-10 hidden items-center gap-2 rounded-full border border-white/10 bg-[#203728]/85 px-4 py-2 text-xs font-bold text-white shadow-md backdrop-blur-xs md:flex">
-                <span className="flex h-2.5 w-2.5 rounded-full bg-[#4CAF50]" />
-                <span>{t('100% handmatig · Japanse slijpstenen', 'Sharpened entirely by hand · Japanese whetstones')}</span>
-              </div>
             </div>
           </div>
         </div>

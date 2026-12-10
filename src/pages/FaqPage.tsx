@@ -72,9 +72,6 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
                 className="h-full w-full object-cover object-center"
                 fetchPriority="high"
               />
-              <div className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-[#203728]/85 px-4 py-2 text-xs font-bold text-white shadow-md backdrop-blur-xs">
-                {t("FAQ · Vragen & antwoorden", "FAQ · Questions and answers")}
-              </div>
             </div>
           </div>
         </div>

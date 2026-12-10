@@ -82,7 +82,7 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate }) => {
     image: '/assets/team/teun-en-mike-met-mes.webp',
     alt: t("Teun en Mike staan voor een groene haag, met een keukenmes in de hand", "Teun and Mike stand in front of a green hedge, holding a kitchen knife"),
     title: t("Teun & Mike met het resultaat", "Teun and Mike with a sharpened knife"),
-    subtitle: t("Trots op elk vlijmscherp geslepen lemmet", "We take pride in every edge we sharpen."),
+    subtitle: t("Trots op elk vlijmscherp geslepen mes", "We take pride in every knife we sharpen."),
   };
 
   // 5. Veelgestelde vragen over Teun & Mike
@@ -165,10 +165,6 @@ export const OverOnsPage: React.FC<OverOnsPageProps> = ({ onNavigate }) => {
                 alt={t("Slijpmaat-oprichters Teun en Mike staan naast elkaar voor een groene haag", "Slijpmaat founders Teun and Mike stand together in front of a green hedge")}
                 className="h-full w-full object-cover object-[center_35%]"
               />
-              <div className="absolute bottom-4 left-4 z-10 flex items-center gap-2 rounded-full bg-[#203728]/85 px-4 py-2 backdrop-blur-xs text-xs font-bold text-white shadow-md border border-white/10">
-                <span className="flex h-2.5 w-2.5 rounded-full bg-[#4CAF50] animate-pulse" />
-                <span>{t("Teun & Mike · Oprichters Slijpmaat", "Teun & Mike · Slijpmaat founders")}</span>
-              </div>
             </div>
           </div>
         </div>

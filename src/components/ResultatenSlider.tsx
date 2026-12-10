@@ -111,6 +111,36 @@ const DEFAULT_RESULT_SLIDES: LocalisedSlide[] = [
     title: ['Wüsthof Classic-koksmes', 'Wüsthof Classic chef’s knife'],
   },
   {
+    image: '/assets/resultaten/slider/slijpresultaat-3926.webp',
+    thumbnail: '/assets/resultaten/slider/slijpresultaat-3926-thumb.webp',
+    alt: ['Breed keukenmes met gehamerd lemmet en donker handvat op een houten snijplank', 'Wide-bladed kitchen knife with a hammered blade and dark handle on a wooden chopping board'],
+    title: ['Breed keukenmes', 'Wide-bladed kitchen knife'],
+  },
+  {
+    image: '/assets/resultaten/slider/slijpresultaat-3927.webp',
+    thumbnail: '/assets/resultaten/slider/slijpresultaat-3927-thumb.webp',
+    alt: ['Keukenmes met lang, smal lemmet en zwart handvat op een houten snijplank', 'Kitchen knife with a long, narrow blade and black handle on a wooden chopping board'],
+    title: ['Mes met lang lemmet', 'Long-bladed knife'],
+  },
+  {
+    image: '/assets/resultaten/slider/slijpresultaat-3928.webp',
+    thumbnail: '/assets/resultaten/slider/slijpresultaat-3928-thumb.webp',
+    alt: ['Koksmes met zwart handvat en drie klinknagels op een houten snijplank', 'Chef’s knife with a black handle and three rivets on a wooden chopping board'],
+    title: ['Koksmes met zwart handvat', 'Chef’s knife with a black handle'],
+  },
+  {
+    image: '/assets/resultaten/slider/slijpresultaat-3929.webp',
+    thumbnail: '/assets/resultaten/slider/slijpresultaat-3929-thumb.webp',
+    alt: ['Klein keukenmes met puntig lemmet en zwart handvat op een houten snijplank', 'Small kitchen knife with a pointed blade and black handle on a wooden chopping board'],
+    title: ['Klein keukenmes', 'Small kitchen knife'],
+  },
+  {
+    image: '/assets/resultaten/slider/slijpresultaat-3938.webp',
+    thumbnail: '/assets/resultaten/slider/slijpresultaat-3938-thumb.webp',
+    alt: ['Keukenmes met een patroon in het lemmet en een licht houten handvat op een houten snijplank', 'Kitchen knife with a patterned blade and light wooden handle on a wooden chopping board'],
+    title: ['Mes met patroon in het lemmet', 'Knife with a patterned blade'],
+  },
+  {
     image: '/assets/resultaten/06-snede-bijl.webp',
     thumbnail: '/assets/resultaten/06-snede-bijl-thumb.webp',
     alt: ['Close-up van de geslepen snede langs het blad van een bijl', 'Close-up of the sharpened cutting edge of an axe'],
