@@ -7,15 +7,20 @@ export function usePageReveal<T extends HTMLElement = HTMLDivElement>() {
     const page = pageRef.current;
     if (!page || typeof IntersectionObserver === 'undefined') return;
 
-    const threshold = 0.28;
+    const mobile = window.matchMedia('(width < 40rem)').matches;
     const observer = new IntersectionObserver((entries) => {
-      entries.filter((entry) => entry.intersectionRatio >= threshold).forEach(({ target }, index) => {
+      let staggerIndex = 0;
+      entries.forEach(({ target, intersectionRatio }) => {
         const element = target as HTMLElement;
-        element.style.setProperty('--page-reveal-delay', `${Math.min(index, 3) * 85}ms`);
+        const startsEarly = mobile || element.dataset.pageReveal === 'step';
+        if (intersectionRatio < (startsEarly ? 0.04 : 0.28)) return;
+        if (!startsEarly) {
+          element.style.setProperty('--page-reveal-delay', `${Math.min(staggerIndex++, 3) * 85}ms`);
+        }
         element.dataset.pageRevealed = '';
         observer.unobserve(element);
       });
-    }, { threshold });
+    }, { threshold: mobile ? 0.04 : [0.04, 0.28] });
 
     page.querySelectorAll<HTMLElement>('[data-page-reveal]:not([data-page-revealed])')
       .forEach((element) => observer.observe(element));

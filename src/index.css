@@ -269,6 +269,24 @@ div[class~="bg-[#E87B5B]"][class~="text-white"] :is(h3, p) {
   }
 }
 
+@media (width < 40rem) and (prefers-reduced-motion: no-preference) {
+  [data-page-revealed] {
+    --page-reveal-duration: 360ms;
+    animation-delay: 0ms;
+    --page-reveal-distance: 8px;
+    --page-reveal-opacity: 0.86;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-page-reveal="step"][data-page-revealed] {
+    --page-reveal-duration: 400ms;
+    --page-reveal-distance: 6px;
+    --page-reveal-opacity: 0.9;
+    animation-delay: 0ms;
+  }
+}
+
 /* Flaticon UIcons responsive rendering & alignment */
 i[class*="fi-rr-"],
 i[class*="fi-brands-"] {

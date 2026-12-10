@@ -283,8 +283,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             {quickSteps.map((step, index) => (
               <li
                 key={step.title}
-                data-page-reveal
-                className="group relative rounded-[1.75rem] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                data-page-reveal="step"
+                className="group relative rounded-[1.75rem] bg-white p-6 shadow-sm transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="flex items-center justify-between">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F9E4DE] font-heading text-sm font-bold text-[#C95E3E]">
