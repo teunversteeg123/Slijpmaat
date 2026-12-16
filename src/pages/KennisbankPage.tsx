@@ -1,5 +1,6 @@
 import { useTranslation } from '../context/language';
 import type { FC, MouseEvent } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { UIcon } from '../components/ui/UIcon';
 import type { PageId } from '../types';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
@@ -16,6 +17,36 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
   const { t, language } = useTranslation();
   const articles = [getRouteByPage('blog-japanse-messen', language), getRouteByPage('blog-hoe-slijp-je-een-mes', language)];
   const articleDate = new Intl.DateTimeFormat(t('nl-NL', 'en-GB'), { dateStyle: 'long', timeZone: 'UTC' });
+  const mediaCoverage = [
+    {
+      source: 'Trajectum',
+      date: '2026-11-25',
+      title: t('Waarom HU-studenten Teun en Mike heel Utrecht willen voorzien van scherpe messen', 'Why HU students Teun and Mike want everyone in Utrecht to have sharp knives'),
+      image: '/assets/team/teun-en-mike-samen.webp',
+      imageAlt: t('Teun en Mike van Slijpmaat samen in Utrecht', 'Teun and Mike from Slijpmaat together in Utrecht'),
+      href: 'https://trajectum.hu.nl/waarom-hu-studenten-teun-en-mike-heel-utrecht-willen-voorzien-van-scherpe-messen/',
+      linkText: t('Lees het interview bij Trajectum', 'Read the Trajectum interview (in Dutch)'),
+    },
+    {
+      source: 'DUIC',
+      date: '2026-12-13',
+      title: t('Een bot mes? Daar weten Utrechtse studenten Mike en Teun wel raad mee', 'A blunt knife? Utrecht students Mike and Teun know what to do'),
+      image: 'https://images.pubble.cloud/worker/webp/default/728/148433/c7a064d0/content/2026/12/63561538-1875-4207-bfd4-5168f87294e9',
+      imageAlt: t('Teun en Mike, gefotografeerd voor het artikel in DUIC', 'Teun and Mike, photographed for the DUIC article'),
+      photoCredit: 'Annabel van den Bosch',
+      href: 'https://www.duic.nl/ondernemen/ondernemen/61754/een-bot-mes-daar-weten-utrechtse-studenten-mike-en-teun-wel-raad-mee',
+      linkText: t('Lees het artikel bij DUIC', 'Read the DUIC article (in Dutch)'),
+    },
+    {
+      source: 'Regio Leidsche Rijn',
+      date: '2026-12-01',
+      title: t('Teun en Mike slijpen de messen van Utrechtse koks in hun studentenkeuken', 'Teun and Mike sharpen Utrecht chefs’ knives in their student kitchen'),
+      image: 'https://www.regioleidscherijn.nl/wp-content/uploads/2026/12/Teun_en_Mike_van_Slijpmaat.jpg',
+      imageAlt: t('Teun en Mike op de foto bij het artikel van Regio Leidsche Rijn', 'Teun and Mike in the photo accompanying the Regio Leidsche Rijn article'),
+      href: 'https://www.regioleidscherijn.nl/2026/12/01/teun-en-mike-slijpen-de-messen-van-utrechtse-koks-in-hun-studentenkeuken/',
+      linkText: t('Lees het stuk bij Regio Leidsche Rijn', 'Read the Regio Leidsche Rijn article (in Dutch)'),
+    },
+  ];
   const whatsappUrl = createWhatsAppUrl(t("Hoi Teun en Mike, ik las jullie blogs en heb een vraag over het onderhoud van mijn messen!", "Hi Teun and Mike, I read your articles and have a question about caring for my knives!"));
   const handleArticleClick = (event: MouseEvent<HTMLAnchorElement>, pageId: PageId) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -103,25 +134,47 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
             </h2>
           </div>
 
+          <details className="group/press mb-8 rounded-[2rem] border border-[#d9e1d7] bg-white shadow-xs">
+            <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 rounded-[2rem] px-5 py-3.5 text-[#203728] hover:bg-[#E8EFE8]/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B7F4B] sm:px-7 [&::-webkit-details-marker]:hidden">
+              <span className="font-heading text-lg font-bold leading-snug sm:text-xl">
+                {t('Interviews en nieuws over Slijpmaat', 'Interviews and news about Slijpmaat')}
+              </span>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E8EFE8] text-[#3B7F4B]">
+                <ChevronDown className="h-5 w-5 group-open/press:rotate-180" aria-hidden="true" />
+              </span>
+            </summary>
+            <div className="grid gap-4 border-t border-[#d9e1d7] p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-3">
+              {mediaCoverage.map(({ source, date, title, image, imageAlt, photoCredit, href, linkText }) => (
+                <article key={href} className="flex min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-[#d9e1d7] bg-[#FAFAF8]">
+                  <img
+                    src={image}
+                    alt={imageAlt}
+                    className="aspect-video w-full bg-[#E8EFE8] object-cover"
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="flex flex-1 flex-col p-4 sm:p-5">
+                    <p className="text-xs font-semibold text-[#657068]">
+                      {source} <span aria-hidden="true">·</span> <time dateTime={date}>{articleDate.format(new Date(date))}</time>
+                    </p>
+                    <h3 className="mt-2 font-heading text-lg font-bold leading-snug text-[#203728]">{title}</h3>
+                    {photoCredit && <p className="mt-2 text-xs text-[#657068]">{t('Foto door', 'Photo by')} {photoCredit}</p>}
+                    <a
+                      href={href}
+                      className="mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-2 text-sm font-bold text-[#3B7F4B] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B7F4B]"
+                    >
+                      {linkText}
+                      <UIcon name="arrow-right" className="shrink-0 text-sm" aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </details>
+
           <div className="grid gap-8 lg:grid-cols-3">
             <div className="grid gap-6 sm:grid-cols-2 lg:col-span-2">
-              <article className="rounded-[2.25rem] border border-[#d9e1d7] bg-white p-6 shadow-xs sm:col-span-2 sm:p-7">
-                <p className="text-xs font-semibold text-[#657068]">
-                  {t("Interview · Trajectum · ", "Interview · Trajectum · ")}<time dateTime="2026-11-25">{t("25 november 2026", "25 November 2026")}</time>
-                </p>
-                <h3 className="mt-2 font-heading text-lg font-bold leading-snug text-[#203728]">
-                  {t("Waarom HU-studenten Teun en Mike heel Utrecht willen voorzien van scherpe messen", "Why HU students Teun and Mike want everyone in Utrecht to have sharp knives")}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#505d54]">
-                  {t("Teun en Mike vertellen Wessel Schuller hoe Slijpmaat in hun studentenhuis begon en hoe ze het bedrijf naast hun studie opbouwen.", "Teun and Mike tell Wessel Schuller how Slijpmaat started at their student house and how they’re building the business alongside their studies.")}
-                </p>
-                <a
-                  href="https://trajectum.hu.nl/waarom-hu-studenten-teun-en-mike-heel-utrecht-willen-voorzien-van-scherpe-messen/"
-                  className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-[#3B7F4B] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B7F4B]"
-                >
-                  {t("Lees het interview bij Trajectum", "Read the interview at Trajectum (in Dutch)")}
-                </a>
-              </article>
               {articles.map((article) => (
                 <article key={article.pageId} className="group relative flex flex-col justify-between overflow-hidden rounded-[2.5rem] border border-[#d9e1d7] bg-white p-5 sm:p-6 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3B7F4B]/50 hover:shadow-xl">
                   <a
