@@ -1,13 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState, type CSSProperties } from 'react';
 import { X } from 'lucide-react';
 import { useCookieConsent } from '../context/CookieConsentContext';
 import { useTranslation } from '../context/language';
 
-// The business follows Dutch local time. Both dates are in CET.
-const BREAK_START = Date.parse('2026-12-23T00:00:00+01:00');
+// Announce the break before it begins. The notice expires at midnight Dutch time.
 const BREAK_END = Date.parse('2027-01-04T00:00:00+01:00');
 const APPEAR_DELAY = 2_000;
-const MAX_TIMEOUT = 2_147_483_647;
 const DISMISS_KEY = 'slijpmaat-kerstpauze-2026-gesloten';
 
 function isPreview() {
@@ -16,12 +14,13 @@ function isPreview() {
 
 export function ChristmasNotice() {
   const { t } = useTranslation();
-  const { hasPendingCookiePrompt } = useCookieConsent();
+  const { cookieBannerRef, showBanner } = useCookieConsent();
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [bannerOffset, setBannerOffset] = useState(0);
 
   useEffect(() => {
-    if (dismissed || hasPendingCookiePrompt) return;
+    if (dismissed) return;
 
     const preview = isPreview();
     try {
@@ -30,9 +29,7 @@ export function ChristmasNotice() {
       // The close button still works for the current page when storage is disabled.
     }
 
-    const now = Date.now();
-    const showIn = preview ? APPEAR_DELAY : Math.max(0, BREAK_START - now) + APPEAR_DELAY;
-    if (!preview && (now + showIn >= BREAK_END || showIn > MAX_TIMEOUT)) return;
+    if (!preview && Date.now() + APPEAR_DELAY >= BREAK_END) return;
 
     let hideTimer: number | undefined;
     const showTimer = window.setTimeout(() => {
@@ -40,12 +37,32 @@ export function ChristmasNotice() {
       if (!preview && timeLeft <= 0) return;
       setVisible(true);
       if (!preview) hideTimer = window.setTimeout(() => setVisible(false), timeLeft);
-    }, showIn);
+    }, APPEAR_DELAY);
     return () => {
       window.clearTimeout(showTimer);
       window.clearTimeout(hideTimer);
     };
-  }, [dismissed, hasPendingCookiePrompt]);
+  }, [dismissed]);
+
+  useLayoutEffect(() => {
+    const banner = showBanner ? cookieBannerRef.current : null;
+    if (!visible || dismissed || !banner) {
+      setBannerOffset(0);
+      return;
+    }
+
+    const measure = () => {
+      setBannerOffset(Math.ceil(window.innerHeight - banner.getBoundingClientRect().top + 8));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(banner);
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [cookieBannerRef, dismissed, showBanner, visible]);
 
   function close() {
     setDismissed(true);
@@ -56,12 +73,13 @@ export function ChristmasNotice() {
     }
   }
 
-  if (!visible || dismissed || hasPendingCookiePrompt) return null;
+  if (!visible || dismissed) return null;
 
   return (
     <aside
       aria-labelledby="christmas-notice-heading"
       className="christmas-notice"
+      style={{ '--cookie-banner-offset': `${bannerOffset}px` } as CSSProperties}
     >
       <button
         type="button"
@@ -81,7 +99,7 @@ export function ChristmasNotice() {
               {t('Je Maat heeft kerstpauze', 'We’re taking a Christmas break')}
             </h2>
             <p className="mt-1 text-xs font-medium text-[#526557]">
-              {t('23 december t/m 3 januari', '23 December to 3 January')}
+              {t('Geen slijpbeurten van 23 dec. t/m 3 jan.', 'No sharpening from 23 Dec to 3 Jan')}
             </p>
           </div>
         </div>

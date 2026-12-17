@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type RefObject } from 'react';
 import { UIcon } from '../components/ui/UIcon';
 import { useTranslation } from './language';
 import {
@@ -19,7 +19,8 @@ type StoredConsent = {
 
 type CookieConsentContextValue = {
   openCookieSettings: () => void;
-  hasPendingCookiePrompt: boolean;
+  cookieBannerRef: RefObject<HTMLElement | null>;
+  showBanner: boolean;
 };
 
 const CONSENT_STORAGE_KEY = 'slijpmaat_cookie_consent_v1';
@@ -71,6 +72,7 @@ export const CookieConsentProvider = ({ children }: { children: React.ReactNode 
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [analyticsPreference, setAnalyticsPreference] = useState(false);
   const settingsDialogRef = useRef<HTMLDialogElement>(null);
+  const cookieBannerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const dialog = settingsDialogRef.current;
@@ -166,11 +168,12 @@ export const CookieConsentProvider = ({ children }: { children: React.ReactNode 
   const choiceButtonClass = 'min-h-11 rounded-full border border-[#3B7F4B] px-3 py-2.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#3B7F4B] sm:px-5 sm:text-sm';
 
   return (
-    <CookieConsentContext.Provider value={{ openCookieSettings, hasPendingCookiePrompt: !isReady || showBanner || settingsOpen }}>
+    <CookieConsentContext.Provider value={{ openCookieSettings, cookieBannerRef, showBanner }}>
       {children}
 
       {showBanner ? (
         <aside
+          ref={cookieBannerRef}
           aria-label={t("Cookiekeuze", "Cookie choices")}
           className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-7xl rounded-2xl border border-[#3B7F4B]/25 border-t-[3px] border-t-[#3B7F4B] bg-white p-4 shadow-[0_8px_40px_rgba(32,55,40,0.18)] sm:inset-x-5 sm:bottom-5 sm:p-5"
         >
