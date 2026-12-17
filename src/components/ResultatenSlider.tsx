@@ -15,6 +15,48 @@ type LocalisedSlide = Omit<Slide, 'alt' | 'title'> & {
 
 const DEFAULT_RESULT_SLIDES: LocalisedSlide[] = [
   {
+    image: '/assets/resultaten/slider/slijpresultaat-4091.webp',
+    thumbnail: '/assets/resultaten/slider/slijpresultaat-4091-thumb.webp',
+    alt: ['Mes met licht houten handvat op een houten snijplank', 'Knife with a light wooden handle on a wooden chopping board'],
+    title: ['Mes met licht houten handvat', 'Knife with a light wooden handle'],
+  },
+  {
+    image: '/assets/resultaten/slider/slijpresultaat-4095.webp',
+    thumbnail: '/assets/resultaten/slider/slijpresultaat-4095-thumb.webp',
+    alt: ['Koksmes met gehamerd lemmet op een houten snijplank', 'Chef’s knife with a hammered blade on a wooden chopping board'],
+    title: ['Koksmes met gehamerd lemmet', 'Chef’s knife with a hammered blade'],
+  },
+  {
+    image: '/assets/resultaten/slider/slijpresultaat-4094.webp',
+    thumbnail: '/assets/resultaten/slider/slijpresultaat-4094-thumb.webp',
+    alt: ['Lemmet met Japanse tekens op een houten snijplank', 'Blade with Japanese lettering on a wooden chopping board'],
+    title: ['Lemmet met Japanse tekens', 'Blade with Japanese lettering'],
+  },
+  {
+    image: '/assets/resultaten/slider/slijpresultaat-4046.webp',
+    thumbnail: '/assets/resultaten/slider/slijpresultaat-4046-thumb.webp',
+    alt: ['Koksmes met zwart handvat op een houten snijplank', 'Chef’s knife with a black handle on a wooden chopping board'],
+    title: ['Koksmes met zwart handvat', 'Chef’s knife with a black handle'],
+  },
+  {
+    image: '/assets/resultaten/slider/slijpresultaat-4041.webp',
+    thumbnail: '/assets/resultaten/slider/slijpresultaat-4041-thumb.webp',
+    alt: ['Koksmes met kuiltjes op een houten snijplank', 'Chef’s knife with dimples on a wooden chopping board'],
+    title: ['Koksmes met kuiltjes', 'Chef’s knife with dimples'],
+  },
+  {
+    image: '/assets/resultaten/slider/slijpresultaat-4028.webp',
+    thumbnail: '/assets/resultaten/slider/slijpresultaat-4028-thumb.webp',
+    alt: ['Lemmet met patroon op een houten snijplank', 'Patterned blade on a wooden chopping board'],
+    title: ['Lemmet met patroon', 'Patterned blade'],
+  },
+  {
+    image: '/assets/resultaten/slider/slijpresultaat-4026.webp',
+    thumbnail: '/assets/resultaten/slider/slijpresultaat-4026-thumb.webp',
+    alt: ['Rechthoekig groentemes op een houten snijplank', 'Rectangular vegetable knife on a wooden chopping board'],
+    title: ['Rechthoekig groentemes', 'Rectangular vegetable knife'],
+  },
+  {
     image: '/assets/resultaten/slider/dun-japans-mes-houten-handvat.webp',
     thumbnail: '/assets/resultaten/slider/dun-japans-mes-houten-handvat-thumb.webp',
     alt: ['Dun Japans mes met houten handvat op een houten snijplank', 'Thin Japanese knife with a wooden handle on a wooden chopping board'],
@@ -139,18 +181,6 @@ const DEFAULT_RESULT_SLIDES: LocalisedSlide[] = [
     thumbnail: '/assets/resultaten/slider/slijpresultaat-3938-thumb.webp',
     alt: ['Keukenmes met een patroon in het lemmet en een licht houten handvat op een houten snijplank', 'Kitchen knife with a patterned blade and light wooden handle on a wooden chopping board'],
     title: ['Mes met patroon in het lemmet', 'Knife with a patterned blade'],
-  },
-  {
-    image: '/assets/resultaten/06-snede-bijl.webp',
-    thumbnail: '/assets/resultaten/06-snede-bijl-thumb.webp',
-    alt: ['Close-up van de geslepen snede langs het blad van een bijl', 'Close-up of the sharpened cutting edge of an axe'],
-    title: ['Geslepen bijlsnede', 'Sharpened axe edge'],
-  },
-  {
-    image: '/assets/resultaten/07-mes-met-slijpmaat-sticker.webp',
-    thumbnail: '/assets/resultaten/07-mes-met-slijpmaat-sticker-thumb.webp',
-    alt: ['Hakmes met een Slijpmaat-sticker voor een groene achtergrond', 'Cleaver with a Slijpmaat sticker against a green background'],
-    title: ['Hakmes met Slijpmaat-sticker', 'Cleaver with a Slijpmaat sticker'],
   },
 ];
 
