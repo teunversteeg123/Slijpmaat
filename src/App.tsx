@@ -2,6 +2,7 @@ import { lazy, Suspense, useState, useEffect, type MouseEvent } from 'react';
 import type { Language, PageId } from './types';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { ChristmasNotice } from './components/christmas-notice';
 import { CookieConsentProvider } from './context/CookieConsentContext';
 import { LanguageProvider } from './context/language';
 import { PageLoadBoundary } from './components/PageLoadBoundary';
@@ -37,6 +38,7 @@ const ServicegebiedPage = lazyPage('ophalen-bezorgen', () => import('./pages/Ser
 const KennisbankPage = lazyPage('blogs', () => import('./pages/KennisbankPage').then((module) => ({ default: module.KennisbankPage })));
 const BlogHoeSlijpJeEenMesPage = lazyPage('blog-hoe-slijp-je-een-mes', () => import('./pages/BlogHoeSlijpJeEenMesPage').then((module) => ({ default: module.BlogHoeSlijpJeEenMesPage })));
 const BlogJapanseMessenPage = lazyPage('blog-japanse-messen', () => import('./pages/blog-japanse-messen-page').then((module) => ({ default: module.BlogJapanseMessenPage })));
+const BlogMesScherpteTestenPage = lazyPage('blog-mes-scherpte-testen', () => import('./pages/blog-mes-scherpte-testen-page').then((module) => ({ default: module.BlogMesScherpteTestenPage })));
 const OverOnsPage = lazyPage('over-ons', () => import('./pages/OverOnsPage').then((module) => ({ default: module.OverOnsPage })));
 const FaqPage = lazyPage('faq', () => import('./pages/FaqPage').then((module) => ({ default: module.FaqPage })));
 const VoorwaardenPage = lazyPage('algemene-voorwaarden', () => import('./pages/VoorwaardenPage').then((module) => ({ default: module.VoorwaardenPage })));
@@ -305,6 +307,8 @@ export default function App({ initialPath }: AppProps) {
         return <BlogHoeSlijpJeEenMesPage onNavigate={handleNavigate} />;
       case 'blog-japanse-messen':
         return <BlogJapanseMessenPage />;
+      case 'blog-mes-scherpte-testen':
+        return <BlogMesScherpteTestenPage />;
       case 'over-ons':
         return <OverOnsPage onNavigate={handleNavigate} />;
       case 'faq':
@@ -331,6 +335,7 @@ export default function App({ initialPath }: AppProps) {
             </PageLoadBoundary>
           </main>
           <Footer onNavigate={handleNavigate} />
+          <ChristmasNotice />
         </div>
       </CookieConsentProvider>
     </LanguageProvider>

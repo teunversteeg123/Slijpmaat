@@ -476,6 +476,9 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
               <p className="mt-4 text-xs sm:text-sm italic text-[#3B7F4B]/80">
                 {t("Tip van Teun & Mike: Kijk naar hoe het mes in de praktijk snijdt, niet puur naar de kalender. De staalhardheid, je snijplank en je gebruik bepalen het slijpritme.", "Tip from Teun & Mike: pay attention to how the knife cuts. Steel hardness, your chopping board and how you use the knife all affect when it needs sharpening.")}
               </p>
+              <a href={paths['blog-mes-scherpte-testen']} className="mt-4 inline-block font-semibold text-[#3B7F4B] underline underline-offset-4">
+                {t('Lees hoe je test of je keukenmes scherp is', 'Read how to tell if your kitchen knife is sharp')}
+              </a>
             </section>
 
             {/* SECTIE 3: WAT HEB JE NODIG */}

@@ -11,6 +11,7 @@ export type PageId =
   | 'blogs'
   | 'blog-hoe-slijp-je-een-mes'
   | 'blog-japanse-messen'
+  | 'blog-mes-scherpte-testen'
   | 'over-ons'
   | 'faq'
   | 'algemene-voorwaarden'

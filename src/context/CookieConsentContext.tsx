@@ -19,6 +19,7 @@ type StoredConsent = {
 
 type CookieConsentContextValue = {
   openCookieSettings: () => void;
+  hasPendingCookiePrompt: boolean;
 };
 
 const CONSENT_STORAGE_KEY = 'slijpmaat_cookie_consent_v1';
@@ -165,7 +166,7 @@ export const CookieConsentProvider = ({ children }: { children: React.ReactNode 
   const choiceButtonClass = 'min-h-11 rounded-full border border-[#3B7F4B] px-3 py-2.5 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#3B7F4B] sm:px-5 sm:text-sm';
 
   return (
-    <CookieConsentContext.Provider value={{ openCookieSettings }}>
+    <CookieConsentContext.Provider value={{ openCookieSettings, hasPendingCookiePrompt: !isReady || showBanner || settingsOpen }}>
       {children}
 
       {showBanner ? (

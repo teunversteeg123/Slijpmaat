@@ -6,6 +6,7 @@ import { getLocalHorecaContent, isLocalHorecaSlug, localHorecaLocations, localHo
 export const SITE_URL = 'https://slijpmaat.nl';
 export const KNIFE_SHARPENING_ARTICLE_TITLE = 'Hoe slijp je een keukenmes op een slijpsteen?';
 export const JAPANESE_KNIVES_ARTICLE_TITLE = 'Japanse messen: soorten, staal en slijpen';
+const SHARPNESS_TEST_ARTICLE_TITLE = 'Hoe test je of je keukenmes scherp is?';
 const DEFAULT_SOCIAL_IMAGE = '/assets/slijpmaat-homepage-hero.jpg';
 const DEFAULT_SOCIAL_IMAGE_ALT = 'Koksmes naast een groen kaartje met het Slijpmaat-logo';
 const EN_DEFAULT_SOCIAL_IMAGE_ALT = 'Chef’s knife beside a green card with the Slijpmaat logo';
@@ -113,6 +114,18 @@ const DUTCH_ROUTES: (RouteSeo & { pageId: SharedPageId })[] = [
     datePublished: '2026-11-16',
   },
   {
+    pageId: 'blog-mes-scherpte-testen',
+    path: '/blogs/hoe-test-je-of-je-mes-scherp-is/',
+    label: SHARPNESS_TEST_ARTICLE_TITLE,
+    title: `${SHARPNESS_TEST_ARTICLE_TITLE} | Slijpmaat`,
+    description: 'Test of je keukenmes nog scherp is met een tomaat en een vel papier. Zo herken je een bot mes en lees je waarom we de nagel- en haartest overslaan.',
+    index: true,
+    image: '/assets/blog/scherp-mes-tomatentest-pexels-rdne.webp',
+    imageAlt: 'Een kok snijdt een rode tomaat op een houten snijplank',
+    articleHeadline: SHARPNESS_TEST_ARTICLE_TITLE,
+    datePublished: '2026-12-17',
+  },
+  {
     pageId: 'over-ons',
     path: '/over-ons/',
     label: 'Over ons',
@@ -194,6 +207,14 @@ const ENGLISH_COPY: Record<SharedPageId, Pick<RouteSeo, 'path' | 'label' | 'titl
     description: 'Explore Japanese knife types and steels, learn to sharpen a santoku, gyuto or nakiri, and find out when to use a sharpening service.',
     imageAlt: 'Japanese santoku knife with a dark handle on a wooden cutting board',
     articleHeadline: 'Japanese knives: types, steel and sharpening',
+  },
+  'blog-mes-scherpte-testen': {
+    path: '/en/blog/how-to-test-if-a-kitchen-knife-is-sharp/',
+    label: 'How to tell if your kitchen knife is sharp',
+    title: 'How to tell if your kitchen knife is sharp | Slijpmaat',
+    description: 'Try the tomato and paper tests to check your kitchen knife. Learn how to spot a dull blade and why we skip the fingernail and arm hair tests.',
+    imageAlt: 'A cook slicing a red tomato on a wooden chopping board',
+    articleHeadline: 'How to tell if your kitchen knife is sharp',
   },
   'over-ons': {
     path: '/en/about/', label: 'About us', title: 'Meet Teun and Mike, knife sharpeners in Utrecht | Slijpmaat',

@@ -15,7 +15,11 @@ interface KennisbankPageProps {
 
 export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
   const { t, language } = useTranslation();
-  const articles = [getRouteByPage('blog-japanse-messen', language), getRouteByPage('blog-hoe-slijp-je-een-mes', language)];
+  const articles = [
+    getRouteByPage('blog-mes-scherpte-testen', language),
+    getRouteByPage('blog-japanse-messen', language),
+    getRouteByPage('blog-hoe-slijp-je-een-mes', language),
+  ];
   const articleDate = new Intl.DateTimeFormat(t('nl-NL', 'en-GB'), { dateStyle: 'long', timeZone: 'UTC' });
   const mediaCoverage = [
     {

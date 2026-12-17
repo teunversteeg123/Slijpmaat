@@ -11,6 +11,7 @@ const routes = [
   ['/blogs/', true, 'Blogs over messen slijpen en onderhoud'],
   ['/blogs/hoe-slijp-je-een-mes/', true, 'Hoe slijp je een keukenmes op een slijpsteen?'],
   ['/blogs/japanse-messen/', true, 'Japanse messen: soorten, staal en slijpen'],
+  ['/blogs/hoe-test-je-of-je-mes-scherp-is/', true, 'Hoe test je of je keukenmes scherp is?'],
   ['/over-ons/', true, 'De twee maten achter Slijpmaat'],
   ['/veelgestelde-vragen/', true, 'Veelgestelde vragen over messen slijpen'],
   ['/algemene-voorwaarden/', false, 'Algemene voorwaarden Slijpmaat'],
@@ -58,7 +59,7 @@ const routes = [
 
 const englishPaths = [
   '/en/', '/en/home-cooks/', '/en/restaurants/', '/en/how-we-sharpen/', '/en/service-area/', '/en/blog/',
-  '/en/blog/how-to-sharpen-a-knife/', '/en/blog/japanese-knives/', '/en/about/', '/en/faq/',
+  '/en/blog/how-to-sharpen-a-knife/', '/en/blog/japanese-knives/', '/en/blog/how-to-test-if-a-kitchen-knife-is-sharp/', '/en/about/', '/en/faq/',
   '/en/terms-and-conditions/', '/en/privacy-policy/',
   ...routes.filter(([path]) => /^\/horeca\/[^/]+\/$/.test(path)).map(([path]) => path.replace('/horeca/', '/en/restaurants/')),
 ];
