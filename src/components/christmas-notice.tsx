@@ -95,18 +95,17 @@ export function ChristmasNotice() {
             <img src="/assets/slijpmaat-kerstmascotte.webp" alt="" className="h-14 w-14 object-contain" width={56} height={56} />
           </div>
           <div>
-            <h2 id="christmas-notice-heading" className="font-heading text-lg font-bold leading-tight">
+            <h2 id="christmas-notice-heading" className="font-heading text-base font-bold leading-tight">
               {t('Je Maat heeft kerstpauze', 'We’re taking a Christmas break')}
             </h2>
-            <p className="mt-1 text-xs font-medium text-[#526557]">
+            <p className="mt-0.5 text-xs leading-tight text-[#526557]">
               {t('Geen slijpbeurten van 23 dec. t/m 3 jan.', 'No sharpening from 23 Dec to 3 Jan')}
+            </p>
+            <p className="mt-0.5 text-xs font-bold leading-tight">
+              {t('Bestellen en appen kan gewoon!', 'You can still order and WhatsApp us!')}
             </p>
           </div>
         </div>
-        <p className="mt-2.5 text-sm leading-5">
-          <strong className="block">{t('We slijpen weer vanaf 4 januari.', 'We’ll start sharpening again on 4 January.')}</strong>
-          {t('Bestellen en appen kan gewoon.', 'You can still order and reach us on WhatsApp.')}
-        </p>
       </div>
     </aside>
   );

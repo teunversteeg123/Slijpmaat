@@ -9,7 +9,7 @@ body:has(.christmas-notice) .horeca-contact-widget { visibility: hidden; }
   bottom: max(.75rem, env(safe-area-inset-bottom), var(--cookie-banner-offset, 0px));
   z-index: 40;
   width: min(23rem, calc(100% - max(.75rem, env(safe-area-inset-right)) - max(.75rem, env(safe-area-inset-left))));
-  padding: .875rem;
+  padding: .625rem;
   border: 1px solid #d9e1d7;
   border-radius: 1rem;
   background: white;
@@ -35,7 +35,7 @@ body:has(.christmas-notice) .horeca-contact-widget { visibility: hidden; }
 .christmas-notice-heading { display: flex; align-items: center; gap: .75rem; padding-right: 1.75rem; }
 
 @media (min-width: 40rem) {
-  .christmas-notice { right: 1.25rem; bottom: max(1.25rem, var(--cookie-banner-offset, 0px)); padding: 1rem; }
+  .christmas-notice { right: 1.25rem; bottom: max(1.25rem, var(--cookie-banner-offset, 0px)); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
