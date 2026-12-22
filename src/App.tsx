@@ -9,9 +9,10 @@ import { PageLoadBoundary } from './components/PageLoadBoundary';
 import { trackAnalyticsEvent, trackPageView } from './utils/analytics';
 import { getLocalHorecaSlug } from './data/local-horeca';
 
-const routePreloads = new Map<PageId | null, () => Promise<unknown>>();
+type PageModule = PageId | 'local-horeca' | null;
+const routePreloads = new Map<PageModule, () => Promise<unknown>>();
 
-function lazyPage<Component extends React.ComponentType<any>>(page: PageId | null, load: () => Promise<{ default: Component }>) {
+function lazyPage<Component extends React.ComponentType<any>>(page: PageModule, load: () => Promise<{ default: Component }>) {
   let pending: ReturnType<typeof load> | undefined;
   const preload = () => pending ??= load();
   routePreloads.set(page, preload);
@@ -20,19 +21,14 @@ function lazyPage<Component extends React.ComponentType<any>>(page: PageId | nul
 
 export async function preloadCurrentRoute(pathname: string) {
   const pageId = getRouteByPath(pathname)?.pageId ?? null;
-  if (getLocalHorecaSlug(pageId)) {
-    await loadLocalHorecaPage();
-    return;
-  }
-  await routePreloads.get(pageId)?.();
+  await routePreloads.get(getLocalHorecaSlug(pageId) ? 'local-horeca' : pageId)?.();
 }
 
 // Pages
 const HomePage = lazyPage('home', () => import('./pages/HomePage').then((module) => ({ default: module.HomePage })));
 const ParticulierenPage = lazyPage('particulieren', () => import('./pages/ParticulierenPage').then((module) => ({ default: module.ParticulierenPage })));
 const HorecaPage = lazyPage('horeca', () => import('./pages/HorecaPage').then((module) => ({ default: module.HorecaPage })));
-const loadLocalHorecaPage = () => import('./pages/local-horeca-page');
-const LocalHorecaPage = lazy(loadLocalHorecaPage);
+const LocalHorecaPage = lazyPage('local-horeca', () => import('./pages/local-horeca-page'));
 const WerkwijzePage = lazyPage('werkwijze', () => import('./pages/WerkwijzePage').then((module) => ({ default: module.WerkwijzePage })));
 const ServicegebiedPage = lazyPage('ophalen-bezorgen', () => import('./pages/ServicegebiedPage').then((module) => ({ default: module.ServicegebiedPage })));
 const KennisbankPage = lazyPage('blogs', () => import('./pages/KennisbankPage').then((module) => ({ default: module.KennisbankPage })));

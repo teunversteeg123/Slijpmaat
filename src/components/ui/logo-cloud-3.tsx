@@ -67,7 +67,7 @@ export function LogoCloud() {
               <ul key={copy} ref={copy === 0 ? groupRef : undefined} className="logo-cloud-group" aria-hidden={copy > 0 || undefined} inert={copy > 0 || undefined}>
                 {logos.map(logo => (
                   <li key={logo.file} className="logo-cloud-item">
-                    <img src={`/assets/merken/${logo.file}`} alt={logo.name} width={logo.width} height={logo.height} decoding="async" className="select-none object-contain" style={{ width: logo.width, height: logo.height }} />
+                    <img src={`/assets/merken/${logo.file}`} alt={logo.name} width={logo.width} height={logo.height} loading="lazy" decoding="async" className="select-none object-contain" style={{ width: logo.width, height: logo.height }} />
                   </li>
                 ))}
               </ul>

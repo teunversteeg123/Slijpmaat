@@ -161,7 +161,7 @@ export function InstagramReels({ copy, skipLink }: {
           {copy?.description ?? t('Kijk mee over de schouder van je Maat terwijl we je favoriete mes met de hand slijpen. Je ziet de eerste halen over de Japanse slijpsteen en de scherpteproef aan het eind. Volg je Maat voor meer scherpe resultaten uit Utrecht.', 'See how we sharpen your favourite knife by hand, from the first passes on a Japanese whetstone to the final sharpness test. Follow Slijpmaat for more from our Utrecht workshop.')}
         </p>
 
-        <div className="mx-auto w-full max-w-[min(25rem,43.875svh)] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mr-8 lg:max-w-[min(25rem,46svh)] lg:-translate-x-9 xl:mr-16">
+        <div className="reels-phone mx-auto w-full max-w-[min(25rem,43.875svh)] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mr-8 lg:max-w-[min(25rem,46svh)] lg:-translate-x-9 xl:mr-16">
           <div className="relative lg:rounded-[2.5rem] lg:bg-[#292b2e] lg:p-2 lg:shadow-xl lg:ring-1 lg:ring-[#55595e]">
             <span aria-hidden="true" className="pointer-events-none absolute top-5 left-1/2 z-20 hidden h-[18px] w-[65px] -translate-x-1/2 rounded-full bg-[#0b0b0b] lg:block" />
             <span aria-hidden="true" className="absolute top-[22%] -left-[3px] hidden h-11 w-[3px] rounded-l bg-[#55595e] lg:block" />
@@ -252,8 +252,12 @@ export function InstagramReels({ copy, skipLink }: {
           rel="noopener noreferrer"
           className="group inline-flex flex-col items-center gap-2 rounded-xl font-heading text-base font-semibold text-[#244A30] no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B7F4B] lg:col-start-1 lg:row-start-3 lg:flex-row lg:gap-4 lg:self-start lg:justify-self-start"
         >
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[linear-gradient(35deg,#feda75_0%,#fa7e1e_24%,#d62976_50%,#962fbf_76%,#4f5bd5_100%)] text-white group-hover:shadow-md motion-safe:transition motion-safe:duration-200 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105 lg:size-20 lg:rounded-[1.4rem]">
-            <UIcon name="instagram" brand className="text-2xl lg:text-4xl" aria-hidden="true" />
+          <span className="grid size-11 shrink-0 place-items-center rounded-[25%] bg-[radial-gradient(circle_at_22%_105%,#ffdc80_4%,#ff7a25_26%,#f52253_48%,#c219a6_69%,#6445df_96%)] text-white group-hover:shadow-md motion-safe:transition motion-safe:duration-200 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105 lg:size-20">
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[70%]" fill="none" stroke="currentColor" strokeWidth="2">
+              <rect x="1" y="1" width="22" height="22" rx="6.5" />
+              <circle cx="12" cy="12" r="5.1" />
+              <circle cx="18.5" cy="5.5" r="1.4" fill="currentColor" stroke="none" />
+            </svg>
           </span>
           <span className="lg:hidden">@slijpmaat.nl</span>
           <span className="hidden items-center gap-2 lg:inline-flex">

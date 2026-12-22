@@ -11,8 +11,8 @@ export const SLIJPMAAT_INFO = {
   prices: {
     small: { name: 'Klein mes', size: 'Korter dan 15 cm', price: 6.50, desc: 'Schilmessen, officemessen, kleine tourneermessen' },
     normal: { name: 'Normaal mes', size: '15 tot 19,99 cm', price: 8.50, desc: 'Kleine koksmessen, santoku’s, universele messen' },
-    large: { name: 'Groot mes', size: '20 tot en met 25 cm', price: 10.50, desc: 'Chefsmessen, vleesmessen, grote santoku’s' },
-    extraLarge: { name: 'Extra groot mes', size: 'Langer dan 25 cm', price: 0, custom: true, desc: 'Zalmmessen, grote trancheermessen (prijs op aanvraag)' },
+    large: { name: 'Groot mes', size: '20 t/m 24,99 cm', price: 10.50, desc: 'Chefsmessen, vleesmessen, grote santoku’s' },
+    extraLarge: { name: 'Extra groot mes', size: 'Vanaf 25 cm', price: 0, custom: true, desc: 'Zalmmessen, grote trancheermessen (prijs op aanvraag)' },
     student: { name: 'StudentenMaat', price: STUDENT_PRICE_CENTS / 100, desc: 'Speciaal studententarief voor kleine, normale en grote messen (extra groot uitgesloten)' },
     chipRepair: { name: 'Kleine chip herstellen', price: 3.50, desc: 'Verwijderen van een kleine hap uit de snede op grove korrelsteen' },
     profileRepair: { name: 'Nieuw profiel aanbrengen', price: 8.50, desc: 'Herstellen van een ernstig vervormde snede, doorgebogen buik of afgebroken punt' }
@@ -85,7 +85,7 @@ export const FAQS = [
   },
   {
     q: 'Wat kost het om mijn messen te laten slijpen?',
-    a: 'Een klein keukenmes korter dan 15 centimeter kost €6,50. Voor een normaal keukenmes van 15 tot 19,99 centimeter betaal je €8,50. Een groot keukenmes van 20 tot en met 25 centimeter kost €10,50. Messen langer dan 25 centimeter beoordelen we vooraf en slijpen we op aanvraag. In het bestelformulier zie je vooraf de berekende prijs; reparaties bespreken we altijd eerst.'
+    a: 'Meet alleen het lemmet, vanaf het handvat tot de punt. Een klein mes tot 15 cm kost €6,50. Voor een normaal mes van 15 tot en met 19,99 cm betaal je €8,50. Een groot mes van 20 tot en met 24,99 cm kost €10,50. Vanaf 25 cm is de prijs op aanvraag. In het bestelformulier zie je vooraf de berekende prijs. Reparaties bespreken we altijd eerst.'
   },
   {
     q: 'Kan mijn Maat chips en beschadigingen in een mes herstellen?',

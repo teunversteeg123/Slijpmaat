@@ -7,8 +7,8 @@ const prices = SLIJPMAAT_INFO.prices;
 const englishPrices: typeof prices = {
   small: { ...prices.small, name: 'Small knife', size: 'Under 15 cm', desc: 'Paring knives, petty knives and small turning knives' },
   normal: { ...prices.normal, name: 'Regular knife', size: '15 to 19.99 cm', desc: 'Small chef’s knives, santokus and utility knives' },
-  large: { ...prices.large, name: 'Large knife', size: '20 to 25 cm inclusive', desc: 'Chef’s knives, meat knives and large santokus' },
-  extraLarge: { ...prices.extraLarge, name: 'Extra-large knife', size: 'Over 25 cm', desc: 'Salmon knives and large carving knives, priced on request' },
+  large: { ...prices.large, name: 'Large knife', size: '20 to 24.99 cm', desc: 'Chef’s knives, meat knives and large santokus' },
+  extraLarge: { ...prices.extraLarge, name: 'Extra-large knife', size: '25 cm and up', desc: 'Salmon knives and large carving knives, priced on request' },
   student: { ...prices.student, name: 'StudentenMaat', desc: 'Student rate for small, regular and large knives. Extra-large knives are excluded.' },
   chipRepair: { ...prices.chipRepair, name: 'Small chip repair', desc: 'Removing a small chip from the edge using a coarse whetstone' },
   profileRepair: { ...prices.profileRepair, name: 'Blade reprofiling', desc: 'Reshaping a deformed edge or repairing a broken tip' },
@@ -77,7 +77,7 @@ export const EN_FAQS: Array<{ q: string; a: string; items?: string[] }> = [
   },
   {
     q: 'What does knife sharpening cost?',
-    a: `A small kitchen knife under 15 cm costs ${euro(SLIJPMAAT_INFO.prices.small.price)}. A regular kitchen knife of 15 to 19.99 cm costs ${euro(SLIJPMAAT_INFO.prices.normal.price)}. A large kitchen knife of 20 to 25 cm inclusive costs ${euro(SLIJPMAAT_INFO.prices.large.price)}. We assess knives over 25 cm in advance and sharpen them on request. The order form shows the estimated price up front. We always discuss repairs with you first.`,
+    a: `Measure only the blade, from the handle to the tip. A small kitchen knife under 15 cm costs ${euro(SLIJPMAAT_INFO.prices.small.price)}. A regular kitchen knife of 15 to 19.99 cm costs ${euro(SLIJPMAAT_INFO.prices.normal.price)}. A large kitchen knife of 20 to 24.99 cm costs ${euro(SLIJPMAAT_INFO.prices.large.price)}. For blades of 25 cm or longer, we quote a price on request. The order form shows the estimated price up front. We always discuss repairs with you first.`,
   },
   {
     q: 'Can you repair chips and other damage?',

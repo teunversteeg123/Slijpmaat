@@ -11,6 +11,7 @@ import { OrderTermsCheckbox } from './order-terms-checkbox';
 
 type ServiceType = 'bezorging' | 'langskomen';
 
+const MAX_LOAN_KNIVES = 10;
 const ESTIMATE_OPTIONS = [
   { value: '0 tot 10 messen', english: '0 to 10 knives', recommended: false },
   { value: '10 tot 20 messen', english: '10 to 20 knives', recommended: true },
@@ -47,6 +48,9 @@ export const ZakelijkFormulier: React.FC = () => {
   const estimateOption = ESTIMATE_OPTIONS.find((option) => option.value === selectedEstimate);
   const estimateLabel = estimateOption ? t(estimateOption.value, estimateOption.english) : '';
   const [notes, setNotes] = useState('');
+  const [loanRequest, setLoanRequest] = useState<{ chefs: number; knives: number } | null>(null);
+  const chefLabel = t('Aantal koks', 'Number of chefs');
+  const loanLabel = t('Leenmessen aangevraagd', 'Loan knives requested');
   const [serviceType, setServiceType] = useState<ServiceType>('bezorging');
   const [postcode, setPostcode] = useState('');
   const [address, setAddress] = useState('');
@@ -149,6 +153,9 @@ export const ZakelijkFormulier: React.FC = () => {
 
     if (serviceType === 'bezorging') messageLines.push(`• ${t('Adres', 'Address')}: ${address.trim()}, ${cleanPostcode}`);
     else messageLines.push(`• ${t('Afspraaklocatie', 'Appointment address')}: ${SELF_DROPOFF_ADDRESS}`);
+    if (loanRequest) {
+      messageLines.push(`• ${chefLabel}: ${loanRequest.chefs}`, `• ${loanLabel}: ${loanRequest.knives}`);
+    }
     if (notes.trim()) messageLines.push('', `${t('Opmerkingen / planning', 'Notes / timing')}: ${notes.trim()}`);
     messageLines.push('', t('Kunnen jullie ons een voorstel inclusief btw en een planning sturen?', 'Could you send a quote including VAT and let us know your availability?'), t('Alvast bedankt!', 'Thanks in advance!'));
     return messageLines;
@@ -262,8 +269,40 @@ export const ZakelijkFormulier: React.FC = () => {
               </div>
               <div>
                 <label htmlFor="zakelijk-notes" className="mb-1 block text-xs font-bold text-[#203728]">{t('Opmerking voor planning', 'Scheduling notes')}</label>
-                <textarea id="zakelijk-notes" rows={2} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder={t('Gewenste dag of bijzonderheden', 'Preferred day or special requests')} className={`${inputClass} min-h-11 resize-y`} />
+                <textarea id="zakelijk-notes" rows={1} value={notes} onChange={(event) => setNotes(event.target.value)} placeholder={t('Gewenste dag of bijzonderheden', 'Preferred day or special requests')} className={`${inputClass} block min-h-11 resize-y`} />
               </div>
+            </div>
+            <div className="mt-3 rounded-xl border border-[#d9e1d7] bg-[#FAFAF8] px-3.5">
+              <label className="flex min-h-12 cursor-pointer items-center gap-2.5 py-2 font-heading text-sm font-bold text-[#203728]">
+                <input type="checkbox" className="h-5 w-5 shrink-0 accent-[#3B7F4B]" checked={!!loanRequest}
+                  onChange={(event) => setLoanRequest(event.target.checked ? { chefs: 1, knives: 1 } : null)} />
+                {t('Ik wil leenmessen', 'I’d like to borrow knives')}
+                <span className="rounded-full bg-[#E8EFE8] px-2 py-1 text-xs text-[#3B7F4B]">{t('Gratis', 'Free')}</span>
+              </label>
+              {loanRequest && (
+                <div className="grid gap-3 pb-3.5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="zakelijk-chefs" className="mb-1 block text-xs font-bold text-[#203728]">{chefLabel}</label>
+                    <select id="zakelijk-chefs" className={inputClass} value={loanRequest.chefs} onChange={(event) => {
+                      const chefs = Number(event.target.value);
+                      setLoanRequest({ chefs, knives: Math.min(chefs, loanRequest.knives) });
+                    }}>
+                      {Array.from({ length: 10 }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="zakelijk-loan-knives" className="mb-1 block text-xs font-bold text-[#203728]">{t('Gewenst aantal leenmessen', 'How many knives would you like to borrow?')}</label>
+                    <select id="zakelijk-loan-knives" className={inputClass} value={loanRequest.knives}
+                      onChange={(event) => setLoanRequest({ ...loanRequest, knives: Number(event.target.value) })}>
+                      {Array.from({ length: Math.min(loanRequest.chefs, MAX_LOAN_KNIVES) }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
+                    </select>
+                  </div>
+                  <p className="text-xs leading-relaxed text-[#657068] sm:col-span-2">
+                    {t(`Je kunt één leenmes per kok aanvragen, tot ${MAX_LOAN_KNIVES} per bestelling. We stemmen het aantal af op je slijpbeurt en bevestigen het in de offerte.`,
+                      `Request one knife per chef, up to ${MAX_LOAN_KNIVES} per order. We’ll confirm how many we can lend you in your quote based on your order size.`)}
+                  </p>
+                </div>
+              )}
             </div>
           </section>
 
@@ -319,6 +358,10 @@ export const ZakelijkFormulier: React.FC = () => {
               <SummaryRow label={t('Contactpersoon', 'Contact person')} value={contactPerson.trim() || t('Nog in te vullen', 'Not yet entered')} />
               <SummaryRow label={t('Telefoon', 'Phone')} value={phone.trim() || t('Nog in te vullen', 'Not yet entered')} />
               <SummaryRow label={t('Aantal', 'Quantity')} value={estimateLabel || t('Nog te kiezen', 'Not yet selected')} />
+              {loanRequest && <>
+                <SummaryRow label={chefLabel} value={String(loanRequest.chefs)} />
+                <SummaryRow label={loanLabel} value={String(loanRequest.knives)} />
+              </>}
               <SummaryRow label="Service" value={serviceType === 'bezorging' ? t('Ophalen & bezorgen', 'Collection & delivery') : t('Zelf langskomen', 'Drop off in Utrecht')} accent />
             </div>
             <div className="mt-4 rounded-2xl border border-[#d9e1d7] bg-white p-4">

@@ -36,6 +36,10 @@ export const BlogJapanseMessenPage = () => {
       <div className="mx-auto max-w-4xl px-4 pb-14 pt-8 text-base leading-relaxed text-[#244A30] sm:px-6 sm:pb-20">
         <img
           src={article.image}
+          srcSet={`/assets/web/santoku.webp 720w, ${article.image} 1200w`}
+          sizes="(max-width: 768px) 92vw, 840px"
+          loading="lazy"
+          decoding="async"
           alt={article.imageAlt}
           className="aspect-video w-full rounded-[2rem] object-cover"
         />

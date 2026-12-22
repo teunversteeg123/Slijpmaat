@@ -20,7 +20,7 @@ export const SlijpmaatLogo: React.FC<LogoProps> = ({
 }) => {
   const logo = (
     <img
-      src="/assets/image08.png"
+      src="/assets/web/logo.webp"
       alt="Slijpmaat"
       width={412}
       height={110}

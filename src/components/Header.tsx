@@ -152,19 +152,20 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onLangu
       {/* Top Announcement Bar: #3B7F4B (Slijpmaat Groen) with White text */}
       <div className="bg-[#3B7F4B] text-white text-xs py-2 px-3 sm:px-4 select-none">
         <div className="relative max-w-7xl mx-auto flex items-center justify-center sm:justify-between gap-3">
-          <a
-            href={paths['ophalen-bezorgen']}
-            onClick={(event) => handleInternalClick(event, 'ophalen-bezorgen')}
-            className="block min-w-0 w-full overflow-hidden text-center font-bold leading-4 text-white hover:text-[#E8EFE8] sm:font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 sm:w-auto sm:overflow-visible sm:px-0 sm:text-left"
-          >
-            <span className="block overflow-hidden sm:overflow-visible">
-              <span className="header-announcements grid grid-cols-1 items-center motion-reduce:gap-0.5 sm:flex sm:gap-3">
-                <span>{t("Gratis ophalen & bezorgen in Utrecht vanaf €35", "Free collection and return in Utrecht on orders of €35 or more")}</span>
-                <span className="sm:order-first sm:border-r sm:border-white/40 sm:pr-3 sm:whitespace-nowrap">{t("Vaak binnen 48 uur retour", "Often back within 48 hours")}</span>
-              </span>
-            </span>
-          </a>
-          <div className="hidden sm:flex items-center gap-3 sm:gap-4 text-xs font-semibold">
+          <div className="header-announcements grid min-w-0 w-full grid-cols-1 items-center text-center font-bold leading-4 motion-reduce:gap-y-0.5 sm:w-auto sm:text-left sm:font-semibold lg:flex lg:gap-3 [&>a:hover]:text-[#E8EFE8]">
+            <a href={paths['ophalen-bezorgen']} onClick={(event) => handleInternalClick(event, 'ophalen-bezorgen')}>
+              {t("Gratis ophalen & bezorgen in Utrecht vanaf €35", "Free collection and return in Utrecht on orders of €35 or more")}
+            </a>
+            <a href={paths['ophalen-bezorgen']} onClick={(event) => handleInternalClick(event, 'ophalen-bezorgen')}
+              className="lg:order-first lg:border-r lg:border-white/40 lg:pr-3 lg:whitespace-nowrap">
+              {t("Vaak binnen 48 uur retour", "Often back within 48 hours")}
+            </a>
+            <a href={paths.horeca} onClick={(event) => handleInternalClick(event, 'horeca')}
+              className="lg:border-l lg:border-white/40 lg:pl-3 lg:whitespace-nowrap">
+              {t("Gratis leenmessen", "Free loan knives")}
+            </a>
+          </div>
+          <div className="hidden shrink-0 sm:flex items-center gap-3 sm:gap-4 text-xs font-semibold">
             <a
               href={paths['ophalen-bezorgen']}
               onClick={(event) => handleInternalClick(event, 'ophalen-bezorgen')}

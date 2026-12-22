@@ -24,6 +24,7 @@ import { formatEuro, formatEuroCents as formatMoney } from '../utils/format';
 import { useOrderFunnel } from '../hooks/useOrderFunnel';
 import { SLIJPMAAT_INFO, STUDENT_PRICE_CENTS } from '../data/siteData';
 import { OrderTermsCheckbox } from './order-terms-checkbox';
+import { BladeMeasurement } from './blade-measurement';
 
 const SELF_DROPOFF_ADDRESS = SLIJPMAAT_INFO.fullAddress;
 
@@ -238,11 +239,9 @@ export const ParticulierenCalculator: React.FC = () => {
               </button>
             </div>
 
-            {showMeasureHelp && (
-              <p id="calculator-measure-help" className="mt-3 rounded-xl bg-[#E8EFE8]/60 px-3 py-2.5 text-xs leading-relaxed text-[#203728]">
-                {t('Meet alleen het lemmet, recht vanaf het handvat tot de punt. Het handvat telt niet mee.', 'Measure the blade in a straight line from the handle to the tip. Leave out the handle.')}
-              </p>
-            )}
+            <div id="calculator-measure-help" className="mt-3" hidden={!showMeasureHelp}>
+              <BladeMeasurement compact />
+            </div>
 
             <ul role="list" aria-label={t('Slijptarieven per mes', 'Sharpening prices per knife')} className="mt-3">
               {knifeCategories.slice(0, 3).map((cat, idx) => {
@@ -297,7 +296,7 @@ export const ParticulierenCalculator: React.FC = () => {
                   className="flex min-h-12 w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left"
                 >
                   <span className="min-w-0">
-                    <span className="block font-heading text-sm font-bold text-[#203728]">{t('Langer dan 25 cm of iets anders?', 'Over 25 cm or something else?')}</span>
+                    <span className="block font-heading text-sm font-bold text-[#203728]">{t('Vanaf 25 cm of ander slijpwerk', 'Blades 25 cm and up or other sharpening')}</span>
                     <span className="block text-[11px] text-[#657068]">{t('Bijv. een bijl of extra groot mes', 'E.g. an axe or extra-large knife')}</span>
                     <span className="mt-0.5 block font-heading text-sm font-bold text-[#3B7F4B]">{t('Op aanvraag', 'On request')}</span>
                   </span>
@@ -458,7 +457,7 @@ export const ParticulierenCalculator: React.FC = () => {
                   }}
                   className="size-4 shrink-0 accent-[#3B7F4B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
                 />
-                {t('Ik heb gecontroleerd dat mijn bestelling geen kartelmes bevat.', 'I confirm that my order contains no serrated knives.')}
+                {t('Ik heb gecontroleerd dat mijn bestelling geen kartelmessen bevat en mijn messen nagekeken op eventuele schade.', 'I’ve checked that my order contains no serrated knives and inspected my knives for any damage.')}
               </label>
               {showKnifeConfirmationError && (
                 <p id="calc-no-serrated-knives-error" role="alert" className="pb-2 text-xs font-semibold">{t('Vink dit aan om verder te gaan.', 'Tick this box to continue.')}</p>

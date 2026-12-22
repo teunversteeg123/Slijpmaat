@@ -45,8 +45,8 @@ const DUTCH_ROUTES: (RouteSeo & { pageId: SharedPageId })[] = [
     title: 'Keukenmessen slijpen in Utrecht: prijzen | Slijpmaat',
     description: 'Bereken wat het kost om je keukenmessen te laten slijpen. Binnen ons Utrechtse servicegebied halen en bezorgen we gratis vanaf €35 bestelwaarde.',
     index: true,
-    image: '/assets/tomaat-video-poster.webp',
-    imageAlt: 'Koksmes snijdt dunne plakken van een rode tomaat op een houten plank',
+    image: DEFAULT_SOCIAL_IMAGE,
+    imageAlt: DEFAULT_SOCIAL_IMAGE_ALT,
   },
   {
     pageId: 'horeca',
@@ -55,8 +55,8 @@ const DUTCH_ROUTES: (RouteSeo & { pageId: SharedPageId })[] = [
     title: 'Messen slijpen voor horeca | Slijpmaat Utrecht',
     description: 'Koksmessen laten slijpen voor je restaurant of horecakeuken? Slijpmaat slijpt met de hand. Breng je messen op afspraak naar Utrecht.',
     index: true,
-    image: '/assets/tomaat-video-poster.webp',
-    imageAlt: 'Koksmes snijdt dunne plakken van een rode tomaat op een houten plank',
+    image: DEFAULT_SOCIAL_IMAGE,
+    imageAlt: DEFAULT_SOCIAL_IMAGE_ALT,
   },
   {
     pageId: 'werkwijze',
@@ -172,12 +172,12 @@ const ENGLISH_COPY: Record<SharedPageId, Pick<RouteSeo, 'path' | 'label' | 'titl
   particulieren: {
     path: '/en/home-cooks/', label: 'Home cooks', title: 'Kitchen knife sharpening prices in Utrecht | Slijpmaat',
     description: 'Find out what it costs to sharpen your kitchen knives. Collection and return are free within our Utrecht service area on orders of €35 or more.',
-    imageAlt: 'Chef’s knife cutting thin slices from a red tomato on a wooden board',
+    imageAlt: EN_DEFAULT_SOCIAL_IMAGE_ALT,
   },
   horeca: {
     path: '/en/restaurants/', label: 'Restaurants', title: 'Knife sharpening for restaurants | Slijpmaat Utrecht',
     description: 'Have your chef’s knives sharpened by hand for your restaurant or professional kitchen. Drop off and collect your knives in Utrecht by appointment.',
-    imageAlt: 'Chef’s knife cutting thin slices from a red tomato on a wooden board',
+    imageAlt: EN_DEFAULT_SOCIAL_IMAGE_ALT,
   },
   werkwijze: {
     path: '/en/how-we-sharpen/', label: 'How we sharpen', title: 'How we sharpen knives by hand | Slijpmaat',

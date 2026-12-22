@@ -1,0 +1,496 @@
+/* Shared V2 introductions and the Over ons photo layouts. */
+.mates {
+  --ink: var(--slijpmaat-darker);
+  --forest: var(--slijpmaat-dark);
+  --leaf: var(--slijpmaat-green);
+  --photo-paper: var(--slijpmaat-cream);
+  background: #fff;
+  --accent: var(--slijpmaat-coral);
+  overflow-x: clip;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.mates-width {
+  width: min(76rem, 89%);
+  margin-inline: auto;
+}
+
+.mates :is(a, summary, button):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+
+.mates :is(a, summary, button) { cursor: pointer; }
+.mates :is(h1, h2) { text-wrap: balance; }
+.mates :is(.mates-story, .mates-craft, .mates-faq) h2 {
+  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  font-weight: 700;
+  letter-spacing: -.05em;
+  line-height: 1.03;
+}
+
+.mates :is(.mates-scene-text, .mates-craft, .mates-faq) p {
+  margin-top: 1.2rem;
+  font-size: clamp(1rem, 1.27vw, 1.14rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.mates-actions, .mates-button, .mates-app, .mates-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.mates-actions {
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin-top: 1.9rem;
+}
+
+.mates-button, .mates-app {
+  min-height: 3.35rem;
+  border-radius: 999px;
+  transition: background-color .2s, color .2s, transform .2s;
+}
+
+.mates-button { background: var(--leaf); color: white; padding: .8rem 1.6rem; }
+.mates-button:hover { background: var(--forest); transform: translateY(-2px); }
+.mates-app { color: var(--leaf); }
+.mates-app:hover, .mates-link:hover { text-decoration: underline; text-underline-offset: .28em; }
+.mates-link { display: flex; width: fit-content; min-height: 2.85rem; margin-top: 1.25rem; color: var(--leaf); }
+.mates-link svg { width: 1.15em; height: 1.15em; transition: transform .2s; }
+.mates-link:hover svg { transform: translateX(4px); }
+
+/* The skyline and the cut-out end at the same shoreline. */
+.mates-hero {
+  isolation: isolate;
+  position: relative;
+  overflow: clip;
+  background: #fff;
+}
+
+.mates-cover {
+  display: grid;
+  grid-template-columns: 49% 51%;
+  align-items: end;
+  position: relative;
+  min-height: clamp(31rem, 46vw, 42rem);
+}
+
+.mates-intro {
+  --intro-heading-size: clamp(3rem, 5.95vw, 5.15rem);
+  position: relative;
+  z-index: 1;
+  align-self: center;
+}
+.mates-cover .mates-intro {
+  padding-block: clamp(3rem, 5vw, 5rem) clamp(9rem, 13.5vw, 12.5rem);
+}
+
+.mates-intro h1 {
+  text-wrap: balance;
+  position: relative;
+  color: var(--leaf);
+  font-size: var(--intro-heading-size);
+  font-weight: 700;
+  line-height: .99;
+  letter-spacing: -.058em;
+}
+
+.mates-intro h1::first-line { color: var(--forest); }
+.mates-intro h1::after {
+  content: "";
+  position: absolute;
+  width: 58%;
+  left: 37%;
+  height: .18em;
+  bottom: -.33em;
+  border-radius: 50%;
+  border-top: .075em solid var(--accent);
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+
+.mates-intro p {
+  text-wrap: pretty;
+  max-width: 27em;
+  font-size: clamp(1.05rem, 1.5vw, 1.28rem);
+  line-height: 1.58;
+  margin-top: clamp(2rem, 2.85vw, 2.5rem);
+  color: #3d5343;
+}
+
+.mates-city {
+  position: absolute;
+  z-index: -1;
+  width: min(101%, 96rem);
+  left: 50%;
+  bottom: -.35rem;
+  transform: translateX(-50%);
+  opacity: .27;
+  pointer-events: none;
+}
+
+.mates-portrait {
+  position: relative;
+  justify-self: center;
+  width: 111%;
+  margin-left: 6%;
+}
+
+.mates-duo {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(4px 0 var(--photo-paper)) drop-shadow(-4px 0 var(--photo-paper)) drop-shadow(0 -5px var(--photo-paper));
+}
+
+.mates-sun {
+  position: absolute;
+  background: #f7c4a9;
+  width: 75%;
+  aspect-ratio: 1;
+  left: 10%;
+  top: -4%;
+  border-radius: 48% 52% 56% 44% / 54% 46% 54% 46%;
+  transform: rotate(-15deg);
+  z-index: -2;
+}
+
+.mates-autograph {
+  position: absolute;
+  width: 38%;
+  left: 34%;
+  bottom: 19%;
+  transform: rotate(-6deg);
+  filter: drop-shadow(1px 3px 4px #20372825);
+}
+
+.mates-autograph img {
+  background: #e8efe8;
+  width: 100%;
+  padding: 0 0 0 9%;
+  clip-path: polygon(1% 0, 100% 1%, 98% 17%, 100% 33%, 98% 48%, 100% 57%, 99% 71%, 100% 86%, 98% 98%, 0 100%, 2% 83%, 0 66%, 2% 54%, 0 43%, 1% 32%, 0 16%);
+}
+
+.mates-rays {
+  position: absolute;
+  top: 4%;
+  left: 17%;
+  width: 11%;
+  aspect-ratio: 1;
+  color: var(--accent);
+  transform: translate(-75%, -6%) rotate(9deg);
+}
+
+.mates-rays i {
+  position: absolute;
+  background: currentColor;
+  bottom: 0;
+  right: 0;
+  width: 11%;
+  height: 63%;
+  border-radius: 60% 40% 40% 45%;
+  transform: rotate(-18deg) translateY(-62%);
+  transform-origin: center bottom;
+}
+
+.mates-rays i:nth-child(2) { transform: rotate(-48deg) translateY(-50%); height: 80%; }
+.mates-rays i:nth-child(3) { transform: rotate(-78deg) translateY(-62%); height: 60%; }
+.mates-cover-wave { position: absolute; inset: auto 0 -1px; transform: rotate(180deg); pointer-events: none; }
+
+/* An album of three moments. Narrow screens put each print with its own paragraph. */
+.mates-story { background: var(--forest); color: #fff; scroll-margin-top: 5rem; }
+.mates-album { max-width: 69rem; padding-block: clamp(3rem, 5vw, 5rem); }
+.mates-scene-text { max-width: 32rem; margin-inline: auto; }
+.mates-scene-text p { color: #e4eee2; }
+.mates-scene-text .mates-link { color: white; }
+.mates-scene-text .mates-link span { font-size: 1.4em; }
+.mates-scene + .mates-scene .mates-scene-text { border-top: 1px solid #fff3; }
+.mates-print {
+  position: relative;
+  background: var(--photo-paper);
+  color: var(--forest);
+  width: min(84%, 23rem);
+  margin: 2.25rem auto 0;
+  padding: .85rem .85rem 0;
+  box-shadow: 0 2px 4px #142b2340, 2px 15px 35px #0e201f38;
+  transform: rotate(-4deg);
+}
+
+.mates-scene:nth-child(2) .mates-print { transform: rotate(4deg); }
+.mates-scene:nth-child(3) .mates-print { transform: rotate(-2deg); }
+.mates-print::before {
+  content: "";
+  position: absolute;
+  top: -1rem;
+  left: 30%;
+  width: 40%;
+  height: 2.3rem;
+  background: #f6e2bdbf;
+  transform: rotate(-4deg);
+  z-index: 1;
+  pointer-events: none;
+  clip-path: polygon(1% 0, 100% 0, 98% 22%, 100% 39%, 98% 55%, 100% 71%, 98% 100%, 0 100%, 2% 80%, 0 55%, 2% 35%, 0 15%);
+}
+
+.mates-negative { position: relative; aspect-ratio: 1; background: #dce5d8; }
+.mates-negative img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mates-print figcaption {
+  font: italic 650 clamp(1.1rem, 1.7vw, 1.35rem)/1.2 var(--font-heading);
+  text-align: center;
+  padding: 1rem 0 1.15rem;
+}
+
+@media (min-width: 52rem) and (min-height: 36rem) {
+  .mates-album {
+    display: grid;
+    grid-template-columns: 44% 1fr;
+    column-gap: 9%;
+  }
+  .mates-scene { display: contents; }
+  .mates-scene-text {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: clamp(22rem, 46vh, 29rem);
+    padding-block: 3rem;
+  }
+  .mates-print {
+    position: sticky;
+    top: max(6.5rem, calc(50vh - 15rem));
+    grid-area: 1 / 1 / 4 / 2;
+    align-self: start;
+    margin: 2rem auto;
+    width: min(89%, 26rem, 49vh);
+    transition: opacity .32s ease, transform .45s ease, visibility .32s;
+  }
+  .mates .mates-print[data-current="false"] { transform: translateY(1.5rem) rotate(0deg) scale(.96); visibility: hidden; opacity: 0; }
+}
+@media (width < 52rem), (height < 36rem) {
+  .mates-scene + .mates-scene .mates-scene-text { margin-top: 3.5rem; padding-top: 3rem; }
+}
+
+.mates-purpose, .mates-craft { scroll-margin-top: 6rem; }
+.mates-purpose {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+  max-width: 69rem;
+  padding-top: clamp(3rem, 5vw, 5rem);
+}
+.mates-purpose section {
+  --stamp: var(--leaf);
+  color: var(--forest);
+  background: #e8f1e5;
+  padding: clamp(1.5rem, 3.2vw, 3rem);
+  border-radius: 2rem;
+}
+.mates-purpose section + section {
+  --stamp: #ad4326;
+  background: #fce9df;
+}
+.mates-purpose h2 {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--stamp);
+  font: 700 1.4rem/1.1 var(--font-heading);
+  letter-spacing: -.03em;
+}
+.mates-purpose h2 svg {
+  width: 2.8rem;
+  height: 2.8rem;
+  padding: .6rem;
+  background: var(--stamp);
+  border-radius: 50%;
+  color: white;
+}
+.mates-statement {
+  margin: 1.3rem 0 1rem;
+  font: 700 clamp(1.9rem, 3vw, 2.65rem)/1.07 var(--font-heading);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.mates-purpose p:last-child {
+  line-height: 1.65;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+.mates-craft, .mates-faq { padding-block: clamp(3rem, 6vw, 6.25rem); }
+.mates-craft h3 {
+  margin-top: 1.5rem;
+  font: 700 clamp(1.25rem, 1.7vw, 1.5rem)/1.2 var(--font-heading);
+  letter-spacing: -.025em;
+  color: var(--leaf);
+}
+.mates .mates-craft h3 + p { margin-top: .4rem; line-height: 1.55; }
+.mates-craft, .mates-faq { color: var(--ink); }
+.mates-craft h2, .mates-faq h2 { color: var(--forest); }
+.mates-split {
+  display: grid;
+  max-width: 69rem;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 9%;
+}
+.mates-knife-print {
+  position: relative;
+  width: min(100%, 30rem);
+  justify-self: center;
+  padding: clamp(.55rem, 1vw, .9rem);
+  background: var(--photo-paper);
+  box-shadow: 0 2px 5px #14281e14, 0 14px 32px #14281e20;
+  transform: rotate(2deg);
+}
+.mates-knife-print img { display: block; width: 100%; height: auto; }
+.mates-knife-print .knife-milestone { bottom: -3%; transform: rotate(-5deg); }
+.mates-quotes {
+  background: var(--leaf);
+  color: white;
+  text-align: center;
+  scroll-margin-top: 6rem;
+  padding-block: clamp(2.5rem, 4vw, 4rem);
+}
+.mates-quotes h2 {
+  font: italic 600 clamp(1.2rem, 2.2vw, 1.65rem)/1.25 var(--font-heading);
+}
+.mates-reviews {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1.75rem;
+  max-width: 67rem;
+  margin: 1.5rem auto;
+}
+.mates-reviews button {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 1px solid #fff9;
+  border-radius: 100%;
+  transition: background .2s, color .2s;
+}
+.mates-reviews button:hover { background: #fff; color: var(--forest); }
+.mates-strip {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.mates-strip::-webkit-scrollbar { display: none; }
+.mates-strip figure {
+  scroll-snap-align: center;
+  flex: 0 0 100%;
+  align-self: center;
+}
+.mates-strip blockquote {
+  font: 700 clamp(1.8rem, 3.65vw, 3.25rem)/1.12 var(--font-heading);
+  letter-spacing: -.037em;
+  text-wrap: balance;
+}
+.mates-strip figcaption { margin-top: 1.1rem; font-size: 1.05rem; font-weight: 550; }
+.mates-progress {
+  grid-column: 2;
+  display: flex;
+  justify-content: center;
+  gap: .4rem;
+  margin-top: 1.65rem;
+}
+.mates-progress i { width: .44rem; height: .44rem; border-radius: 1rem; background: #ffffff70; transition: width .2s; }
+.mates-progress i[data-current="true"] { width: 1.45rem; background: white; }
+.mates-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  background: #fff;
+  color: var(--ink);
+  padding: .6rem 1rem;
+  border-radius: 99px;
+  font-size: .88rem;
+  font-weight: 650;
+}
+.mates-faq { background: white; scroll-margin-top: 6.8rem; }
+.mates-faq .mates-split { align-items: start; grid-template-columns: 2fr 3fr; }
+.mates-faq details { border-bottom: 1px solid var(--slijpmaat-border); }
+.mates-faq details:first-child { border-top: 1px solid var(--slijpmaat-border); }
+.mates-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.45rem;
+  list-style: none;
+  font: 650 clamp(1.08rem, 1.45vw, 1.32rem)/1.3 var(--font-heading);
+  letter-spacing: -.02em;
+}
+.mates-faq summary:hover { color: var(--leaf); }
+.mates-faq summary::-webkit-details-marker { display: none; }
+.mates-faq summary svg { color: var(--leaf); flex: none; transition: transform .25s; }
+.mates-faq [open] summary svg { transform: rotate(45deg); }
+.mates .mates-faq details p { margin: 0 0 1.3rem; font-size: 1rem; color: #435948; }
+.mates-faq details a { margin: -1rem 0 .75rem; }
+@media (max-width: 62rem) {
+  .mates-width { width: 91%; }
+  .mates-cover { min-height: 27rem; }
+  .mates-cover .mates-intro { padding-block: 3.25rem 7.5rem; }
+  .mates-actions { gap: 1rem; font-size: .94rem; }
+  .mates-button { padding-inline: 1.2rem; }
+}
+
+@media (width < 52rem) {
+  .mates-width { width: 88%; }
+  .mates-cover, .mates-purpose, .mates-split, .mates-faq .mates-split {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    max-width: 34rem;
+  }
+  .mates-cover { text-align: center; gap: 1rem; }
+  .mates-purpose { gap: 1.25rem; }
+  .mates .mates-craft h2 { font-size: min(9.7vw, 3rem); }
+  .mates-cover .mates-intro { padding: clamp(2.35rem, 7vw, 3.6rem) 0 0; }
+  .mates-intro { --intro-heading-size: min(11.4vw, 4.5rem); }
+  .mates-intro h1::after { left: 42%; width: 49%; }
+  .mates-intro p { margin: 1.55rem auto 0; font-size: clamp(1rem, 3.5vw, 1.16rem); }
+  .mates-actions { margin-top: 1.3rem; }
+  .mates-portrait { width: min(92%, 29rem); margin: 1.65rem 0 .4rem; }
+  .mates-city { bottom: .6rem; max-width: none; width: min(115%, 50rem); opacity: .42; }
+  .mates-autograph { bottom: 21%; width: 44%; left: 28%; }
+  .mates-print { width: min(76%, 18rem); padding: .65rem .65rem 0; }
+  .mates-print figcaption { padding-block: .8rem; }
+  .mates-reviews { max-width: 34rem; gap: 1.6rem .5rem; }
+  .mates-strip { grid-area: 1 / 1 / 2 / -1; }
+  .mates-reviews button { width: 2.9rem; height: 2.9rem; }
+  .mates-reviews button:last-of-type { grid-column: 3; }
+  .mates-progress { grid-row: 2; margin-top: 0; }
+  .mates-rating { font-size: .82rem; padding-inline: .85rem; gap: .4rem; }
+  .mates-faq .mates-link { margin-top: .5rem; }
+}
+@media (max-width: 24rem) {
+  .mates-actions { gap: .65rem; font-size: .86rem; }
+  .mates-button { padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mates-intro h1::after { animation: mates-draw .7s .2s both ease-out; }
+  .mates-autograph { animation: mates-stick .52s .38s both cubic-bezier(.15,.83,.37,1.3); }
+  .mates-rays i { animation: mates-pop .4s .35s both ease-out; }
+  .mates-rays i:nth-child(2) { animation-delay: .43s; }
+  .mates-rays i:nth-child(3) { animation-delay: .51s; }
+  .mates-portrait:hover .mates-autograph { rotate: 3deg; transition: rotate .25s ease; }
+  .mates-faq details[open] p { animation: mates-answer .25s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mates *, .mates *::before, .mates *::after { transition: none !important; animation: none !important; }
+}
+@keyframes mates-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes mates-stick { from { opacity: 0; scale: 1.25; rotate: -9deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+@keyframes mates-pop { from { opacity: 0; scale: .2; } to { opacity: 1; scale: 1; } }
+@keyframes mates-answer { from { opacity: 0; translate: 0 -.3rem; } to { opacity: 1; translate: 0 0; } }

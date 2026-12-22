@@ -1,0 +1,154 @@
+@import "./components/material-slider.css";
+
+.craft-intro {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: 6%;
+  padding-block: clamp(4rem, 6vw, 6.5rem) 2.5rem;
+}
+
+/* Keep the film controls upright within the tilted frame. */
+.craft-film {
+  position: relative;
+  width: 95%;
+  margin-inline: auto;
+  padding: clamp(.6rem, 1vw, 1rem);
+  background: var(--paper);
+  transform: rotate(2deg);
+  box-shadow: 0 3px 6px #14281e14, 0 14px 32px #14281e20;
+}
+.craft-film .mates-rays { top: -8%; left: -1%; width: 9%; }
+.craft-screen { position: relative; aspect-ratio: 1.18; overflow: hidden; }
+.craft-control {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end;
+  padding: 1rem;
+}
+.craft-control span {
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  transform: rotate(-2deg);
+}
+.craft-control:hover span { background: white; }
+.craft-control svg { width: 1.15rem; fill: currentColor; }
+.home .craft-control:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+
+.craft-gallery {
+  padding-block: clamp(4rem, 6vw, 6rem) clamp(2.5rem, 4vw, 4rem);
+  background: var(--neutral);
+}
+.craft-gallery .home-photo {
+  margin: 0;
+  padding: clamp(.6rem, .8vw, .85rem);
+  transform: rotate(-2deg);
+}
+.craft-gallery .home-photo:nth-child(even) { transform: rotate(2deg) translateY(.55rem); }
+.craft-gallery .home-photo::before { height: 1.65rem; top: -.87rem; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .craft-gallery .home-photo {
+    transition: translate .22s ease-out, scale .22s ease-out, box-shadow .22s ease-out;
+  }
+  .craft-gallery .home-photo:hover {
+    z-index: 1;
+    translate: 0 -.4rem;
+    scale: 1.045;
+    box-shadow: 0 5px 10px #14281e14, 0 22px 40px #14281e30;
+  }
+}
+.craft-gallery img { aspect-ratio: 4/3; object-fit: cover; }
+.craft-gallery figcaption {
+  padding: 1rem .25rem .5rem;
+  font: italic 700 clamp(1.05rem, 1.45vw, 1.32rem)/1.2 var(--font-heading);
+  color: var(--forest);
+  letter-spacing: -.025em;
+  text-align: center;
+  text-wrap: balance;
+}
+.craft-gallery figcaption span {
+  display: block;
+  margin-bottom: .35rem;
+  font: 700 .76rem/1.3 var(--font-body);
+  color: var(--rust);
+  letter-spacing: .1em;
+}
+.craft-steps li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.2rem;
+  position: relative;
+}
+.craft-steps li:not(:last-child) { padding-bottom: 1.65rem; }
+.craft-steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset: 2.75rem auto 0 1.35rem;
+  border-left: 2px dashed #e8c3b9;
+}
+.craft-steps li > span {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--peach);
+  color: var(--rust);
+  font: 700 1.4rem/1 var(--font-heading);
+}
+.craft :is(.craft-process, .craft-types) h3 {
+  font: 700 clamp(1.28rem, 1.8vw, 1.65rem)/1.15 var(--font-heading);
+  letter-spacing: -.035em;
+  color: var(--forest);
+}
+.craft .craft-types { background: var(--forest); padding-bottom: 2rem; }
+.craft .craft-types h2, .craft .craft-repair h3 { color: white; }
+.craft #merken { background: white; padding-bottom: 0; }
+.craft #merken-titel { color: var(--leaf); }
+.craft .craft-repair a:focus-visible { outline-color: white; }
+.craft #merken .logo-cloud { background: white; }
+.craft #merken .logo-cloud-viewport { border: 0; }
+.craft #merken .logo-cloud-fade { --tw-gradient-from: #fff; }
+.craft .craft-knife {
+  margin: .55rem 0 0;
+  padding: clamp(.3rem, .55vw, .5rem);
+  transform: rotate(-2deg);
+  box-shadow: 0 5px 12px #14281e1a;
+}
+.craft-knife::before {
+  width: 48%;
+  left: 26%;
+  height: clamp(.9rem, 1.5vw, 1.4rem);
+  top: clamp(-.7rem, -.75vw, -.45rem);
+}
+.craft-knife img { height: auto; }
+.craft-types article:nth-child(even) .craft-knife { transform: rotate(2deg); }
+.craft-types article:nth-child(even) .craft-knife::before { left: 20%; transform: rotate(5deg); }
+.craft-angle {
+  margin-top: .65rem;
+  display: inline-block;
+  background: var(--mint);
+  color: var(--forest);
+  padding: .35rem .7rem;
+  border-radius: 1rem;
+  font: 700 .86rem/1.4 var(--font-body);
+}
+.craft .home-faq .home-description { margin: 1.4rem 0 0; }
+@media (width < 64rem) {
+  .craft-intro { grid-template-columns: 1fr; gap: 3rem; padding-block: 3rem 1rem; }
+  .craft-film { max-width: 32rem; }
+  .craft-gallery .home-width { max-width: 42rem; }
+  .craft-process .home-width, .craft-types .home-width { max-width: 38rem; }
+}
+@media (width < 40rem) {
+  .craft-intro { padding-top: 2.2rem; }
+  .craft-gallery .home-width { max-width: 22rem; width: 82%; }
+  .craft-gallery .home-photo:nth-child(even) { transform: rotate(2deg); }
+  .craft-steps li { gap: .8rem; }
+}

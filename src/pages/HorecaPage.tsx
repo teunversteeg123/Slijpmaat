@@ -9,6 +9,7 @@ import { TrustBar } from '../components/TrustBar';
 import { HorecaContactWidget } from '../components/HorecaContactWidget';
 import { createWhatsAppUrl } from '../utils/contact';
 import { isLocalHorecaSlug, localHorecaLocations, localHorecaPath } from '../data/local-horeca';
+import { UIcon } from '../components/ui/UIcon';
 import {
   ArrowRight,
   Clock3,
@@ -17,7 +18,6 @@ import {
   Phone,
   ShieldCheck,
   FileText,
-  Plus,
 } from 'lucide-react';
 
 export const HorecaPage: React.FC = () => {
@@ -152,154 +152,125 @@ export const HorecaPage: React.FC = () => {
   ];
 
   return (
-    <div className="overflow-hidden bg-[#FAFAF8]">
-      {/* 1. HERO SECTION (Zelfde lay-out als Particulieren: tekst links, videocontainer rechts) */}
-      <section className="site-hero site-hero-inset relative overflow-hidden bg-[#FAFAF8] pb-4 pt-2 sm:pb-8 sm:pt-4 lg:min-h-[580px] lg:pb-12">
-        {/* Crisp organic SVG blob in top-right background (geen wazige gloed) */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 520 520"
-          className="pointer-events-none absolute -right-20 top-4 hidden h-[520px] w-[520px] text-[#E8EFE8] opacity-75 lg:block"
-        >
-          <path
-            fill="currentColor"
-            d="M416 72c58 48 88 135 78 213-11 78-62 147-132 181-69 34-157 34-221-4-64-39-104-116-100-193 4-76 53-151 120-194 67-42 197-51 255-3Z"
-          />
-        </svg>
+    <div className="horeca-page overflow-hidden bg-[#FAFAF8]">
+      <div className="home craft pricing">
+        <section className="home-hero">
+          <div className="home-width craft-intro">
+            <div className="mates-intro">
+              <h1>{t('Koksmessen laten slijpen voor horeca', 'Knife sharpening for restaurants')}</h1>
+              <p>
+                {t(
+                  'Wij slijpen jullie messen met de hand op Japanse slijpstenen. Horecaklanten uit heel Nederland kunnen hun messen op afspraak in Utrecht brengen en ophalen. Binnen Utrecht is ook lokale haal- en brengservice mogelijk.',
+                  'We sharpen your kitchen knives by hand on Japanese whetstones. Restaurants across the Netherlands can drop off and collect knives in Utrecht by appointment. We can also arrange collection and return delivery within Utrecht.',
+                )}
+              </p>
+              <div className="mates-actions">
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('zakelijk-formulier')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                  className="mates-button group"
+                >
+                  <span>{t('Vraag een horecaofferte aan', 'Request a restaurant quote')}</span>
+                  <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
 
-        <div className="site-hero-grid relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 py-6 sm:py-10 lg:min-h-[540px] lg:grid-cols-2 lg:gap-14 lg:py-8 xl:gap-20">
-          {/* Left: Copy & CTAs */}
-          <div className="site-hero-copy order-1 px-4 sm:px-6 lg:order-1 lg:max-w-2xl lg:px-0">
-            <h1 className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-5xl xl:text-6xl">
-              {t('Koksmessen laten slijpen voor horeca', 'Knife sharpening for restaurants')}
-            </h1>
-            <p className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
-              {t(
-                'Wij slijpen jullie messen met de hand op Japanse slijpstenen. Horecaklanten uit heel Nederland kunnen hun messen op afspraak in Utrecht brengen en ophalen. Binnen Utrecht is ook lokale haal- en brengservice mogelijk.',
-                'We sharpen your kitchen knives by hand on Japanese whetstones. Restaurants across the Netherlands can drop off and collect knives in Utrecht by appointment. We can also arrange collection and return delivery within Utrecht.',
-              )}
-            </p>
-
-            <div className="site-hero-actions mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <button
-                type="button"
-                onClick={() => document.getElementById('zakelijk-formulier')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                className="group inline-flex min-h-13 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#E87B5B] px-7 py-3.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-[#C95E3E] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#3B7F4B] active:scale-[0.98] sm:text-base cursor-pointer"
-              >
-                <span>{t('Vraag een horecaofferte aan', 'Request a restaurant quote')}</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-              </button>
-
+            <div className="craft-film">
+              <div className="mates-rays" aria-hidden="true"><i /><i /><i /></div>
+              <div className="craft-screen">
+                <HeroVideo
+                  className="price-film"
+                  src="/assets/web/tomaat-website-video-960.mp4"
+                  mobileSrc="/assets/web/tomaat-website-video-640.mp4"
+                  ariaLabel={t('Een scherp keukenmes snijdt soepel door een tomaat', 'A sharp kitchen knife slices smoothly through a tomato')}
+                />
+              </div>
             </div>
           </div>
+        </section>
 
-          {/* Right: Tomatenvideo in dezelfde begrensde kaartopmaak als Over ons */}
-          <div className="site-hero-media site-hero-media-video relative order-2 mx-auto w-full max-w-xl px-4 sm:px-6 lg:order-2 lg:px-0">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-5 -left-5 sm:-bottom-7 sm:-left-7 h-40 w-40 sm:h-52 sm:w-52 rounded-[42%_58%_62%_38%/55%_42%_58%_45%] bg-[#A9C89E] opacity-90 z-0 transition-transform duration-500 hover:scale-105"
-            />
-            <div className="site-hero-video-frame mobile-media-frame relative z-10 aspect-[4/3] w-full overflow-hidden rounded-[2.5rem] border border-[#d9e1d7] bg-[#203728] shadow-lg lg:aspect-square">
-              <HeroVideo
-                src="/assets/tomaat-website-video.mp4"
-                ariaLabel={t("Een scherp keukenmes snijdt soepel door een tomaat", 'A sharp kitchen knife slices smoothly through a tomato')}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <TrustBar
-        items={[
-          { icon: <Clock3 className="h-5 w-5 shrink-0 text-[#3B7F4B]" aria-hidden="true" />, text: t('Afgestemd op jullie planning', 'Scheduled around your kitchen') },
-          { icon: <FileText className="h-5 w-5 shrink-0 text-[#3B7F4B]" aria-hidden="true" />, text: t('Duidelijke prijsafspraken', 'Clear, agreed prices') },
-        ]}
-      />
-
-      <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#E8EFE8" toColor="#F7F4EC" variant="scalloped" />
-
-      {/* 3. VOORAF: KORTE BEZOEKERSFLOW (Warm cream #F7F4EC) - Compact & horizontaal */}
-      <section className="relative overflow-hidden bg-[#F7F4EC] px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-20 top-1/4 h-72 w-72 rounded-[55%_45%_60%_40%/50%_55%_45%_50%] bg-[#E8EFE8]/70"
+        <TrustBar
+          className="home-trust"
+          items={[
+            {
+              icon: <Clock3 aria-hidden="true" />,
+              text: <>{t('Afgestemd op', 'Scheduled around')} <strong>{t('jullie planning', 'your kitchen')}</strong></>,
+            },
+            {
+              icon: <UIcon name="knife-kitchen" />,
+              text: <>{t('Krijg', 'Borrow knives')} <strong>{t('gratis leenmessen', 'free of charge')}</strong></>,
+            },
+          ]}
         />
 
-        <div className="relative mx-auto max-w-7xl">
-          {/* Header */}
-          <div className="mb-8 max-w-2xl sm:mb-10">
-            <h2 className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">{t('Zo werkt onze slijpservice voor horeca', 'How sharpening for restaurants works')}</h2>
-          </div>
+        <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#E8EFE8" toColor="#F7F4EC" variant="scalloped" />
 
-          {/* 3 Korte Stappen */}
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
-            {stepsBefore.map((item) => (
-              <div
-                key={item.num}
-                className="group relative flex items-start gap-3.5 rounded-2xl border border-[#d9e1d7] bg-white p-4 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#3B7F4B]/50 hover:shadow-md sm:p-5"
-              >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F9E4DE] font-heading text-xs font-bold text-[#C95E3E]">
-                  {item.num}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-heading text-base font-bold text-[#3B7F4B] sm:text-lg">{item.title}</h3>
-                  <p className="mt-1 text-xs leading-5 text-[#657068] sm:text-sm sm:leading-6">{item.text}</p>
+        <section className="home-benefits home-block">
+          <div className="home-width">
+            <h2>{t('Zo werkt onze slijpservice voor horeca', 'How sharpening for restaurants works')}</h2>
+            <div className="mt-7 grid gap-4 md:grid-cols-3 lg:mt-10 lg:gap-6">
+              {stepsBefore.map((item) => (
+                <div key={item.num} className="price-step">
+                  <span className="home-number">{item.num}</span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <OrganicSectionDivider fromColor="#F7F4EC" middleColor="#F9E4DE" toColor="#FAFAF8" variant="rolling" mirror />
+        <OrganicSectionDivider fromColor="#F7F4EC" middleColor="#F9E4DE" toColor="#FFFFFF" variant="rolling" mirror />
 
-      {/* 4. HET BESTELFORMULIER (ZAKELIJK FORMULIER) */}
-      {/* 5. RESULTATEN SLIDER (Volledige breedte over de pagina) */}
-      <section aria-labelledby={language === 'nl' ? 'horeca-slijpresultaten' : undefined} className="relative w-full overflow-hidden bg-[#FAFAF8] pb-8 pt-4 sm:pb-14 sm:pt-6">
-        {language === 'nl' && <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 id="horeca-slijpresultaten" className="font-heading text-2xl font-bold text-[#3B7F4B] sm:text-3xl">
-            Koksmessen na een slijpbeurt
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#657068] sm:text-base">
-            Bekijk het resultaat van handmatig messenslijpen. Van westerse koksmessen tot Japanse santoku’s, ook voor restaurants en andere horecakeukens.
-          </p>
-        </div>}
-        <ResultatenSlider />
-      </section>
+        <section aria-labelledby={language === 'nl' ? 'horeca-slijpresultaten' : undefined} className="home-block horeca-results">
+          {language === 'nl' && (
+            <div className="home-width mb-7">
+              <h2 id="horeca-slijpresultaten">Koksmessen na een slijpbeurt</h2>
+              <p className="home-description max-w-3xl">
+                Bekijk het resultaat van handmatig messenslijpen. Van westerse koksmessen tot Japanse santoku’s, ook voor restaurants en andere horecakeukens.
+              </p>
+            </div>
+          )}
+          <ResultatenSlider />
+        </section>
 
-      <section aria-labelledby="horeca-buiten-utrecht" className="px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
-        <div className="mx-auto grid max-w-6xl gap-6 rounded-[2rem] border border-[#d9e1d7] bg-[#E8EFE8] p-5 sm:gap-8 sm:p-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start lg:gap-12 lg:p-10">
-          <div className="min-w-0">
-            <h2 id="horeca-buiten-utrecht" className="scroll-mt-28 font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">
-              {t('Horeca buiten Utrecht? Breng je koksmessen op afspraak', 'Outside Utrecht? Drop off your knives by appointment')}
-            </h2>
-            <p className="mt-4 max-w-md text-sm leading-6 text-[#657068] sm:text-base sm:leading-7">
-              {t(
-                'Ook voor restaurants uit Amsterdam en de rest van Nederland slijpen we koksmessen met de hand. Je brengt en haalt je messen op afspraak in Utrecht.',
-                'We sharpen chef’s knives by hand for restaurants in Amsterdam and across the Netherlands. Drop off and collect your knives in Utrecht at an agreed time.',
-              )}
-            </p>
-            <a href="#zakelijk-formulier" className="group mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#244A30] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#203728] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#244A30]">
-              {t('Naar het horecaformulier', 'Go to the restaurant enquiry form')}
-              <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-            </a>
+        <section aria-labelledby="horeca-buiten-utrecht" className="home-block craft-process horeca-appointment">
+          <div className="home-width grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+            <div>
+              <h2 id="horeca-buiten-utrecht" className="scroll-mt-28">
+                <span className="block">{t('Horeca buiten Utrecht?', 'Outside Utrecht?')}</span>{' '}
+                {t('Breng je koksmessen op afspraak', 'Drop off your knives by appointment')}
+              </h2>
+              <p className="mt-5 max-w-lg leading-relaxed">
+                {t(
+                  'Ook voor restaurants uit Amsterdam en de rest van Nederland slijpen we koksmessen met de hand. Je brengt en haalt je messen op afspraak in Utrecht.',
+                  'We sharpen chef’s knives by hand for restaurants in Amsterdam and across the Netherlands. Drop off and collect your knives in Utrecht at an agreed time.',
+                )}
+              </p>
+              <a href="#zakelijk-formulier" className="home-button group mt-6">
+                {t('Naar het horecaformulier', 'Go to the restaurant enquiry form')}
+                <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </a>
+            </div>
+            <ol role="list" className="craft-steps">
+              {appointmentSteps.map((step, index) => (
+                <li key={step.title}>
+                  <span aria-hidden="true">{index + 1}</span>
+                  <div className="pt-0.5">
+                    <h3>{step.title}</h3>
+                    <p className="mt-2 leading-relaxed text-[#657068]">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol role="list" className="divide-y divide-[#d9e1d7] rounded-2xl border border-[#d9e1d7] bg-white px-4 sm:px-5">
-            {appointmentSteps.map((step, index) => (
-              <li key={step.title} className="flex items-start gap-3 py-4">
-                <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F9E4DE] font-heading text-xs font-bold text-[#C95E3E]">
-                  {index + 1}
-                </span>
-                <div className="min-w-0">
-                  <h3 className="font-heading text-base font-bold text-[#3B7F4B]">{step.title}</h3>
-                  <p className="mt-1 text-sm leading-6 text-[#657068]">{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+        </section>
+      </div>
 
+      {/* Keep the V1 quote form and its widget behaviour outside the redesign. */}
       <section ref={quoteSectionRef} className="peer px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <div className="mb-8 text-left sm:mb-12">
@@ -311,156 +282,121 @@ export const HorecaPage: React.FC = () => {
           </div>
 
           {/* Duidelijke zakelijke prijslijst op bijbehorende stijlvolle wijze onder het formulier */}
-          <HorecaPrijslijst />
+          <HorecaPrijslijst illustrated />
         </div>
       </section>
 
-      <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#A9C89E" toColor="#3B7F4B" variant="calm" />
+      <div className="home craft pricing">
+        <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#A9C89E" toColor="#244A30" variant="calm" />
 
-      {/* 6. WAT GEBEURT ER NA JE AANVRAAG? (Green section with wave dividers) - Compact & horizontaal */}
-      <section className="relative overflow-hidden bg-[#3B7F4B] px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
-        <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="mb-8 max-w-2xl sm:mb-10">
-            <h2 className="font-heading text-3xl font-bold text-white sm:text-4xl">{t('Wat gebeurt er na je aanvraag?', 'What happens after you enquire?')}</h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 md:gap-5">
-            {postOrderSteps.map((step) => {
-              const Icon = step.icon;
-              return (
-                <div
-                  key={step.step}
-                  className="group relative flex items-start gap-3.5 rounded-2xl bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg sm:p-5"
-                >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F9E4DE] font-heading text-xs font-bold text-[#C95E3E]">
-                    {step.step}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-heading text-base font-bold text-[#3B7F4B]">
-                        {step.title}
-                      </h3>
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#E8EFE8] text-[#3B7F4B]">
-                        <Icon strokeWidth={1.75} className="h-4 w-4" />
-                      </span>
-                    </div>
-
-                    <p className="mt-1 text-xs leading-5 text-[#657068] sm:text-sm sm:leading-6">
-                      {step.desc}
-                    </p>
+        <section className="home-steps home-block">
+          <div className="home-width">
+            <h2>{t('Wat gebeurt er na je aanvraag?', 'What happens after you enquire?')}</h2>
+            <ol className="mt-7 grid gap-4 sm:grid-cols-2 lg:mt-10 xl:grid-cols-4">
+              {postOrderSteps.map(({ step, title, desc, icon: Icon }) => (
+                <li key={step}>
+                  <div className="flex items-center justify-between">
+                    <span className="home-number">{step}</span>
+                    <Icon strokeWidth={1.75} className="size-6 text-[#3B7F4B]" aria-hidden="true" />
                   </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <OrganicSectionDivider fromColor="#3B7F4B" middleColor="#E8EFE8" toColor="#FFFFFF" variant="scalloped" mirror />
-
-      {/* 7. VEELGESTELDE VRAGEN VOOR HORECAKLANTEN (Exacte Particulieren-stijl met plusje) */}
-      <section id="faq" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} className="relative scroll-mt-24 overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-20 top-1/3 h-64 w-64 rounded-full bg-[#F4F7F4] opacity-80"
-        />
-
-        <div className="relative z-10 mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
-          <div className="max-w-md">
-            <h2 className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">{t('Veelgestelde vragen over messen slijpen voor horeca', 'FAQs about knife sharpening for restaurants')}</h2>
-            <p className="mt-4 text-base leading-7 text-[#657068]">
-              {t(
-                'Hier vind je direct antwoord op de meest gestelde vragen van chefs en ondernemers over planning, Japanse slijpstenen, prijzen en betaling.',
-                'Answers to common questions from chefs and restaurant owners about scheduling, Japanese whetstones, prices and payment.',
-              )}
-            </p>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#3B7F4B] transition-colors hover:text-[#315F3B]"
-            >
-              <span>{t('Bespreek direct via WhatsApp met Teun of Mike', 'Talk to Teun or Mike on WhatsApp')}</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="space-y-3">
-            {faqs.map((faq) => (
-              <details
-                key={faq.question}
-                className="group rounded-2xl border border-[#d9e1d7]/60 bg-[#FAFAF8] p-5 shadow-xs transition-all duration-200 hover:border-[#3B7F4B]/40 hover:bg-white open:border-[#3B7F4B]/50 open:bg-white open:shadow-md"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-heading text-base font-bold text-[#3B7F4B] marker:hidden sm:text-lg">
-                  <span>{faq.question}</span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E8EFE8] text-[#3B7F4B] transition-transform duration-200 group-open:rotate-45">
-                    <Plus className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </summary>
-                <p className="mt-3 max-w-2xl text-sm leading-7 text-[#657068]">{faq.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="bg-white px-4 pb-12 sm:px-6 lg:px-8">
-        <details className="mx-auto max-w-7xl rounded-2xl border border-[#d9e1d7] bg-[#FAFAF8] p-5">
-          <summary className="cursor-pointer rounded-sm font-heading font-bold text-[#3B7F4B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B7F4B]">
-            {t('Horecaslijpservice per plaats', 'Restaurant knife sharpening by town')}
-          </summary>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-            {Object.keys(localHorecaLocations).filter(isLocalHorecaSlug)
-              .sort((a, b) => localHorecaLocations[a].place.localeCompare(localHorecaLocations[b].place, language))
-              .map((slug) => (
-                <li key={slug}>
-                  <a href={localHorecaPath(slug, language)} className="inline-flex min-h-11 items-center rounded-sm font-semibold text-[#244A30] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B7F4B]">
-                    {localHorecaLocations[slug].place}
-                  </a>
+                  <h3>{title}</h3>
+                  <p>{desc}</p>
                 </li>
               ))}
-          </ul>
-        </details>
-      </div>
-
-      <OrganicSectionDivider fromColor="#FFFFFF" middleColor="#F9E4DE" toColor="#E87B5B" variant="rolling" />
-
-      {/* 8. BOTTOM CONTACT BANNER with top and bottom wave dividers */}
-      <section id="horeca-contact" className="relative scroll-mt-20 overflow-hidden bg-[#E87B5B] px-4 pb-24 pt-20 text-white sm:px-6 sm:pb-32 sm:pt-28 lg:px-8">
-        <div className="relative z-10 mx-auto max-w-7xl">
-          <h2 className="max-w-5xl font-heading text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
-            {t('Direct afstemmen met je Maat', 'Talk directly to the people sharpening your knives')}
-          </h2>
-          <p className="mt-6 max-w-4xl text-lg leading-relaxed text-white/95 sm:text-xl">
-            {t(
-              'Geen tussenpersonen of wachttijden. Bel of app direct met Teun of Mike over jullie keukenschema.',
-              'Call or message Teun or Mike directly to discuss your kitchen’s schedule.',
-            )}
-          </p>
-
-          <div className="mt-10 grid max-w-4xl gap-4 sm:grid-cols-2">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex min-h-[72px] items-center justify-between gap-4 rounded-full bg-white px-7 py-4 font-heading text-lg font-bold text-[#3B7F4B] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFF7F3] hover:shadow-lg sm:px-10 sm:text-xl"
-            >
-              <span>{t('Stuur je Maat een appje', 'Message us on WhatsApp')}</span>
-              <MessageCircle className="h-8 w-8 shrink-0 text-[#3B7F4B] transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
-            </a>
-            <a
-              href="tel:+31682074967"
-              className="group inline-flex min-h-[72px] items-center justify-between gap-4 rounded-full bg-white px-7 py-4 font-heading text-lg font-bold text-[#3B7F4B] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFF7F3] hover:shadow-lg sm:px-10 sm:text-xl"
-            >
-              <span>{t('Bel je Maat', 'Call us')}</span>
-              <Phone className="h-8 w-8 shrink-0 text-[#3B7F4B] transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
-            </a>
+            </ol>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <OrganicSectionDivider fromColor="#E87B5B" middleColor="#F9E4DE" toColor="#FFFFFF" variant="calm" mirror />
-      <HorecaContactWidget whatsappUrl={whatsappUrl} protectedSectionRef={quoteSectionRef} />
+        <OrganicSectionDivider fromColor="#244A30" middleColor="#A9C89E" toColor="#FFFFFF" variant="scalloped" mirror />
+
+        <section id="faq" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} className="home-faq home-block scroll-mt-24">
+          <div className="home-width grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <div>
+              <h2>{t('Veelgestelde vragen over messen slijpen voor horeca', 'FAQs about knife sharpening for restaurants')}</h2>
+              <p className="home-description">
+                {t(
+                  'Hier vind je direct antwoord op de meest gestelde vragen van chefs en ondernemers over planning, Japanse slijpstenen, prijzen en betaling.',
+                  'Answers to common questions from chefs and restaurant owners about scheduling, Japanese whetstones, prices and payment.',
+                )}
+              </p>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="home-link">
+                <span>{t('Bespreek direct via WhatsApp met Teun of Mike', 'Talk to Teun or Mike on WhatsApp')}</span>
+                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
+            <div>
+              {faqs.map((faq) => (
+                <details key={faq.question}>
+                  <summary>
+                    <span>{faq.question}</span>
+                    <UIcon name="plus" />
+                  </summary>
+                  <p>{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+
+          <div className="home-width mt-10">
+            <details>
+              <summary>
+                <span>{t('Horecaslijpservice per plaats', 'Restaurant knife sharpening by town')}</span>
+                <UIcon name="plus" />
+              </summary>
+              <ul className="grid gap-x-4 pb-5 sm:grid-cols-2 lg:grid-cols-4">
+                {Object.keys(localHorecaLocations).filter(isLocalHorecaSlug)
+                  .sort((a, b) => localHorecaLocations[a].place.localeCompare(localHorecaLocations[b].place, language))
+                  .map((slug) => (
+                    <li key={slug}>
+                      <a href={localHorecaPath(slug, language)} className="inline-flex min-h-11 items-center font-semibold text-[#244A30] underline-offset-4 hover:underline">
+                        {localHorecaLocations[slug].place}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </details>
+          </div>
+        </section>
+
+        <OrganicSectionDivider fromColor="#FFFFFF" middleColor="#F9E4DE" toColor="#E87B5B" variant="rolling" />
+
+        {/* 8. BOTTOM CONTACT BANNER with top and bottom wave dividers */}
+        <section id="horeca-contact" className="relative scroll-mt-20 overflow-hidden bg-[#E87B5B] px-4 pb-24 pt-20 text-white sm:px-6 sm:pb-32 sm:pt-28 lg:px-8">
+          <div className="relative z-10 mx-auto max-w-7xl">
+            <h2 className="max-w-5xl font-heading text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
+              {t('Direct afstemmen met je Maat', 'Talk directly to the people sharpening your knives')}
+            </h2>
+            <p className="mt-6 max-w-4xl text-lg leading-relaxed text-white/95 sm:text-xl">
+              {t(
+                'Geen tussenpersonen of wachttijden. Bel of app direct met Teun of Mike over jullie keukenschema.',
+                'Call or message Teun or Mike directly to discuss your kitchen’s schedule.',
+              )}
+            </p>
+
+            <div className="mt-10 grid max-w-4xl gap-4 sm:grid-cols-2">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-[72px] items-center justify-between gap-4 rounded-full bg-white px-7 py-4 font-heading text-lg font-bold text-[#3B7F4B] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFF7F3] hover:shadow-lg sm:px-10 sm:text-xl"
+              >
+                <span>{t('Stuur je Maat een appje', 'Message us on WhatsApp')}</span>
+                <MessageCircle className="h-8 w-8 shrink-0 text-[#3B7F4B] transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
+              </a>
+              <a
+                href="tel:+31682074967"
+                className="group inline-flex min-h-[72px] items-center justify-between gap-4 rounded-full bg-white px-7 py-4 font-heading text-lg font-bold text-[#3B7F4B] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFF7F3] hover:shadow-lg sm:px-10 sm:text-xl"
+              >
+                <span>{t('Bel je Maat', 'Call us')}</span>
+                <Phone className="h-8 w-8 shrink-0 text-[#3B7F4B] transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <OrganicSectionDivider fromColor="#E87B5B" middleColor="#F9E4DE" toColor="#FFFFFF" variant="calm" mirror />
+      </div>
+      <HorecaContactWidget protectedSectionRef={quoteSectionRef} />
     </div>
   );
 };

@@ -3,7 +3,6 @@ import type { Language } from '../types';
 type LocationCopy = {
   title: string;
   description: string;
-  heading: string;
   intro: string;
   visitDetails: string;
   photo: { src: string; alt: string };
@@ -20,7 +19,6 @@ function createEnglishCopy(place: string, copy: Pick<LocationCopy, 'intro' | 'vi
   return {
     title: `Knife sharpening for restaurants in ${keywordPlace} | Slijpmaat`,
     description: `Hand sharpening for professional kitchen knives from ${place}. Request a quote and drop off and collect your knives by appointment in Utrecht.`,
-    heading: `Knife sharpening for professional kitchens in ${place}`,
     ...copy,
     photo: { ...horecaSocialPhoto, alt: 'Sharpened Global chef’s knife on a wooden chopping board' },
   };
@@ -37,7 +35,6 @@ function createLocalHorecaContent({ place, audience, planning, english, keywordP
     place,
     title: `Messen slijpen voor horeca in ${keywordPlace} | Slijpmaat`,
     description: `Koksmessen laten slijpen voor je zaak in ${place}? Vraag een horecaofferte aan en breng en haal je messen op afspraak in Utrecht.`,
-    heading: `Horecamessen laten slijpen vanuit ${place}`,
     intro: `Laat de koksmessen van je ${audience} in ${place} met de hand slijpen. Je biedt meerdere messen samen aan en brengt en haalt de set op afspraak in Utrecht.`,
     visitDetails: planning,
     photo: horecaSocialPhoto,
@@ -54,7 +51,6 @@ const locations = {
     place: 'Woerden',
     title: 'Messen slijpen voor horeca in Woerden | Slijpmaat',
     description: 'Koksmessen laten slijpen voor je horecazaak in Woerden? Vraag een offerte aan en breng en haal je messen op afspraak in Utrecht.',
-    heading: 'Horecamessen laten slijpen vanuit Woerden',
     intro: 'Laat de koksmessen van je restaurant, hotel of cateringkeuken in Woerden in één keer met de hand slijpen. Je brengt en haalt de messen op afspraak in Utrecht, op momenten die passen bij jullie keuken.',
     visitDetails: 'Geef bij je aanvraag aan wanneer je de messen weer nodig hebt voor de volgende service.',
     photo: horecaSocialPhoto,
@@ -67,7 +63,6 @@ const locations = {
     place: 'Hilversum',
     title: 'Messen slijpen voor horeca in Hilversum | Slijpmaat',
     description: 'Laat koksmessen voor je restaurant of brasserie in Hilversum met de hand slijpen. Breng je set op afspraak naar Utrecht en vraag vooraf een offerte aan.',
-    heading: 'Horecamessen laten slijpen vanuit Hilversum',
     intro: 'Meerdere koksmessen laten slijpen voor je restaurant of brasserie in Hilversum? Bied de messen van je keuken in één keer aan. Je brengt ze op afspraak naar Utrecht en haalt ze daar later weer op.',
     visitDetails: 'Geef bij je aanvraag aan of je de messen vóór de lunch of vóór het diner weer nodig hebt, zodat we daar rekening mee kunnen houden.',
     photo: horecaSocialPhoto,
@@ -80,7 +75,6 @@ const locations = {
     place: 'Zeist',
     title: 'Messen slijpen voor horeca in Zeist | Slijpmaat',
     description: 'Koksmessen laten slijpen voor je hotel of restaurant in Zeist? Vraag een horecaofferte aan en breng en haal je messen op afspraak in Utrecht.',
-    heading: 'Horecamessen laten slijpen vanuit Zeist',
     intro: 'Laat de koksmessen en officemessen van je restaurant of hotelkeuken in Zeist met de hand slijpen. Je biedt ze samen aan en spreekt vooraf af wanneer je ze in Utrecht brengt en weer ophaalt.',
     visitDetails: 'Laat bij je aanvraag weten wanneer de messen weer in de keuken moeten zijn, bijvoorbeeld vóór de volgende lunch- of dinerservice.',
     photo: horecaSocialPhoto,
@@ -93,7 +87,6 @@ const locations = {
     place: 'De Bilt',
     title: 'Messen slijpen voor horeca in De Bilt | Slijpmaat',
     description: 'Meerdere horecamessen laten slijpen vanuit De Bilt? Vraag een offerte voor je keuken aan en breng en haal de messen op afspraak in Utrecht.',
-    heading: 'Horecamessen laten slijpen vanuit De Bilt',
     intro: 'Heeft je restaurant of hotelkeuken in De Bilt meerdere keukenmessen die aan een slijpbeurt toe zijn? We slijpen ze met de hand. Je brengt de set op afspraak naar Utrecht en haalt hem op het afgesproken moment weer op.',
     visitDetails: 'Vermeld hoeveel messen je tegelijk wilt brengen en welke je het eerst weer nodig hebt.',
     photo: horecaSocialPhoto,
@@ -106,7 +99,6 @@ const locations = {
     place: 'Nieuwegein',
     title: 'Messen slijpen voor horeca in Nieuwegein | Slijpmaat',
     description: 'Messen laten slijpen voor je restaurant of evenementenkeuken in Nieuwegein? Vraag een offerte aan voor je set en breng die op afspraak naar Utrecht.',
-    heading: 'Horecamessen laten slijpen vanuit Nieuwegein',
     intro: 'Koksmessen laten slijpen voor je restaurant of evenementenkeuken in Nieuwegein? Geef aan om hoeveel messen het gaat en wanneer je ze weer nodig hebt. Je brengt en haalt de set op afspraak in Utrecht.',
     visitDetails: 'Heb je binnenkort een diner of evenement? Geef de uiterste ophaaldag door, zodat we vooraf kunnen afstemmen wat haalbaar is.',
     photo: horecaSocialPhoto,
@@ -119,7 +111,6 @@ const locations = {
     place: 'Amersfoort',
     title: 'Messen slijpen voor horeca in Amersfoort | Slijpmaat',
     description: 'Meerdere koksmessen laten slijpen voor je horecakeuken in Amersfoort? Vraag één offerte aan en breng en haal de messen op afspraak in Utrecht.',
-    heading: 'Horecamessen laten slijpen vanuit Amersfoort',
     intro: 'Laat de koksmessen van je restaurant of horecakeuken in Amersfoort in één opdracht met de hand slijpen. Je stemt de prijs en planning vooraf af en brengt en haalt de messen op afspraak in Utrecht.',
     visitDetails: 'Bied je messen van meerdere keukenstations aan? Geef het totale aantal en de gewenste ophaaldag door in één aanvraag.',
     photo: horecaSocialPhoto,

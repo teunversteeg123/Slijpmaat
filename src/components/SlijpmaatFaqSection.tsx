@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { UIcon } from './ui/UIcon';
+import { Plus } from 'lucide-react';
 import { FAQS } from '../data/siteData';
 import { EN_FAQS } from '../data/site-data-en';
 import { useTranslation } from '../context/language';
@@ -22,14 +22,14 @@ export const SlijpmaatFaqSection: React.FC<SlijpmaatFaqSectionProps> = ({
   };
 
   return (
-    <section className={`border-y border-[#d9e1d7] ${className}`} aria-label={t('Veelgestelde vragen', 'Frequently asked questions')}>
+    <section className={`faq-list ${className}`} aria-label={t('Veelgestelde vragen', 'Frequently asked questions')}>
       {faqs.map((faq, index) => {
         const isOpen = openIndices.includes(index);
         const hasList = Boolean(faq.items?.length);
         const advice = faq.a.split('\n\n').slice(1).join('\n\n');
 
         return (
-          <article key={faq.q} className="border-b border-[#d9e1d7] last:border-b-0">
+          <article key={faq.q} className="faq-item">
             <h2>
               <button
                 type="button"
@@ -37,32 +37,41 @@ export const SlijpmaatFaqSection: React.FC<SlijpmaatFaqSectionProps> = ({
                 aria-expanded={isOpen}
                 aria-controls={`faq-answer-${index}`}
                 id={`faq-question-${index}`}
-                className="group flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B7F4B] focus-visible:ring-offset-4 sm:py-7"
               >
-                <span className="font-heading text-lg font-bold leading-snug text-[#3B7F4B] sm:text-xl">{faq.q}</span>
-                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors ${isOpen ? 'bg-[#3B7F4B] text-white' : 'bg-[#E8EFE8] text-[#3B7F4B] group-hover:bg-[#DCE8DC]'}`}>
-                  <UIcon name="plus" className={`text-xs transition-transform duration-200 ${isOpen ? 'rotate-45' : ''}`} aria-hidden="true" />
-                </span>
+                <span>{faq.q}</span>
+                <Plus size={21} aria-hidden="true" />
               </button>
             </h2>
 
-              <div
-                id={`faq-answer-${index}`}
-                role="region"
-                aria-labelledby={`faq-question-${index}`}
-                hidden={!isOpen}
-                className="max-w-3xl pb-7 pr-12 text-sm leading-7 text-[#657068] sm:text-base"
-              >
-                {hasList ? (
-                  <div className="space-y-4">
-                    <p>{faq.a.split('\n•')[0]}</p>
-                    <ul className="grid gap-2 pl-5 sm:grid-cols-2">
-                      {faq.items?.map((item) => <li key={item} className="list-disc pl-1">{item}</li>)}
-                    </ul>
-                    {advice && <p>{advice}</p>}
-                  </div>
-                ) : <p>{faq.a}</p>}
-              </div>
+            <div
+              id={`faq-answer-${index}`}
+              role="region"
+              aria-labelledby={`faq-question-${index}`}
+              hidden={!isOpen}
+              className="faq-body"
+            >
+              {hasList ? (
+                <>
+                  <p>{faq.a.split('\n•')[0]}</p>
+                  <ul role="list">
+                    {faq.items?.map((item) => {
+                      const split = item.indexOf(': ');
+                      return (
+                        <li key={item}>
+                          {split < 0 ? item : (
+                            <>
+                              <strong>{item.slice(0, split + 1)}</strong>{' '}
+                              <span>{item.slice(split + 2)}</span>
+                            </>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  {advice && <p>{advice}</p>}
+                </>
+              ) : <p>{faq.a}</p>}
+            </div>
           </article>
         );
       })}

@@ -1,4 +1,31 @@
 @import "tailwindcss";
+@import "./over-ons.css";
+@import "./home.css";
+@import "./werkwijze.css";
+@import "./particulieren.css";
+@import "./horeca.css";
+@import "./servicegebied.css";
+@import "./blogs.css";
+@import "./faq.css";
+
+/* Tuck both ends of each wave beneath the sections at fractional zoom. */
+:is(.pricing, .faq-page) { isolation: isolate; }
+:is(.pricing, .faq-page) > section + div[aria-hidden="true"] {
+  z-index: -1;
+  margin-block: -2px;
+}
+.faq-page > .home-block, .pricing > .home-faq { background: white; }
+
+/* Hide the board edge on the left of the Japanese knife, including the enlarged view. */
+img[src$="/dun-japans-mes-houten-handvat.webp"] {
+  clip-path: inset(0 0 0 2%);
+  translate: -1% 0;
+}
+/* The portrait thumbnail occupies 71.4% of its square (object-fit: contain). */
+.pl-shot img[src$="/dun-japans-mes-houten-handvat-thumb.webp"] {
+  clip-path: inset(0 0 0 15.8%);
+  translate: -.72% 0;
+}
 
 /* Give the seasonal notice the corner while it is open. */
 body:has(.christmas-notice) .horeca-contact-widget { visibility: hidden; }
@@ -318,21 +345,21 @@ i[class*="fi-brands-"] {
   flex-shrink: 0;
 }
 
-/* Move exactly one measured group; extra copies keep wider screens filled. */
-@media (width < 40rem) and (prefers-reduced-motion: no-preference) {
-  .header-announcements > span {
+/* Show each announcement for six seconds on narrower screens. */
+@media (width < 64rem) and (prefers-reduced-motion: no-preference) {
+  .header-announcements > a {
     grid-area: 1 / 1;
-    animation: header-announcements-switch 12s steps(1, end) infinite;
+    animation: header-announcements-switch 18s steps(1, end) infinite;
   }
 
-  .header-announcements > span + span {
-    animation-delay: -6s;
-  }
+  .header-announcements > a:nth-child(2) { animation-delay: -12s; }
+  .header-announcements > a:nth-child(3) { animation-delay: -6s; }
+  .header-announcements:focus-within > a { animation-play-state: paused; }
 }
 
 @keyframes header-announcements-switch {
   0%, 100% { visibility: visible; }
-  50% { visibility: hidden; }
+  33.333333% { visibility: hidden; }
 }
 
 @keyframes slijpmaat-review-marquee {

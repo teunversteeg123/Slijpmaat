@@ -6,5 +6,6 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     assetsDir: 'build',
+    manifest: true,
   },
 });

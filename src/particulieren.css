@@ -1,0 +1,67 @@
+@media (width >= 64rem) {
+  .pricing .craft-intro { grid-template-columns: 1.28fr 1fr; gap: 4%; }
+}
+/* A real workshop photo stays visible when automatic playback is disabled. */
+.price-film { container-type: size; }
+.price-film::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100cqh;
+  height: 100cqw;
+  background: url('/assets/web/koksmes.webp') center / cover;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.pricing .craft-screen button { transform: rotate(-2deg); }
+.pricing .craft-screen button:focus-visible { outline-color: white; }
+.pricing .home-trust { padding-bottom: 1.75rem; }
+.pricing .home-steps { background: var(--forest); }
+.pricing .home-steps .home-number { font-size: 1.15rem; }
+.price-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: clamp(1.2rem, 2vw, 1.75rem);
+  border-radius: 1.75rem;
+  background: white;
+  box-shadow: 0 2px 6px #2037280a;
+}
+.price-step .home-number { flex: none; }
+.price-step h3 { margin-top: .35rem; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pricing :is(.price-step, .home-steps li) { transition: transform .2s, box-shadow .2s; }
+  .pricing :is(.price-step, .home-steps li):hover {
+    transform: translateY(-.3rem);
+    box-shadow: 0 10px 24px #14281e20;
+  }
+}
+
+.price-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(8rem, 14vw, 12rem);
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 5vw, 5rem);
+  background: var(--mint);
+  border-radius: 2rem;
+  padding: clamp(1.5rem, 3.6vw, 3.5rem);
+}
+.pricing .price-guide h2 { font-size: clamp(1.9rem, 3vw, 2.85rem); color: var(--forest); }
+.price-guide .home-link { color: var(--forest); }
+@media (48rem <= width < 64rem) {
+  .price-step { display: block; }
+  .price-step h3 { margin-top: 1rem; }
+}
+@media (width < 64rem) {
+  .price-guide { max-width: 42rem; }
+}
+@media (width < 40rem) {
+  .price-guide {
+    width: calc(100% - 1.75rem);
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    border-radius: 1.5rem;
+  }
+  .price-guide .craft-knife { width: 60%; max-width: 12rem; justify-self: center; }
+}

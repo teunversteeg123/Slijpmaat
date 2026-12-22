@@ -1,6 +1,7 @@
-import { ArrowRight, Plus } from 'lucide-react';
+import { ArrowDown, ArrowRight, Plus } from 'lucide-react';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { ResultatenSlider } from '../components/ResultatenSlider';
+import { KnifeMilestone } from '../components/knife-milestone';
 import { HorecaPrijslijst } from '../components/horeca-prijslijst';
 import { InstagramReels } from '../components/InstagramReels';
 import { UIcon, UIconBadge } from '../components/ui/UIcon';
@@ -10,9 +11,8 @@ import { useTranslation } from '../context/language';
 import { trackAnalyticsEvent } from '../utils/analytics';
 import { createWhatsAppUrl } from '../utils/contact';
 
-const buttonClass = 'group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#244A30] px-6 py-3 text-center font-heading font-bold text-white transition-colors hover:bg-[#203728] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#244A30]';
-const titleClass = 'font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl';
-const textLinkClass = 'inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#3B7F4B] hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#3B7F4B]';
+const buttonClass = 'mates-button text-center';
+const textLinkClass = 'home-link';
 const contactButtonClass = 'inline-flex min-h-[72px] items-center justify-between gap-4 rounded-full bg-white px-7 py-4 font-heading text-lg font-bold text-[#3B7F4B] shadow-md transition-colors hover:bg-[#FFF7F3] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#203728] sm:px-10 sm:text-xl';
 
 type Translate = ReturnType<typeof useTranslation>['t'];
@@ -35,7 +35,7 @@ const faqs = (place: string, t: Translate) => [
 
 export default function LocalHorecaPage({ slug }: { slug: LocalHorecaSlug }) {
   const { language, paths, t } = useTranslation();
-  const { place, heading, intro, visitDetails } = getLocalHorecaContent(slug, language);
+  const { place, intro, visitDetails } = getLocalHorecaContent(slug, language);
   const landingPath = localHorecaPath(slug, language);
   const teamPhoto = '/assets/team/teun-en-mike-met-kaartje';
   const routeHref = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(SLIJPMAAT_INFO.fullAddress)}`;
@@ -46,24 +46,26 @@ export default function LocalHorecaPage({ slug }: { slug: LocalHorecaSlug }) {
   });
 
   return (
-    <>
-      <section className="site-hero site-hero-inset relative overflow-hidden bg-[#FAFAF8] pb-4 pt-2 sm:pb-8 sm:pt-4 lg:min-h-[580px] lg:pb-12">
-        <div className="site-hero-grid relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 py-6 sm:py-10 lg:min-h-[540px] lg:grid-cols-2 lg:gap-14 lg:py-8 xl:gap-20">
-          <div className="site-hero-copy px-4 sm:px-6 lg:px-0">
-          <h1 className="max-w-3xl text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-6xl">{heading}</h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-[#465B4A] sm:mt-5 sm:text-lg sm:leading-8">{intro}</p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+    <div className="home horeca-page local-kitchen">
+      <section className="home-hero">
+        <div className="home-width craft-intro">
+          <div className="mates-intro">
+            <h1 className={place.length >= 16 ? 'long-place' : undefined}>
+              {t('Messen slijpen', 'Knife sharpening')}{' '}<br />in {place}
+            </h1>
+            <p>{intro}</p>
+            <div className="mates-actions">
             <a href={quoteHref} onClick={trackQuoteClick} className={buttonClass}>
               {t("Vraag een horecaofferte aan", "Request a sharpening quote")}
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
-            <a href="#horecamessen" className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#244A30] px-6 py-3 font-heading font-bold text-[#244A30] transition-colors hover:bg-[#E8EFE8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#244A30]">
-              {t("Lees meer", "Read more")}
+            <a href="#horecamessen" className="mates-app">
+              {t("Lees meer", "Read more")} <ArrowDown size={18} aria-hidden="true" />
             </a>
           </div>
           </div>
-          <div className="site-hero-media site-hero-media-wide relative mx-auto w-full max-w-xl px-4 sm:px-6 lg:px-0">
-            <div className="mobile-media-frame aspect-[4/3] w-full overflow-hidden rounded-[2.5rem] border border-[#d9e1d7] shadow-lg lg:aspect-square">
+          <div className="home-photo area-portrait">
+            <div className="mates-rays" aria-hidden="true"><i /><i /><i /></div>
             <img
               src={`${teamPhoto}-768.webp`}
               srcSet={`${teamPhoto}-768.webp 768w, ${teamPhoto}-1440.webp 1440w`}
@@ -72,22 +74,21 @@ export default function LocalHorecaPage({ slug }: { slug: LocalHorecaSlug }) {
               width={4288}
               height={2848}
               fetchPriority="high"
-              className="block h-full w-full object-cover"
+              className="block w-full"
             />
-            </div>
+            <img className="home-signature" src="/assets/over-ons/mike-en-teun-handtekening.png" width="640" height="160" alt="" />
           </div>
         </div>
       </section>
 
-      <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#E8EFE8" toColor="#F7F4EC" variant="calm" />
+      <OrganicSectionDivider fromColor="#FFFFFF" middleColor="#E8EFE8" toColor="#F7F4EC" variant="calm" />
 
-      <section id="horecamessen" className="relative scroll-mt-32 overflow-hidden bg-[#F7F4EC] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-16 h-72 w-72 rounded-full bg-[#E8EFE8]/70 blur-2xl" />
-        <div className="relative mx-auto max-w-7xl">
+      <section id="horecamessen" className="home-block scroll-mt-32 bg-[#F7F4EC]">
+        <div className="home-width">
           <div className="grid items-end gap-3 lg:grid-cols-[1fr_auto]">
             <div className="max-w-2xl">
-              <h2 className={titleClass}>{t("Goed slijpwerk voor je horecakeuken", "Knife sharpening for your kitchen")}</h2>
-              <p className="mt-4 leading-7 text-[#657068]">{visitDetails}</p>
+              <h2>{t("Goed slijpwerk voor je horecakeuken", "Knife sharpening for your kitchen")}</h2>
+              <p className="home-description">{visitDetails}</p>
             </div>
             <a href={paths.werkwijze} className={textLinkClass}>
               {t("Bekijk onze werkwijze", "See how we sharpen")} <ArrowRight className="size-4" aria-hidden="true" />
@@ -112,9 +113,9 @@ export default function LocalHorecaPage({ slug }: { slug: LocalHorecaSlug }) {
 
       <OrganicSectionDivider fromColor="#F7F4EC" middleColor="#F9E4DE" toColor="#FFFFFF" variant="scalloped" mirror />
 
-      <div id="horeca-prijzen" className="scroll-mt-24 bg-white px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
-        <div className="mx-auto flow-root max-w-7xl">
-          <HorecaPrijslijst heading="h2" />
+      <div id="horeca-prijzen" className="scroll-mt-24 bg-white pb-16 sm:pb-24">
+        <div className="home-width flow-root">
+          <HorecaPrijslijst heading="h2" illustrated />
           <a href={quoteHref} onClick={trackQuoteClick} className={`${buttonClass} mt-6 w-full sm:w-auto`}>
             {t("Vraag een horecaofferte aan", "Request a sharpening quote")} <ArrowRight className="size-4" aria-hidden="true" />
           </a>
@@ -123,16 +124,16 @@ export default function LocalHorecaPage({ slug }: { slug: LocalHorecaSlug }) {
 
       <OrganicSectionDivider fromColor="#FFFFFF" middleColor="#E8EFE8" toColor="#FAFAF8" variant="calm" />
 
-      <section className="overflow-hidden bg-[#FAFAF8] px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
-          <div className="relative isolate max-sm:-mx-4">
-            <div aria-hidden="true" className="pointer-events-none absolute -bottom-6 -left-6 h-40 w-40 rounded-[42%_58%_62%_38%/55%_42%_58%_45%] bg-[#A9C89E] sm:-bottom-8 sm:-left-8 sm:h-52 sm:w-52" />
-            <img src="/assets/team/teun-en-mike-met-mes.webp" alt={t("Teun en Mike staan voor een groene haag met een keukenmes", "Teun and Mike standing in front of a green hedge with a kitchen knife")} loading="lazy" decoding="async" className="mobile-media-frame relative z-10 aspect-[3/2] w-full rounded-[2rem] object-cover shadow-sm" />
+      <section className="home-team home-block">
+        <div className="home-width grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="home-photo">
+            <img src="/assets/web/team.webp" alt={t("Teun en Mike staan voor een groene haag met een keukenmes", "Teun and Mike standing in front of a green hedge with a kitchen knife")} loading="lazy" decoding="async" className="aspect-[3/2] w-full object-cover" />
+            <KnifeMilestone />
           </div>
           <div className="max-w-xl">
-            <h2 className={titleClass}>{t("Wij zijn Teun en Mike", "We’re Teun and Mike")}</h2>
-            <p className="mt-5 leading-8 text-[#657068] sm:text-lg">{t("Slijpmaat begon aan onze keukentafel in Utrecht. Daar slijpen we nog steeds met de hand op Japanse slijpstenen. We bekijken per mes wat het lemmet nodig heeft, van een onderhoudsbeurt tot het herstellen van een kleine chip.", "Slijpmaat started at our kitchen table in Utrecht. We still sharpen by hand there, using Japanese whetstones. We inspect each blade to see what it needs, from routine sharpening to repairing a small chip.")}</p>
-            <a href={paths['over-ons']} className="mt-7 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#3B7F4B] px-6 py-3 text-sm font-bold text-white hover:bg-[#315F3B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B7F4B]">
+            <h2>{t("Wij zijn Teun en Mike", "We’re Teun and Mike")}</h2>
+            <p className="home-description">{t("Slijpmaat begon aan onze keukentafel in Utrecht. Daar slijpen we nog steeds met de hand op Japanse slijpstenen. We bekijken per mes wat het lemmet nodig heeft, van een onderhoudsbeurt tot het herstellen van een kleine chip.", "Slijpmaat started at our kitchen table in Utrecht. We still sharpen by hand there, using Japanese whetstones. We inspect each blade to see what it needs, from routine sharpening to repairing a small chip.")}</p>
+            <a href={paths['over-ons']} className="mates-button mt-7">
               {t("Leer ons kennen", "Meet us")} <ArrowRight className="size-4" aria-hidden="true" />
             </a>
           </div>
@@ -150,25 +151,24 @@ export default function LocalHorecaPage({ slug }: { slug: LocalHorecaSlug }) {
         <ResultatenSlider />
       </section>
 
-      <section className="relative overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-        <div aria-hidden="true" className="pointer-events-none absolute -left-20 top-1/3 h-64 w-64 rounded-full bg-[#F4F7F4] opacity-80 blur-2xl" />
-        <div className="relative mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+      <section className="home-faq home-block">
+        <div className="home-width grid gap-6 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
           <div>
-            <h2 className={titleClass}>{t("Eerst nog iets weten?", "Have a question?")}</h2>
+            <h2>{t("Eerst nog iets weten?", "Have a question?")}</h2>
             <a href={paths.faq} className={`${textLinkClass} mt-3`}>
               {t("Bekijk alle vragen", "See all FAQs")} <ArrowRight className="size-4" aria-hidden="true" />
             </a>
           </div>
           <div className="space-y-3">
             {faqs(place, t).map(({ question, answer }) => (
-              <details key={question} className="group rounded-2xl border border-[#d9e1d7]/60 bg-[#FAFAF8] p-5 shadow-xs transition-colors hover:border-[#3B7F4B]/40 hover:bg-white open:border-[#3B7F4B]/50 open:bg-white">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 rounded-sm font-heading text-base font-bold text-[#3B7F4B] marker:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3B7F4B] sm:text-lg [&::-webkit-details-marker]:hidden">
+              <details key={question} className="group">
+                <summary>
                   <span>{question}</span>
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#E8EFE8] transition-transform group-open:rotate-45">
                     <Plus className="size-4" aria-hidden="true" />
                   </span>
                 </summary>
-                <p className="mt-3 max-w-2xl text-sm leading-7 text-[#657068]">{answer}</p>
+                <p>{answer}</p>
               </details>
             ))}
           </div>
@@ -195,6 +195,6 @@ export default function LocalHorecaPage({ slug }: { slug: LocalHorecaSlug }) {
         </div>
       </section>
       <OrganicSectionDivider fromColor="#E87B5B" middleColor="#F9E4DE" toColor="#FFFFFF" variant="scalloped" mirror />
-    </>
+    </div>
   );
 }

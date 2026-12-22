@@ -82,7 +82,8 @@ try {
     const draft = await page.evaluate(() => window.__drafts.at(-1));
     const message = new URL(draft).searchParams.get('text');
     assert.ok(message.includes('Gerard Noodtstraat 57') && message.includes('StudentenMaat voordeel: − €2,00') && message.includes('Totaal geschat: €6,50'), message);
-    await page.getByRole('button', { name: /Langer dan 25 cm/ }).click();
+    assert.ok((await text(page.locator('[aria-labelledby="calculator-knives-heading"]'))).includes('20 t/m 24,99 cm'));
+    await page.getByRole('button', { name: /Vanaf 25 cm/ }).click();
     assert.equal(await page.getByRole('button', { name: 'Minder extra groot of ander slijpwerk' }).isDisabled(), true);
     await page.getByRole('button', { name: 'Meer extra groot of ander slijpwerk' }).click();
     assert.ok((await text(receipt)).includes('Bekend slijpwerk'));

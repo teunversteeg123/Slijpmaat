@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../context/language';
-import { Pause } from 'lucide-react';
+import { Pause, Play } from 'lucide-react';
 import { PageId } from '../types';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { UIcon } from '../components/ui/UIcon';
 import { TrustBar } from '../components/TrustBar';
 import { LogoCloud } from '../components/ui/logo-cloud-3';
+import { MaterialSlider } from '../components/material-slider';
 import { createWhatsAppUrl } from '../utils/contact';
 
 interface WerkwijzePageProps {
@@ -21,7 +22,8 @@ const SlijpenVideo: React.FC = () => {
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setWantsPlayback(!preference.matches);
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const update = () => setWantsPlayback(!preference.matches && !connection?.saveData);
     update();
     preference.addEventListener('change', update);
     return () => preference.removeEventListener('change', update);
@@ -72,31 +74,33 @@ const SlijpenVideo: React.FC = () => {
   }, [wantsPlayback]);
 
   return (
-    <div className="relative">
-      <div className="mobile-media-frame relative aspect-square w-full overflow-hidden bg-white md:aspect-[4/3] md:rounded-[2.5rem] md:border md:border-[#d9e1d7] md:shadow-lg lg:aspect-square">
+    <div className="craft-film">
+      <div className="mates-rays" aria-hidden="true"><i /><i /><i /></div>
+      <div className="craft-screen">
         <video
           ref={videoRef}
           muted
           loop
           playsInline
-          preload="metadata"
-          poster="/assets/werkwijze/slijpen-video-poster.webp"
+          preload="none"
+          poster="/assets/web/slijpen.webp"
           aria-label={t("Een keukenmes wordt met de hand geslepen op een Japanse slijpsteen", 'A kitchen knife being sharpened by hand on a Japanese whetstone')}
           className="h-full w-full object-cover"
           onTimeUpdate={hasStarted ? undefined : (event) => {
             if (event.currentTarget.currentTime > 0) setHasStarted(true);
           }}
         >
-          <source src="/assets/werkwijze/slijpen-loop-mobile.mp4" media="(max-width: 767px)" type="video/mp4" />
-          <source src="/assets/werkwijze/slijpen-loop.mp4" type="video/mp4" />
+          <source src="/assets/web/slijpen-loop-640.mp4" media="(max-width: 767px)" type="video/mp4" />
+          <source src="/assets/web/slijpen-loop-960.mp4" type="video/mp4" />
         </video>
         {!hasStarted && (
           <img
-            src="/assets/werkwijze/slijpen-video-poster.webp"
+            src="/assets/web/slijpen.webp"
             alt=""
             aria-hidden="true"
-            width={1440}
-            height={1440}
+            width={800}
+            height={800}
+            fetchPriority="high"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           />
         )}
@@ -104,13 +108,9 @@ const SlijpenVideo: React.FC = () => {
           type="button"
           aria-label={wantsPlayback ? t('Video pauzeren', 'Pause video') : t('Video afspelen', 'Play video')}
           onClick={() => setWantsPlayback((previous) => !previous)}
-          className="absolute inset-0 z-20 flex h-full w-full cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+          className="craft-control"
         >
-          {!wantsPlayback && (
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#203728]/85 text-white">
-              <Pause className="h-8 w-8" aria-hidden="true" />
-            </span>
-          )}
+          <span aria-hidden="true">{wantsPlayback ? <Pause /> : <Play />}</span>
         </button>
       </div>
     </div>
@@ -165,25 +165,25 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
     {
       number: t('STAP 01', 'STEP 01'),
       title: t('Beoordelen & inspectie', 'Assess and inspect'),
-      image: '/assets/werkwijze/01-beoordelen.webp',
+      image: '/assets/web/01-beoordelen.webp',
       alt: t('Handen houden een keukenmes vast om de snede en het profiel te beoordelen', 'Hands hold a kitchen knife to inspect the edge and blade profile'),
     },
     {
       number: t('STAP 02', 'STEP 02'),
       title: t('De juiste Japanse slijpsteen kiezen', 'Choose the right Japanese whetstone'),
-      image: '/assets/werkwijze/02-stenen-kiezen.webp',
+      image: '/assets/web/02-stenen-kiezen.webp',
       alt: t('Gele en blauwe Japanse slijpsteen op een houten plank', 'Yellow and blue Japanese whetstones on a wooden board'),
     },
     {
       number: t('STAP 03', 'STEP 03'),
       title: t('Handmatig slijpen met water', 'Sharpen by hand with water'),
-      image: '/assets/werkwijze/03-slijpen.webp',
+      image: '/assets/web/03-slijpen.webp',
       alt: t('Handen slijpen een keukenmes op een gele Japanse slijpsteen', 'Hands sharpen a kitchen knife on a yellow Japanese whetstone'),
     },
     {
       number: t('STAP 04', 'STEP 04'),
       title: t('Afwerken en ontbramen op leer', 'Finish and deburr on leather'),
-      image: '/assets/werkwijze/04-afwerken.webp',
+      image: '/assets/web/04-afwerken.webp',
       alt: t('Handen werken de snede van een keukenmes af op een leren strop', 'Hands finish the edge of a kitchen knife on a leather strop'),
     },
   ];
@@ -197,10 +197,11 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
         'Westerse messen hebben taaier staal en een rondere snijboog (voor de wiegende snijtechniek). We slijpen een stevige, duurzame snijrand die tegen een stootje kan.',
         'Western knives typically have tougher steel and a rounder cutting edge for a rocking cut. We sharpen them to a sturdy, durable edge that can handle regular use.',
       ),
-      image: '/assets/resultaten/slider/wusthof-classic-koksmes-thumb.webp',
+      image: '/assets/resultaten/slider/slijpresultaat-4046.webp',
+      width: 1200,
       alt: t(
-        'Westers Wüsthof Classic-koksmes met zwart handvat op een houten snijplank',
-        'Western Wüsthof Classic chef’s knife with a black handle on a wooden chopping board',
+        'Westers koksmes met breed lemmet en zwart handvat op een houten snijplank',
+        'Western chef’s knife with a wide blade and black handle on a wooden chopping board',
       ),
     },
     {
@@ -214,8 +215,9 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
         'Veel Japanse messen combineren relatief hard staal met een dunne geometrie. We beoordelen de bestaande snijvouw en kiezen een passende Japanse slijpsteen en slijphoek voor het specifieke mes.',
         'Many Japanese knives combine relatively hard steel with a thin blade geometry. We assess the existing bevel and choose a Japanese whetstone and angle to suit the individual knife.',
       ),
-      image: '/assets/resultaten/slider/japans-santokumes-thumb.webp',
-      alt: t('Japans santokumes met donker handvat op een houten snijplank', 'Japanese santoku knife with a dark handle on a wooden chopping board'),
+      image: '/assets/resultaten/slider/dun-japans-mes-houten-handvat.webp',
+      width: 1143,
+      alt: t('Dun Japans mes met houten handvat op een houten snijplank', 'Thin Japanese knife with a wooden handle on a wooden chopping board'),
     },
   ];
 
@@ -259,39 +261,23 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <div className="overflow-hidden bg-[#FAFAF8]">
-      {/* 1. HERO SECTION (Strakke lay-out: tekst links, foto rechts met saliegroene blob) */}
-      <section className="site-hero site-hero-inset relative overflow-hidden bg-[#FAFAF8] pb-4 pt-2 sm:pb-8 sm:pt-4 lg:min-h-[580px] lg:pb-12">
-        {/* Crisp organic SVG blob in top-right background */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 520 520"
-          className="pointer-events-none absolute -right-20 top-4 hidden h-[520px] w-[520px] text-[#E8EFE8] opacity-75 lg:block"
-        >
-          <path
-            fill="currentColor"
-            d="M416 72c58 48 88 135 78 213-11 78-62 147-132 181-69 34-157 34-221-4-64-39-104-116-100-193 4-76 53-151 120-194 67-42 197-51 255-3Z"
-          />
-        </svg>
-
-        <div className="site-hero-grid relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-7 py-6 sm:py-10 lg:min-h-[540px] lg:grid-cols-2 lg:gap-14 lg:py-8 xl:gap-20">
-          {/* Left: Copy & CTAs */}
-          <div className="site-hero-copy order-1 px-4 sm:px-6 lg:order-1 lg:max-w-2xl lg:px-0">
-            <h1 className="site-hero-title max-w-3xl font-heading text-4xl font-bold leading-[1.02] tracking-tight text-[#3B7F4B] sm:text-5xl lg:text-5xl xl:text-6xl">
-              {t('Ieder mes met de hand geslepen.', 'Every knife sharpened by hand.')}
-            </h1>
-            <p className="site-hero-description mt-5 max-w-2xl text-base leading-7 text-[#657068] sm:text-lg lg:text-xl lg:leading-8">
+    <div className="home craft">
+      <section className="home-hero">
+        <div className="home-width craft-intro">
+          <div className="mates-intro">
+            <h1>{t('Ieder mes met de hand geslepen.', 'Every knife sharpened by hand.')}</h1>
+            <p>
               {t(
                 'Bij Slijpmaat kiezen we bewust voor handmatig slijpen. We behandelen ieder mes met de hand op Japanse slijpstenen en werken de snede zorgvuldig af op leer. Zo zorgen we voor minimale materiaalafname, behoud van het originele lemmetprofiel en een lange levensduur van je mes.',
                 'We sharpen each knife by hand on Japanese whetstones and finish the edge carefully on leather. By removing as little steel as possible, we preserve the original blade shape and help your knife last longer.',
               )}
             </p>
 
-            <div className="site-hero-actions mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <div className="mates-actions">
               <button
                 type="button"
                 onClick={() => onNavigate('particulieren')}
-                className="group inline-flex min-h-13 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#E87B5B] px-7 py-3.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:bg-[#C95E3E] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#3B7F4B] active:scale-[0.98] sm:text-base cursor-pointer"
+                className="mates-button group"
               >
                 <span>{t('Plan mijn slijpbeurt', 'Book my sharpening')}</span>
                 <UIcon name="arrow-right" className="text-sm transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
@@ -301,57 +287,44 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-13 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#E87B5B]/20 bg-[#FCEEE8] px-7 py-3.5 text-sm font-bold text-[#C95E3E] transition-all duration-200 hover:bg-[#F8DFD6] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#3B7F4B] sm:text-base"
+                className="mates-app"
               >
-                <UIcon name="comment-alt" className="text-base" aria-hidden="true" />
+                <UIcon brand name="whatsapp" className="text-xl" aria-hidden="true" />
                 <span>{t('Stel een vraag via WhatsApp', 'Ask us on WhatsApp')}</span>
               </a>
             </div>
           </div>
 
-          {/* Right: Stille slijpvideo in de bestaande hero-opmaak */}
-          <div className="site-hero-media site-hero-media-video relative order-2 mx-auto w-full md:max-w-xl md:px-6 lg:order-2 lg:px-0">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-7 -left-7 hidden h-52 w-52 rounded-[42%_58%_62%_38%/55%_42%_58%_45%] bg-[#A9C89E] opacity-90 z-0 transition-transform duration-500 hover:scale-105 md:block"
-            />
-            <div className="relative z-10">
-              <SlijpenVideo />
-            </div>
-          </div>
+          <SlijpenVideo />
         </div>
       </section>
 
       <TrustBar
+        className="home-trust"
         showRating
         items={[
-          { icon: <UIcon name="clock-three" className="text-lg text-[#3B7F4B] shrink-0" aria-hidden="true" />, text: t('Doorgaans binnen 24-48 uur retour', 'Usually back within 24–48 hours') },
-          { icon: <UIcon name="knife-kitchen" className="text-lg text-[#3B7F4B] shrink-0" aria-hidden="true" />, text: t('100% handmatig geslepen', 'Sharpened entirely by hand') },
+          {
+            icon: <UIcon name="clock-three" />,
+            text: <>{t('Vaak binnen', 'Often back within')} <strong>{t('24 tot 48 uur weer retour', '24 to 48 hours')}</strong></>,
+          },
+          {
+            icon: <UIcon name="knife-kitchen" />,
+            text: <>{t('100%', 'Sharpened entirely')} <strong>{t('handmatig geslepen', 'by hand')}</strong></>,
+          },
         ]}
       />
 
-      {/* 3. CRAFT PHOTO STRIP (De 4 beelden van het ambacht) */}
-      <section className="relative px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {craftPhotos.map((item) => (
-              <figure
-                key={item.title}
-                className="mobile-media-frame group relative max-sm:-mx-4 aspect-[4/3] overflow-hidden rounded-[1.75rem] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-              >
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  loading="lazy"
-                />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#203728]/95 via-[#203728]/60 to-transparent px-5 pb-5 pt-14 text-white">
-                  <span className="text-xs font-bold text-[#A9C89E]">{item.number}</span>
-                  <span className="mt-1 block font-heading text-base font-bold leading-tight">{item.title}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+      <section className="craft-gallery">
+        <div className="home-width grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {craftPhotos.map((item) => (
+            <figure key={item.image} className="home-photo">
+              <img src={item.image} alt={item.alt} width="600" height="600" loading="lazy" decoding="async" />
+              <figcaption>
+                <span>{item.number}</span>
+                {item.title}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -362,17 +335,17 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
         variant="calm"
       />
 
-      <section aria-labelledby="werkwijze-slijpstappen" className="bg-white px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <h2 id="werkwijze-slijpstappen" className="max-w-2xl scroll-mt-28 text-balance font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">
+      <section aria-labelledby="werkwijze-slijpstappen" className="home-block craft-process">
+        <div className="home-width">
+          <h2 id="werkwijze-slijpstappen" className="max-w-3xl scroll-mt-28">
             {t('Van botte snede naar scherp mes', 'From dull edge to sharp knife')}
           </h2>
 
           <div className="mt-8 grid items-start gap-8 sm:mt-10 lg:grid-cols-[1fr_0.94fr] lg:items-center lg:gap-12 xl:gap-16">
-            <ol role="list" className="list-none divide-y divide-[#d9e1d7] border-y border-[#d9e1d7]">
+            <ol role="list" className="craft-steps">
               {processPhases.map((phase, index) => (
-                <li key={phase.title} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 py-4 sm:grid-cols-[2.5rem_minmax(0,1fr)] sm:gap-4 sm:py-5">
-                  <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-[#E8EFE8] font-heading text-sm font-bold text-[#244A30] sm:size-10">
+                <li key={phase.title}>
+                  <span aria-hidden="true">
                     {index + 1}
                   </span>
                   <div className="pt-0.5">
@@ -408,34 +381,30 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
           </div>
         </div>
       </section>
+      <MaterialSlider />
       <OrganicSectionDivider
         fromColor="#FFFFFF"
-        middleColor="#F9E4DE"
-        toColor="#F7F4EC"
+        middleColor="var(--slijpmaat-sage)"
+        toColor="var(--forest)"
         variant="scalloped"
         mirror
       />
 
-      <section aria-labelledby="werkwijze-mestypes" className="bg-[#F7F4EC] px-4 pb-8 pt-12 sm:px-6 sm:pb-12 sm:pt-20 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <h2 id="werkwijze-mestypes" className="max-w-2xl scroll-mt-28 text-balance font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">
+      <section aria-labelledby="werkwijze-mestypes" className="home-block craft-types">
+        <div className="home-width">
+          <h2 id="werkwijze-mestypes" className="max-w-3xl scroll-mt-28">
             {t('Elk mes vraagt om een eigen behandeling', 'Each knife needs a different approach')}
           </h2>
 
           <div className="mt-8 grid gap-4 sm:mt-10 lg:grid-cols-2 lg:gap-6">
             {knifeTypes.map((type) => (
               <article key={type.title} className="grid grid-cols-[5.75rem_minmax(0,1fr)] gap-x-4 gap-y-3 rounded-[2rem] bg-white p-4 ring-1 ring-[#D9E1D7] sm:grid-cols-[9rem_minmax(0,1fr)] sm:grid-rows-[auto_1fr] sm:gap-x-5 sm:gap-y-3 sm:p-5 xl:grid-cols-[11rem_minmax(0,1fr)]">
-                <img
-                  src={type.image}
-                  alt={type.alt}
-                  width={480}
-                  height={640}
-                  loading="lazy"
-                  className="row-start-1 aspect-[3/4] h-auto w-full self-start rounded-2xl object-cover sm:row-span-2"
-                />
+                <div className="home-photo craft-knife row-start-1 self-start sm:row-span-2">
+                  <img src={type.image} alt={type.alt} width={type.width} height={1600} loading="lazy" />
+                </div>
                 <header className="min-w-0 self-center sm:self-start">
                   <h3 className="font-heading text-xl font-bold leading-tight text-[#203728] sm:text-2xl">{type.title}</h3>
-                  <p className="mt-2 text-sm leading-snug font-medium text-[#244A30]">{type.angle}</p>
+                  <p className="craft-angle">{type.angle}</p>
                 </header>
                 <div className="col-span-2 min-w-0 sm:col-span-1">
                   <p className="text-sm leading-relaxed text-[#657068] sm:text-base">{type.desc}</p>
@@ -445,10 +414,10 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
             ))}
           </div>
 
-          <div className="mt-5 flex flex-col gap-4 rounded-[2rem] bg-[#E8EFE8] p-5 sm:mt-6 sm:p-7 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+          <div className="craft-repair mt-5 flex flex-col gap-4 rounded-[2rem] border border-white/25 bg-white/5 p-5 text-white sm:mt-6 sm:p-7 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
             <div className="max-w-3xl">
-              <h3 className="font-heading text-xl font-bold text-[#203728] sm:text-2xl">{t('Een chip of beschadigde punt?', 'A chip or damaged tip?')}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#244A30] sm:text-base">
+              <h3>{t('Een chip of beschadigde punt?', 'A chip or damaged tip?')}</h3>
+              <p className="mt-2 text-sm leading-relaxed sm:text-base">
                 {t(
                   'Bij een hap in de snede of een verbogen of afgebroken punt bekijken we welk herstel mogelijk is en wat het betekent voor het profiel. Vóór we beginnen stemmen we de behandeling telefonisch of via WhatsApp met je af.',
                   'If there’s a nick in the edge or the tip is bent or broken, we assess what’s repairable and how the work will affect the blade profile. We agree the work with you by phone or WhatsApp before starting.',
@@ -459,67 +428,49 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
               href={repairWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-full bg-[#244A30] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#203728] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#244A30]"
+              className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#244A30] transition-colors hover:bg-[#E8EFE8]"
             >
               <UIcon name="whatsapp" brand className="shrink-0 text-base" aria-hidden="true" />
-              {t('Bespreek de schade', 'Discuss the damage')}
+              {t('Bespreek met je Maat', 'Discuss the damage')}
             </a>
           </div>
         </div>
       </section>
-      <LogoCloud />
-
       <OrganicSectionDivider
-        fromColor="#F7F4EC"
-        middleColor="#E8EFE8"
+        fromColor="var(--forest)"
+        middleColor="var(--slijpmaat-sage)"
         toColor="#FFFFFF"
         variant="calm"
         mirror
       />
 
-      {/* 7. VEELGESTELDE VRAGEN OVER ONZE WERKWIJZE (Rustige witte achtergrond met cards) */}
-      <section className="relative overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-        <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
-            <div className="max-w-md">
-            <h2 className="font-heading text-3xl font-bold text-[#3B7F4B] sm:text-4xl">
-                {t('Veelgestelde vragen', 'Frequently asked questions')}
-              </h2>
-              <p className="mt-4 text-base leading-7 text-[#657068]">
-                {t(
-                  'Wil je meer weten over hoe we omgaan met jouw messen, staalafname of herstel van een chip?',
-                  'Want to know how we handle your knives, how much steel we remove or how we repair a chip?',
-                )}
-              </p>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#3B7F4B] transition-colors hover:text-[#315F3B]"
-              >
-                <span>{t('Stel een persoonlijke vraag via WhatsApp', 'Ask us a question on WhatsApp')}</span>
-                <UIcon name="arrow-right" className="text-sm transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-              </a>
-            </div>
+      <LogoCloud />
 
-            <div className="space-y-3.5">
-              {faqs.map((faq, i) => (
-                <details
-                  key={i}
-                  className="group rounded-2xl border border-[#d9e1d7]/70 bg-[#FAFAF8] p-5 shadow-xs transition-all duration-200 hover:border-[#3B7F4B]/50 hover:bg-white open:border-[#3B7F4B]/60 open:bg-white open:shadow-sm"
-                >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-base font-bold text-[#203728] marker:hidden">
-                    <span>{faq.q}</span>
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E8EFE8] text-[#3B7F4B] transition-transform duration-200 group-open:rotate-180">
-                      <UIcon name="angle-small-down" className="text-sm" aria-hidden="true" />
-                    </span>
-                  </summary>
-                  <p className="mt-3 text-sm leading-relaxed text-[#657068]">
-                    {faq.a}
-                  </p>
-                </details>
-              ))}
-            </div>
+      <section className="home-block home-faq">
+        <div className="home-width grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+          <div className="max-w-md">
+            <h2>{t('Veelgestelde vragen', 'Frequently asked questions')}</h2>
+            <p className="home-description">
+              {t(
+                'Wil je meer weten over hoe we omgaan met jouw messen, staalafname of herstel van een chip?',
+                'Want to know how we handle your knives, how much steel we remove or how we repair a chip?',
+              )}
+            </p>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="home-link group">
+              <span>{t('Stel een persoonlijke vraag via WhatsApp', 'Ask us a question on WhatsApp')}</span>
+              <UIcon name="arrow-small-right" className="text-lg transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+            </a>
+          </div>
+          <div>
+            {faqs.map((faq) => (
+              <details key={faq.q}>
+                <summary>
+                  <span>{faq.q}</span>
+                  <UIcon name="plus" />
+                </summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
@@ -531,7 +482,6 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
         variant="calm"
       />
 
-      {/* 8. BOTTOM CONTACT BANNER with top and bottom wave dividers */}
       <section id="werkwijze-contact" className="relative scroll-mt-20 overflow-hidden bg-[#E87B5B] px-4 pb-24 pt-20 text-white sm:px-6 sm:pb-32 sm:pt-28 lg:px-8">
         <div className="relative z-10 mx-auto max-w-7xl">
           <h2 className="max-w-5xl font-heading text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">

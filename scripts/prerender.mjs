@@ -7,6 +7,35 @@ const distDirectory = join(rootDirectory, 'dist');
 const serverBundle = join(rootDirectory, '.prerender', 'entry-server.js');
 const template = await readFile(join(distDirectory, 'index.html'), 'utf8');
 
+// Fetch only the current route's JavaScript in parallel with the app shell.
+const manifestPath = join(distDirectory, '.vite', 'manifest.json');
+const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+const pageModules = {
+  home: 'HomePage',
+  particulieren: 'ParticulierenPage',
+  horeca: 'HorecaPage',
+  werkwijze: 'WerkwijzePage',
+  'ophalen-bezorgen': 'ServicegebiedPage',
+  blogs: 'KennisbankPage',
+  'blog-hoe-slijp-je-een-mes': 'BlogHoeSlijpJeEenMesPage',
+  'blog-japanse-messen': 'blog-japanse-messen-page',
+  'blog-mes-scherpte-testen': 'blog-mes-scherpte-testen-page',
+  'over-ons': 'OverOnsPage',
+  faq: 'FaqPage',
+  'algemene-voorwaarden': 'VoorwaardenPage',
+  privacy: 'PrivacyPage',
+};
+
+function routePreloads(pageId) {
+  const name = pageId?.startsWith('horeca-') ? 'local-horeca-page' : pageModules[pageId] ?? 'NotFoundPage';
+  const page = manifest[`src/pages/${name}.tsx`];
+  if (!page) throw new Error(`Missing Vite page module: ${name}`);
+  return [page, ...(page.imports ?? []).map(key => manifest[key])]
+    .filter(chunk => !template.includes(`"/${chunk.file}"`))
+    .map(chunk => `<link rel="modulepreload" crossorigin href="/${chunk.file}">`)
+    .join('\n    ');
+}
+
 const escapeHtml = (value) => value
   .replaceAll('&', '&amp;')
   .replaceAll('"', '&quot;')
@@ -49,10 +78,13 @@ try {
 
   for (const pathname of prerenderPaths) {
     const { appHtml, metadata, jsonLd, language, alternates } = await renderRoute(pathname);
+    const hero = appHtml.match(/<link rel="preload" as="image" [^>]*fetchPriority="high"[^>]*>/i)?.[0] ?? '';
     const html = template
+      .replace('<!-- ROUTE_SEO_START -->', () => hero + '\n    <!-- ROUTE_SEO_START -->')
+      .replace('</head>', () => routePreloads(metadata.pageId) + '\n  </head>')
       .replace('<html lang="nl">', `<html lang="${language}">`)
       .replace(/<!-- ROUTE_SEO_START -->[\s\S]*?<!-- ROUTE_SEO_END -->/, () => renderSeoHead(metadata, jsonLd, language, alternates))
-      .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+      .replace('<div id="root"></div>', `<div id="root">${appHtml.replace(hero, '')}</div>`);
 
     const outputFile = join(distDirectory, pathname.slice(1), 'index.html');
 
@@ -78,5 +110,6 @@ try {
     'utf8',
   );
 } finally {
+  await rm(manifestPath, { force: true });
   await rm(join(rootDirectory, '.prerender'), { recursive: true, force: true });
 }

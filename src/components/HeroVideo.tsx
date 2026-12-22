@@ -5,9 +5,10 @@ interface HeroVideoProps {
   ariaLabel: string;
   className?: string;
   src: string;
+  mobileSrc: string;
 }
 
-export const HeroVideo = ({ ariaLabel, className = '', src }: HeroVideoProps) => {
+export const HeroVideo = ({ ariaLabel, className = '', src, mobileSrc }: HeroVideoProps) => {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -43,7 +44,6 @@ export const HeroVideo = ({ ariaLabel, className = '', src }: HeroVideoProps) =>
       <video
         ref={videoRef}
         className={`relative h-full w-full object-cover ${isReady ? 'opacity-100' : 'opacity-0'}`}
-        src={shouldLoad ? src : undefined}
         muted
         loop
         playsInline
@@ -52,7 +52,12 @@ export const HeroVideo = ({ ariaLabel, className = '', src }: HeroVideoProps) =>
         onCanPlay={() => setIsReady(true)}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-      />
+      >
+        {shouldLoad && <>
+          <source src={mobileSrc} media="(max-width: 767px)" type="video/mp4" />
+          <source src={src} type="video/mp4" />
+        </>}
+      </video>
       <button type="button" aria-label={playing ? t('Pauzeer video', 'Pause video') : t('Speel video af', 'Play video')} onClick={() => { setShouldLoad(true); setPaused(playing); if (!playing && shouldLoad) void videoRef.current?.play().catch(() => setPlaying(false)); }} className="absolute bottom-3 right-3 min-h-11 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#203728] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
         {playing ? t('Pauzeer', 'Pause') : t('Speel video', 'Play video')}
       </button>

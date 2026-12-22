@@ -130,7 +130,7 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
+    if (window.scrollY > 0) handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -231,7 +231,7 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
             compact
             showRating
             items={[
-              { icon: <UIcon name="clock-three" className="text-lg text-[#3B7F4B] shrink-0" aria-hidden="true" />, text: t("Doorgaans binnen 24-48 uur retour", "Usually back within 24–48 hours") },
+              { icon: <UIcon name="clock-three" className="text-lg text-[#3B7F4B] shrink-0" aria-hidden="true" />, text: t("Vaak binnen 24 tot 48 uur weer retour", "Often back within 24 to 48 hours") },
               { icon: <UIcon name="marker" className="text-lg text-[#3B7F4B] shrink-0" aria-hidden="true" />, text: t("Gratis ophalen & bezorgen in Utrecht vanaf €35", "Free collection and delivery in Utrecht from €35") },
             ]}
           />
@@ -406,7 +406,8 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
                   src="/assets/blog/mes-slijpen-detail-pexels-airam-dato-on.jpg"
                   alt={t("Een kok slijpt een keukenmes met de hand op een Japanse slijpsteen", "A cook sharpens a kitchen knife by hand on a Japanese whetstone")}
                   className="h-64 w-full object-cover object-[center_72%] sm:h-96"
-                  loading="eager"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <figcaption className="px-4 py-3 text-xs leading-relaxed text-[#244A30]/75 sm:px-5 sm:text-sm">
                   {t("Handmatig slijpen geeft controle over de hoek, druk en materiaalafname langs de volledige snede.", "Sharpening by hand lets you control the angle, pressure and amount of steel removed along the whole edge.")}{' '}

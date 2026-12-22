@@ -129,6 +129,7 @@ export default function PolaroidLineCarousel({
   const srcs = loopSlides.map((slide) => slide.image)
   const thumbnailSrcs = loopSlides.map((slide) => slide.thumbnail ?? slide.image)
   const [active, setActive] = React.useState(0)
+  const [nearViewport, setNearViewport] = React.useState(false)
   const [dragging, setDragging] = React.useState(false)
   const [expanded, setExpanded] = React.useState<number | null>(null)
   const [size, setSize] = React.useState({ w: 1200, h: 400, cw: cardWidth })
@@ -162,7 +163,13 @@ export default function PolaroidLineCarousel({
       setSize({ w: r.width, h: r.height, cw })
     })
     ro.observe(root)
-    return () => ro.disconnect()
+    const images = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      setNearViewport(true)
+      images.disconnect()
+    }, { rootMargin: '550px 0px' })
+    images.observe(root)
+    return () => { ro.disconnect(); images.disconnect() }
   }, [cardWidth])
 
   React.useEffect(() => {
@@ -416,7 +423,7 @@ export default function PolaroidLineCarousel({
         >
           <div className="pl-print">
             <div className="pl-shot">
-              {thumbnailSrcs[i] && isNearby(i) ? (
+              {nearViewport && thumbnailSrcs[i] && isNearby(i) ? (
                 <img
                   src={thumbnailSrcs[i]}
                   alt={sl.alt || sl.title || ""}
@@ -428,7 +435,7 @@ export default function PolaroidLineCarousel({
             </div>
             <div className="pl-note-wrap">
               <div className="pl-brand" aria-label="Slijpmaat">
-                <img src="/assets/image08.png" alt="Slijpmaat" width={412} height={110} />
+                <img src="/assets/web/logo.webp" alt="Slijpmaat" width={412} height={110} />
               </div>
             </div>
           </div>

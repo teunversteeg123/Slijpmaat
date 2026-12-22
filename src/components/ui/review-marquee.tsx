@@ -9,7 +9,7 @@ const ReviewRow = ({ cards, index, onRead, helpId }: { cards: readonly ReactNode
   const { t } = useTranslation();
   const rowRef = useRef<HTMLDivElement>(null);
   const groupRef = useRef<HTMLDivElement>(null);
-  const [loop, setLoop] = useState({ distance: 0, copies: 2 });
+  const [loop, setLoop] = useState({ distance: 0, copies: 1 });
 
   useEffect(() => {
     const row = rowRef.current;
@@ -23,10 +23,15 @@ const ReviewRow = ({ cards, index, onRead, helpId }: { cards: readonly ReactNode
       setLoop((previous) => previous.distance === distance && previous.copies === copies ? previous : { distance, copies });
     };
     const observer = new ResizeObserver(measure);
-    observer.observe(row);
-    observer.observe(group);
-    measure();
-    return () => observer.disconnect();
+    // Keep a single readable set of reviews until the moving row is near the screen.
+    const nearby = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.observe(row);
+      observer.observe(group);
+      nearby.disconnect();
+    }, { rootMargin: '500px 0px' });
+    nearby.observe(row);
+    return () => { observer.disconnect(); nearby.disconnect(); };
   }, []);
 
   return (

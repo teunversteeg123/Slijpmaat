@@ -1,0 +1,157 @@
+.local-kitchen .mates-intro h1 {
+  font-size: min(var(--intro-heading-size), 12cqi);
+  --stroke: 3em;
+}
+.local-kitchen .mates-intro h1.long-place { font-size: min(var(--intro-heading-size), 8.25cqi); }
+.local-kitchen .craft-intro { padding-bottom: clamp(4rem, 7vw, 7rem); }
+.local-kitchen .home-photo { max-width: 32rem; justify-self: center; }
+.local-kitchen .home-photo .mates-rays { left: -3%; top: -9%; width: 10%; }
+.local-kitchen .home-faq summary svg { transform: none; }
+.local-kitchen .home-faq details[open] summary svg { transform: none; }
+.local-kitchen .mates-button { max-width: 100%; }
+.horeca-page .price-step { display: block; }
+.horeca-page .price-step h3 { margin-top: 1.15rem; }
+.horeca-page .horeca-results { background: white; padding-top: 2rem; }
+.horeca-appointment {
+  background: linear-gradient(white 50%, var(--neutral) 50%);
+  padding-block: 0;
+}
+.horeca-appointment .home-width {
+  border-radius: 2rem;
+  background: var(--mint);
+  padding: clamp(1.25rem, 3.4vw, 3.3rem);
+}
+.horeca-page :is(.horeca-appointment, .home-faq) h2 {
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+}
+.horeca-page .horeca-appointment h2 { color: var(--forest); }
+.horeca-appointment .home-button { background: var(--forest); text-align: center; }
+.horeca-appointment .home-button:hover { background: var(--ink); }
+.horeca-appointment .craft-steps {
+  background: white;
+  border-radius: 1.5rem;
+  padding: clamp(1.1rem, 2.3vw, 2rem);
+}
+
+/* The price list is shared with the town pages. Only style it here. */
+.horeca-page [aria-labelledby="zakelijke-prijslijst"] {
+  background: var(--slijpmaat-cream);
+  border: none;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+}
+.horeca-page #zakelijke-prijslijst {
+  font-size: clamp(1.95rem, 3.4vw, 2.85rem);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+.horeca-page #zakelijke-prijslijst::after {
+  content: "";
+  display: inline-block;
+  width: 3.1em;
+  height: .2em;
+  margin-left: -3.1em;
+  vertical-align: -.39em;
+  border-top: .075em solid var(--slijpmaat-coral);
+  border-radius: 50%;
+  transform: rotate(-3deg);
+}
+.horeca-page [aria-labelledby="zakelijke-prijslijst"] .grid > div {
+  background: white;
+  border-radius: 1.3rem;
+  border: none;
+  padding: clamp(1rem, 1.6vw, 1.4rem);
+  box-shadow: 0 4px 12px #244a3009;
+}
+.rate-knife {
+  display: block;
+  width: 100%;
+  max-width: 14rem;
+  margin: -.25rem auto .85rem;
+  color: #e2eee2;
+}
+.horeca-page .grid > div:nth-child(even) .rate-knife { color: #f9e4de; }
+.horeca-page [aria-labelledby="zakelijke-prijslijst"] .grid .rate-length {
+  display: table;
+  margin-top: .55rem;
+  border-radius: 1rem;
+  background: #e8efe8;
+  color: #244a30;
+  font-weight: 650;
+  padding: .23rem .65rem;
+  font-size: .79rem;
+}
+.horeca-page .rate-amount {
+  border-top: 1.5px dashed #cbd9ce;
+  padding-top: .9rem;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rate-knife { transition: transform .24s; }
+  .horeca-page [aria-labelledby="zakelijke-prijslijst"] .grid > div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px #244a3014;
+  }
+  .horeca-page .grid > div:hover .rate-knife { transform: rotate(-3deg) scale(1.05); }
+}
+.horeca-page [aria-labelledby="zakelijke-prijslijst"] .grid .font-heading {
+  font-size: 1.33rem;
+  letter-spacing: -.035em;
+}
+.horeca-page [aria-labelledby="zakelijke-prijslijst"] .grid .border-t .font-heading {
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  line-height: 1.15;
+}
+.horeca-page [aria-labelledby="zakelijke-prijslijst"] .grid p {
+  display: block;
+  font-size: .86rem;
+  line-height: 1.55;
+  color: #657068;
+}
+.horeca-page .rate-extras {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.horeca-page .rate-repairs {
+  display: grid;
+  align-items: center;
+  grid-template-columns: .9fr 1.1fr 1fr;
+  gap: 1.2rem;
+  background: #244a30;
+  color: white;
+  padding: 1.5rem;
+  border-radius: 1.3rem;
+}
+.horeca-page .rate-repairs > strong {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  font: 700 1.27rem/1.2 var(--font-heading);
+  letter-spacing: -.025em;
+}
+.horeca-page .rate-repairs svg { flex: none; color: #fff; }
+.horeca-page .rate-repairs > span {
+  border-left: 1px solid #ffffff42;
+  padding-left: 1.2rem;
+  font-weight: 600;
+  font-size: .94rem;
+}
+.horeca-page .rate-repairs > span strong { white-space: nowrap; color: #fff; font-size: 1.1rem; }
+.horeca-page .rate-repairs > span span { display: block; color: #e8efe8; font-size: .82rem; font-weight: 400; }
+.horeca-page .rate-extras p + p { max-width: 85ch; margin: 1.35rem auto 0; text-align: center; text-wrap: pretty; }
+@media (width < 64rem) {
+  .horeca-page .rate-repairs { grid-template-columns: 1fr 1fr; }
+  .horeca-page .rate-repairs > strong { grid-column: 1 / -1; }
+  .horeca-page .rate-repairs > span { border: none; padding: 0; }
+}
+@media (width < 40rem) {
+  .horeca-page .rate-repairs { grid-template-columns: 1fr; gap: .85rem; padding: 1.15rem; }
+  .horeca-page .rate-repairs > span { border-top: 1px solid #ffffff42; padding-top: .75rem; }
+  .horeca-page .rate-extras p + p { text-align: left; font-size: .88rem; }
+  .horeca-page .rate-knife { max-width: 11rem; }
+}
+@media (width < 40rem) {
+  .horeca-appointment .home-width { width: 92%; border-radius: 1.5rem; }
+  .horeca-appointment .home-button { width: 100%; padding-inline: .85rem; }
+  .horeca-appointment .craft-steps li > span { width: 2rem; height: 2rem; font-size: 1.1rem; }
+  .horeca-appointment .craft-steps li:not(:last-child)::before { top: 2rem; left: 1rem; }
+}
