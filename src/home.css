@@ -143,8 +143,6 @@
   transition: background-color .18s, transform .18s;
 }
 .home-button:hover { background: #315f3b; transform: translateY(-2px); }
-.home-prices .home-button { background: var(--slijpmaat-action); }
-.home-prices .home-button:hover { background: var(--slijpmaat-action-hover); }
 .home-link { color: var(--leaf); }
 .home-link { min-height: 2.8rem; justify-self: start; text-align: left; }
 .home-link:hover { text-decoration: underline; text-underline-offset: .3em; }
@@ -445,15 +443,6 @@
 }
 
 /* Price panel, customer stories and questions. */
-.home-prices > div { background: #fff7f3; border: 1px solid #e87b5b33; }
-.home .home-prices h2 { font-size: clamp(2rem, 3.25vw, 3rem); }
-.home-rates {
-  align-items: center;
-  padding: 2.6rem clamp(.35rem, 2vw, 2rem);
-  background: var(--accent);
-  color: white;
-}
-.home-rate { display: block; font: 700 clamp(1.55rem, 3.1vw, 2.9rem)/1.25 var(--font-heading); letter-spacing: -.045em; }
 .home #klantreviews article { border-radius: 1.5rem; }
 .home .pl-print { background: var(--paper); }
 .home .pl-shot { background: transparent; }
@@ -509,7 +498,6 @@
   .home-benefits article { border-radius: 1.5rem; }
   .home [aria-labelledby="instagram-reels-title"] > div { width: 100%; }
   .home .reels-phone::before { inset-inline: -10%; }
-  .home-rates { padding-block: 2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .home :is(button, a, i, .home-option) { transition: none; }

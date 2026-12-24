@@ -314,7 +314,7 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
         ]}
       />
 
-      <section className="craft-gallery">
+      <section className="craft-gallery hidden sm:block">
         <div className="home-width grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {craftPhotos.map((item) => (
             <figure key={item.image} className="home-photo">
@@ -342,7 +342,21 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
           </h2>
 
           <div className="mt-8 grid items-start gap-8 sm:mt-10 lg:grid-cols-[1fr_0.94fr] lg:items-center lg:gap-12 xl:gap-16">
-            <ol role="list" className="craft-steps">
+            <ol className="craft-mobile sm:hidden">
+              {processPhases.map((phase, index) => (
+                <li key={phase.title}>
+                  <details>
+                    <summary>
+                      <img src={craftPhotos[index].image} alt="" width="80" height="64" loading="lazy" />
+                      <span><small>{craftPhotos[index].number}</small>{phase.title}</span>
+                      <span aria-hidden="true" className="craft-toggle" />
+                    </summary>
+                    <p>{phase.desc}</p>
+                  </details>
+                </li>
+              ))}
+            </ol>
+            <ol role="list" className="craft-steps hidden sm:block">
               {processPhases.map((phase, index) => (
                 <li key={phase.title}>
                   <span aria-hidden="true">

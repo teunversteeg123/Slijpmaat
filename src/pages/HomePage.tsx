@@ -4,6 +4,7 @@ import { Check } from 'lucide-react';
 import { UIcon } from '../components/ui/UIcon';
 import { GoogleReviewsSection } from '../components/GoogleReviewsSection';
 import { ResultatenSlider } from '../components/ResultatenSlider';
+import { KnifeRuler } from '../components/knife-ruler';
 import { KnifeMilestone } from '../components/knife-milestone';
 import { InstagramReels } from '../components/InstagramReels';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
@@ -310,48 +311,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#E8EFE8" toColor="#FFFFFF" variant="scalloped" />
 
-      <section id="home-prijzen" className="home-prices home-block scroll-mt-24">
-        <div className="home-width grid overflow-hidden rounded-[2rem] lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="relative px-7 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
-            <div className="relative max-w-xl">
-              <h2>{t('Bekijk direct wat jouw slijpbeurt kost', 'See what your sharpening will cost')}</h2>
-              <a
-                href={`${paths.particulieren}#calculator`}
-                onClick={(event) => handleInternalClick(event, 'particulieren', 'calculator')}
-                className="home-button group mt-7"
-              >
-                <span>{t('Bereken mijn prijs', 'Calculate my price')}</span>
-                <UIcon name="arrow-small-right" className="text-lg transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-              </a>
-              <a
-                href={`${paths.horeca}#zakelijk-formulier`}
-                onClick={(event) => handleInternalClick(event, 'horeca', 'zakelijk-formulier')}
-                className="mt-4 block min-h-11 text-sm font-bold text-[#3B7F4B] underline decoration-[#A9C89E] decoration-2 underline-offset-4 hover:text-[#3B7F4B] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#3B7F4B] sm:min-h-0 cursor-pointer"
-              >
-                {t('Horeca of grotere aantallen?', 'Restaurants or larger orders?')}
-              </a>
-            </div>
-          </div>
-
-          <div className="home-rates grid grid-cols-3 divide-x divide-white/25 text-center">
-            <div className="px-1 sm:px-2">
-              <span className="home-rate">{t('€6,50', '€6.50')}</span>
-              <span className="mt-1 block text-sm font-bold">{t('Klein', 'Small')}</span>
-              <span className="mt-1 block text-xs">{t('tot 15 cm', 'under 15 cm')}</span>
-            </div>
-            <div className="px-1 sm:px-2">
-              <span className="home-rate">{t('€8,50', '€8.50')}</span>
-              <span className="mt-1 block text-sm font-bold">{t('Normaal', 'Medium')}</span>
-              <span className="mt-1 block text-xs">{t('15-19,99 cm', '15–19.99 cm')}</span>
-            </div>
-            <div className="px-1 sm:px-2">
-              <span className="home-rate">{t('€10,50', '€10.50')}</span>
-              <span className="mt-1 block text-sm font-bold">{t('Groot', 'Large')}</span>
-              <span className="mt-1 block text-xs">{t('20–24,99 cm', '20–24.99 cm')}</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <KnifeRuler onNavigate={onNavigate} />
 
       <OrganicSectionDivider fromColor="#FFFFFF" middleColor="#E8EFE8" toColor="#F7F4EC" variant="calm" />
 
