@@ -26,6 +26,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onLangu
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const lastScrollY = useRef(0);
+  const headerRef = useRef<HTMLDivElement>(null);
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuScrollYRef = useRef(0);
   const mobileMenuScrollCapturedRef = useRef(false);
@@ -45,6 +46,27 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onLangu
     desktopNavigation.addEventListener('change', closeMobileNavigation);
     return () => desktopNavigation.removeEventListener('change', closeMobileNavigation);
   }, []);
+
+  useEffect(() => {
+    const mobileHome = currentPage === 'home' && window.matchMedia('(width < 64rem)');
+    const header = headerRef.current;
+    // Let the header travel with the intro until the headline clears the viewport.
+    const syncIntro = () => {
+      if (!header) return;
+      const y = Math.max(0, window.scrollY);
+      const follow = mobileHome && mobileHome.matches && !mobileMenuOpen &&
+        y < window.innerHeight && (document.querySelector('.home-cover h1')?.getBoundingClientRect().bottom ?? 1) > 0;
+      header.style.transitionProperty = follow ? 'none' : '';
+      header.style.translate = follow ? `0 max(-100%, ${-y}px)` : '';
+    };
+    syncIntro();
+    window.addEventListener('resize', syncIntro);
+    window.addEventListener('scroll', syncIntro, { passive: true });
+    return () => {
+      window.removeEventListener('resize', syncIntro);
+      window.removeEventListener('scroll', syncIntro);
+    };
+  }, [currentPage, mobileMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -145,6 +167,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onLangu
 
   return (
     <div
+      ref={headerRef}
       className={`sticky top-0 z-50 w-full transition-transform duration-300 ease-in-out ${
         isHeaderVisible ? 'translate-y-0' : '-translate-y-full'
       }`}
