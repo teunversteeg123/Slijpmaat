@@ -415,9 +415,12 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .home-team .home-photo { transform-origin: 50% 0; }
-  .home-team .home-photo.home-arrived {
+  .home-team .home-photo.home-arrived,
+  .pl-arrived .pl-card {
     animation: home-swing 2.25s ease-in-out;
   }
+  .pl-arrived .pl-card:nth-child(3n) { animation-delay: .09s; }
+  .pl-arrived .pl-card:nth-child(3n + 1) { animation-delay: .18s; }
   @keyframes home-swing {
     0%, 100% { rotate: 0deg; }
     20% { rotate: 2.5deg; }

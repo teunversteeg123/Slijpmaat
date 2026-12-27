@@ -196,6 +196,18 @@ export default function PolaroidLineCarousel({
     }
   }, [closeExpanded, expanded])
 
+  React.useEffect(() => {
+    const root = rootRef.current
+    if (!root || !window.IntersectionObserver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const entrance = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.22) return
+      entrance.disconnect()
+      root.classList.add("pl-arrived")
+    }, { threshold: 0.22 })
+    entrance.observe(root)
+    return () => entrance.disconnect()
+  }, [])
+
   // Continuous animation loop: wraps cards around seamlessly so scrolling never ends
   React.useEffect(() => {
     const root = rootRef.current
