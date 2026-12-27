@@ -470,11 +470,15 @@
 
 @media (width < 64rem) {
   .home-cover { grid-template-columns: 1fr; gap: 0; }
-  .home-hero .mates-intro { width: min(100%, 34rem); margin-inline: auto; text-align: center; }
-  .home-cover .mates-intro { order: -1; width: min(96%, 38rem); padding: 3rem 0 0; }
-  .home-cover .mates-intro p { width: 92%; }
-  .home-cover .mates-actions { max-width: 92%; }
-  .home-hero .mates-intro :is(h1, p) { margin-inline: auto; }
+  .home-hero .mates-intro { width: min(100%, 38rem); margin-inline: auto; }
+  .mates-intro { text-align: left; }
+  .home-cover .mates-intro { order: -1; width: min(91%, 38rem); padding: 3rem 0 0; text-align: left; }
+  .mates-intro :is(h1, p) { margin-inline: 0; width: 100%; max-width: none; }
+  .mates-intro .area-form { margin-inline: 0; }
+  .mates-intro .mates-actions {
+    display: flex;
+    justify-content: flex-start;
+  }
   .home-knife { margin: 1.7rem auto 15% 0; width: min(88%, 39rem); }
   .home-city { --canal: image-set(url('/assets/web/gracht-smal.avif') type('image/avif'), url('/assets/web/gracht-smal.webp') type('image/webp')); aspect-ratio: 3; background-size: 102% auto; background-position: center bottom -.8vw; clip-path: none; }
   .home-city::before { display: none; }
@@ -561,17 +565,17 @@
 }
 
 @media (max-width: 46rem) {
-  .home .home-hero .mates-actions:not(:has(.home-options)), .home .kr-actions {
+  .mates-intro .mates-actions:not(:has(.home-options)), .home .kr-actions {
     display: flex;
     flex-flow: row nowrap;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     max-width: 100%;
     gap: clamp(.55rem, 3vw, 1rem);
     font-size: clamp(.8rem, 3.65vw, .96rem);
     line-height: 1.2;
   }
-  .home .home-hero .mates-actions :is(.mates-button,.mates-app),
+  .mates-intro .mates-actions :is(.mates-button,.mates-app),
   .home .kr-actions :is(.home-button,.home-link) {
     font-size: inherit;
     gap: .35rem;
@@ -579,12 +583,13 @@
     text-align: center;
     text-wrap: balance;
   }
-  .home .home-hero .mates-button, .home .kr-actions .home-button { padding-inline: 3.5vw; }
+  .mates-intro .mates-button, .home .kr-actions .home-button { padding-inline: 3.5vw; }
+  .home .kr-actions { justify-content: center; }
   .home .kr-actions .home-button { flex-shrink: 0; }
   .home .kr-actions .home-link { max-width: 11em; }
 }
 @media (max-width: 23rem) {
-  .home .home-hero .mates-actions :is(i,svg), .home .kr-actions svg { display: none; }
+  .mates-intro .mates-actions :is(i,svg), .home .kr-actions svg { display: none; }
 }
 
 @media (width < 64rem) {

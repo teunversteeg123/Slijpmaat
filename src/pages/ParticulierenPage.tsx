@@ -14,7 +14,6 @@ export const ParticulierenPage: React.FC = () => {
 
   const stepsBefore = [
     {
-      num: '1',
       title: t('Kies je messen', 'Choose your knives'),
       text: t(
         'Selecteer hieronder het aantal messen per formaat. De prijs wordt direct berekend.',
@@ -22,7 +21,6 @@ export const ParticulierenPage: React.FC = () => {
       ),
     },
     {
-      num: '2',
       title: t('Ophalen of langskomen', 'Collection or drop-off'),
       text: t(
         'Vanaf €35 halen en bezorgen we gratis binnen Utrecht. Of breng je messen langs op afspraak.',
@@ -30,9 +28,12 @@ export const ParticulierenPage: React.FC = () => {
       ),
     },
     {
-      num: '3',
-      title: t('Snel weer vlijmscherp', 'Sharp again soon'),
-      text: t('We proberen jouw messen binnen 24-48 uur weer vlijmscherp terug te leveren.', 'We aim to have your knives back to you sharp within 24–48 hours.'),
+      title: t('Met de hand geslepen', 'Sharpened by hand'),
+      text: t('We slijpen elk mes op Japanse slijpstenen en werken de snede af op leer.', 'We sharpen each knife on Japanese whetstones and finish the edge on leather.'),
+    },
+    {
+      title: t('Scherp terug', 'Ready to cook'),
+      text: t('Meestal heb je je messen binnen 24 tot 48 uur weer terug.', 'You usually have your knives back within 24 to 48 hours.'),
     },
   ];
 
@@ -170,26 +171,27 @@ export const ParticulierenPage: React.FC = () => {
           ]}
         />
 
-        <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#E8EFE8" toColor="#F7F4EC" variant="calm" />
+        <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#A9C89E" toColor="#244A30" variant="calm" />
 
-        <section className="home-benefits home-block">
+        <section className="home-steps home-block home-route" id="particulier-stappen">
           <div className="home-width">
-            <h2>{t('Eenvoudig van bot naar vlijmscherp', 'From dull to sharp in three steps')}</h2>
-            <div className="mt-7 grid gap-4 md:grid-cols-3 lg:mt-10 lg:gap-6">
-              {stepsBefore.map((item) => (
-                <div key={item.num} className="price-step">
-                  <span className="home-number">{item.num}</span>
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
-                  </div>
-                </div>
-              ))}
+            <div className="mb-10 max-w-2xl sm:mb-12">
+              <h2>{t('Eenvoudig van bot naar vlijmscherp', 'From dull to razor sharp')}</h2>
             </div>
+
+            <ol className="steps-route">
+              {stepsBefore.map((step, index) => (
+                <li key={step.title}>
+                  <span className="home-number">{index + 1}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        <OrganicSectionDivider fromColor="#F7F4EC" middleColor="#F9E4DE" toColor="#FFFFFF" variant="rolling" mirror />
+        <OrganicSectionDivider fromColor="#244A30" middleColor="#A9C89E" toColor="#FFFFFF" variant="rolling" mirror />
 
         <section className="w-full overflow-hidden bg-white pt-2 sm:pt-4">
           <ResultatenSlider />
