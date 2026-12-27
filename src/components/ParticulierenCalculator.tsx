@@ -44,6 +44,7 @@ export const ParticulierenCalculator: React.FC = () => {
   const funnel = useOrderFunnel('consumer');
   const [counts, setCounts] = useState<number[]>([0, 0, 0, 0]);
   const [isStudent, setIsStudent] = useState<boolean>(false);
+  const [wantsLoanKnife, setWantsLoanKnife] = useState(false);
   const [selfDropoff, setSelfDropoff] = useState<boolean>(false);
   const [postcode, setPostcode] = useState<string>('');
   const [name, setName] = useState<string>('');
@@ -180,6 +181,7 @@ export const ParticulierenCalculator: React.FC = () => {
     }
 
     lines.push('', `${t('Aantal messen', 'Number of knives')}: ${totalKnives}`, `StudentenMaat: ${isStudent ? t('Ja', 'Yes') : t('Nee', 'No')}`);
+    lines.push(`${t('Gratis leenmes', 'Free loan knife')}: ${wantsLoanKnife ? t('Ja, 1 leenmes', 'Yes, 1 loan knife') : t('Nee', 'No')}`);
 
     knifeCategories.forEach((cat, idx) => {
       if (counts[idx] > 0) {
@@ -340,6 +342,13 @@ export const ParticulierenCalculator: React.FC = () => {
               </div>
             </div>
 
+            <label className="mt-2 flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[#d9e1d7] bg-[#FAFAF8] px-3.5 py-2.5 hover:border-[#3B7F4B]/40 has-checked:bg-[#E8EFE8]">
+              <input type="checkbox" checked={wantsLoanKnife} onChange={event => setWantsLoanKnife(event.target.checked)} className="h-5 w-5 shrink-0 rounded accent-[#3B7F4B]" />
+              <span>
+                <span className="block font-heading text-sm font-bold text-[#203728]">{t('Ja, ik wil een gratis leenmes', 'Yes, I’d like a free loan knife')}</span>
+                <span className="block text-xs text-[#657068]">{t('Maximaal 1 per bestelling.', 'Limit of 1 per order.')}</span>
+              </span>
+            </label>
             <p className="mt-3 text-xs font-semibold text-[#657068]">{t('We slijpen alleen gladde messen, dus geen kartelmessen.', 'We sharpen plain-edge knives only.')}</p>
           </section>
 
@@ -425,6 +434,9 @@ export const ParticulierenCalculator: React.FC = () => {
 
             <div className="space-y-2.5 py-4 text-xs sm:text-sm">
               <div className="flex items-center justify-between gap-3"><span className="text-[#657068]">{hasExtraLarge && standardSharpeningCents > 0 ? t('Bekend slijpwerk', 'Itemised sharpening') : t('Messen slijpen', 'Knife sharpening')}</span><span className="font-heading font-bold text-[#203728]">{hasExtraLarge && standardSharpeningCents === 0 ? t('Op aanvraag', 'On request') : formatEuroCents(standardSharpeningCents)}</span></div>
+              {wantsLoanKnife && totalKnives > 0 && (
+                <div className="flex items-center justify-between gap-3 text-[#3B7F4B]"><span>{t('1 × leenmes', '1 × loan knife')}</span><strong>{t('Gratis', 'Free')}</strong></div>
+              )}
               {isStudent && studentDiscountCents > 0 && (
                 <div className="flex items-center justify-between gap-3 text-[#C95E3E]"><span>{t('StudentenMaat voordeel', 'Student discount')}</span><span className="font-heading font-bold">− {formatEuroCents(studentDiscountCents)}</span></div>
               )}

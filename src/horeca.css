@@ -12,26 +12,7 @@
 .horeca-page .price-step { display: block; }
 .horeca-page .price-step h3 { margin-top: 1.15rem; }
 .horeca-page .horeca-results { background: white; padding-top: 2rem; }
-.horeca-appointment {
-  background: linear-gradient(white 50%, var(--neutral) 50%);
-  padding-block: 0;
-}
-.horeca-appointment .home-width {
-  border-radius: 2rem;
-  background: var(--mint);
-  padding: clamp(1.25rem, 3.4vw, 3.3rem);
-}
-.horeca-page :is(.horeca-appointment, .home-faq) h2 {
-  font-size: clamp(2rem, 3.4vw, 3.1rem);
-}
-.horeca-page .horeca-appointment h2 { color: var(--forest); }
-.horeca-appointment .home-button { background: var(--forest); text-align: center; }
-.horeca-appointment .home-button:hover { background: var(--ink); }
-.horeca-appointment .craft-steps {
-  background: white;
-  border-radius: 1.5rem;
-  padding: clamp(1.1rem, 2.3vw, 2rem);
-}
+.horeca-page .home-faq h2 { font-size: clamp(2rem, 3.4vw, 3.1rem); }
 
 /* The price list is shared with the town pages. Only style it here. */
 .horeca-page [aria-labelledby="zakelijke-prijslijst"] {
@@ -150,8 +131,4 @@
   .horeca-page .rate-knife { max-width: 11rem; }
 }
 @media (width < 40rem) {
-  .horeca-appointment .home-width { width: 92%; border-radius: 1.5rem; }
-  .horeca-appointment .home-button { width: 100%; padding-inline: .85rem; }
-  .horeca-appointment .craft-steps li > span { width: 2rem; height: 2rem; font-size: 1.1rem; }
-  .horeca-appointment .craft-steps li:not(:last-child)::before { top: 2rem; left: 1rem; }
 }

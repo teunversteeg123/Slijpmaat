@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 import { useTranslation } from '../context/language';
-import { HorecaPrijslijst } from '../components/horeca-prijslijst';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { HeroVideo } from '../components/HeroVideo';
 import { ResultatenSlider } from '../components/ResultatenSlider';
@@ -13,11 +12,8 @@ import { UIcon } from '../components/ui/UIcon';
 import {
   ArrowRight,
   Clock3,
-  MapPin,
   MessageCircle,
   Phone,
-  ShieldCheck,
-  FileText,
 } from 'lucide-react';
 
 export const HorecaPage: React.FC = () => {
@@ -28,91 +24,6 @@ export const HorecaPage: React.FC = () => {
   ));
   const quoteSectionRef = useRef<HTMLElement>(null);
 
-
-  // 3 Korte stappen vooraf (Warm cream #F7F4EC)
-  const stepsBefore = [
-    {
-      num: '1',
-      title: t('Aanmelden & afstemmen', 'Get in touch and tell us what you need'),
-      text: t(
-        'Geef via het formulier of WhatsApp door hoeveel messen jullie hebben en welk haal- of brengmoment jullie voorkeur heeft.',
-        'Use the form or WhatsApp to tell us how many knives you have and when you’d prefer to drop them off or have them collected.',
-      ),
-    },
-    {
-      num: '2',
-      title: t('Brengen of lokale service', 'Drop-off or local collection'),
-      text: t(
-        'Horecaklanten uit heel Nederland kunnen op afspraak in Utrecht langskomen. Binnen Utrecht stemmen we desgewenst een haal- en brengmoment af.',
-        'Restaurants anywhere in the Netherlands can bring their knives to Utrecht by appointment. Within Utrecht, we can arrange collection and return delivery.',
-      ),
-    },
-    {
-      num: '3',
-      title: t('Scherp volgens afspraak', 'Sharp and back on schedule'),
-      text: t(
-        'Doorgaans leveren we de messen binnen 24 tot 48 uur weer vlijmscherp af, volgens de vooraf afgestemde planning en prijs.',
-        'We usually return your knives within 24 to 48 hours, sharpened and ready to use. We agree the timing and price in advance.',
-      ),
-    },
-  ];
-
-  // 4 Stappen in de groene sectie (Na je aanvraag)
-  const postOrderSteps = [
-    {
-      step: '1',
-      title: t('Snel voorstel & planning', 'A clear quote and schedule'),
-      desc: t(
-        'Je ontvangt van Teun of Mike een helder voorstel en samen stemmen we de planning en de passende haal- of brengroute af.',
-        'Teun or Mike sends you a clear quote and works with you to arrange the timing and the right collection or drop-off option.',
-      ),
-      icon: Clock3,
-    },
-    {
-      step: '2',
-      title: t('Brengen, ophalen of lokale service', 'Drop-off and collection in Utrecht'),
-      desc: t(
-        'Horecaklanten kunnen hun messen op afspraak in Utrecht brengen en ophalen. Binnen Utrecht is ook lokale haal- en brengservice mogelijk.',
-        'Restaurants can drop off and collect knives in Utrecht by appointment. Local collection and return delivery are also available within Utrecht.',
-      ),
-      icon: MapPin,
-    },
-    {
-      step: '3',
-      title: t('Handmatig geslepen', 'Sharpened by hand'),
-      desc: t(
-        'Handmatig geslepen op Japanse slijpstenen van Shapton, met controle over slijphoek, profiel en materiaalafname.',
-        'We sharpen by hand on Japanese Shapton whetstones, controlling the angle, blade profile and how much steel we remove.',
-      ),
-      icon: ShieldCheck,
-    },
-    {
-      step: '4',
-      title: t('Retour & betaling', 'Return and payment'),
-      desc: t(
-        'Je messen weer op tijd op de snijplank. Betaalwijze en eventuele factuurgegevens stemmen we vooraf duidelijk af.',
-        'Get your knives back in time for service. We agree the payment method and any invoicing details with you in advance.',
-      ),
-      icon: FileText,
-    },
-  ];
-
-  const appointmentSteps = [
-    { title: t('Vertel wat je wilt laten slijpen', 'Tell us what you’d like sharpened'), text: t(
-      'Geef het aantal messen, de soorten messen en eventuele schade door. Noem ook wanneer je de messen weer nodig hebt.',
-      'Let us know how many knives you have, what types they are and whether there’s any damage. Tell us when you need them back.',
-    ) },
-    { title: t('Breng je messen naar Utrecht', 'Bring your knives to Utrecht'), text: t(
-      'Kies ‘Zelf langskomen’ in het formulier. We spreken samen af wanneer je de messen brengt.',
-      'Choose ‘Drop off in Utrecht’ in the form. We’ll arrange a time for you to bring your knives.',
-    ) },
-    { title: t('Haal je messen weer op', 'Collect your knives'), text: t(
-      'We bevestigen het ophaalmoment vooraf, zodat je weet wanneer de messen weer beschikbaar zijn voor je keuken.',
-      'We confirm the collection time in advance so you know when the knives will be back in your kitchen.',
-    ) },
-  ];
-
-  // 5 Veelgestelde vragen voor Horeca & Horecaklanten
   const faqs = [
     {
       question: t('Kunnen jullie het ophalen rond onze service plannen?', 'Can you arrange collection around our service?'),
@@ -160,8 +71,8 @@ export const HorecaPage: React.FC = () => {
               <h1>{t('Koksmessen laten slijpen voor horeca', 'Knife sharpening for restaurants')}</h1>
               <p>
                 {t(
-                  'Wij slijpen jullie messen met de hand op Japanse slijpstenen. Horecaklanten uit heel Nederland kunnen hun messen op afspraak in Utrecht brengen en ophalen. Binnen Utrecht is ook lokale haal- en brengservice mogelijk.',
-                  'We sharpen your kitchen knives by hand on Japanese whetstones. Restaurants across the Netherlands can drop off and collect knives in Utrecht by appointment. We can also arrange collection and return delivery within Utrecht.',
+                  'We slijpen jullie koksmessen met de hand op Japanse slijpstenen. Meestal zijn ze binnen 24 tot 48 uur terug. We spreken vooraf af wat het kost en wanneer jullie ze weer nodig hebben.',
+                  'We sharpen your chef’s knives by hand on Japanese whetstones. They’re usually back within 24 to 48 hours. We agree on the price and return time in advance.',
                 )}
               </p>
               <div className="mates-actions">
@@ -204,125 +115,37 @@ export const HorecaPage: React.FC = () => {
           ]}
         />
 
-        <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#E8EFE8" toColor="#F7F4EC" variant="scalloped" />
-
-        <section className="home-benefits home-block">
-          <div className="home-width">
-            <h2>{t('Zo werkt onze slijpservice voor horeca', 'How sharpening for restaurants works')}</h2>
-            <div className="mt-7 grid gap-4 md:grid-cols-3 lg:mt-10 lg:gap-6">
-              {stepsBefore.map((item) => (
-                <div key={item.num} className="price-step">
-                  <span className="home-number">{item.num}</span>
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <OrganicSectionDivider fromColor="#F7F4EC" middleColor="#F9E4DE" toColor="#FFFFFF" variant="rolling" mirror />
-
-        <section aria-labelledby={language === 'nl' ? 'horeca-slijpresultaten' : undefined} className="home-block horeca-results">
-          {language === 'nl' && (
-            <div className="home-width mb-7">
-              <h2 id="horeca-slijpresultaten">Koksmessen na een slijpbeurt</h2>
-              <p className="home-description max-w-3xl">
-                Bekijk het resultaat van handmatig messenslijpen. Van westerse koksmessen tot Japanse santoku’s, ook voor restaurants en andere horecakeukens.
-              </p>
-            </div>
-          )}
-          <ResultatenSlider />
-        </section>
-
-        <section aria-labelledby="horeca-buiten-utrecht" className="home-block craft-process horeca-appointment">
-          <div className="home-width grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-            <div>
-              <h2 id="horeca-buiten-utrecht" className="scroll-mt-28">
-                <span className="block">{t('Horeca buiten Utrecht?', 'Outside Utrecht?')}</span>{' '}
-                {t('Breng je koksmessen op afspraak', 'Drop off your knives by appointment')}
-              </h2>
-              <p className="mt-5 max-w-lg leading-relaxed">
-                {t(
-                  'Ook voor restaurants uit Amsterdam en de rest van Nederland slijpen we koksmessen met de hand. Je brengt en haalt je messen op afspraak in Utrecht.',
-                  'We sharpen chef’s knives by hand for restaurants in Amsterdam and across the Netherlands. Drop off and collect your knives in Utrecht at an agreed time.',
-                )}
-              </p>
-              <a href="#zakelijk-formulier" className="home-button group mt-6">
-                {t('Naar het horecaformulier', 'Go to the restaurant enquiry form')}
-                <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </a>
-            </div>
-            <ol role="list" className="craft-steps">
-              {appointmentSteps.map((step, index) => (
-                <li key={step.title}>
-                  <span aria-hidden="true">{index + 1}</span>
-                  <div className="pt-0.5">
-                    <h3>{step.title}</h3>
-                    <p className="mt-2 leading-relaxed text-[#657068]">{step.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
       </div>
 
       {/* Keep the V1 quote form and its widget behaviour outside the redesign. */}
-      <section ref={quoteSectionRef} className="peer px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <section ref={quoteSectionRef} className="peer px-4 pt-5 pb-10 sm:px-6 sm:py-12 lg:px-8">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-8 text-left sm:mb-12">
-            <h2 id="zakelijk-formulier" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} tabIndex={-1} className="scroll-mt-28 font-heading text-3xl font-bold text-[#3B7F4B] focus:outline-none sm:scroll-mt-32 sm:text-4xl">{t('Vraag een offerte aan voor het slijpen van koksmessen', 'Request a quote for sharpening your chef’s knives')}</h2>
+          <div className="mb-6 text-left">
+            <h2 id="zakelijk-formulier" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} tabIndex={-1} className="scroll-mt-28 font-heading text-3xl font-bold text-[#3B7F4B] focus:outline-none sm:scroll-mt-32 sm:text-4xl">{t('Offerte voor jullie keuken', 'A quote for your kitchen')}</h2>
+            <p id="horeca-buiten-utrecht" className="mt-3 max-w-3xl scroll-mt-32 leading-relaxed text-[#435b49]">
+              {t('In Utrecht halen en bezorgen we op afspraak. Van buiten Utrecht? Kies ‘Zelf langskomen’. We spreken af wanneer je de messen in Utrecht brengt en weer ophaalt.', 'In Utrecht we collect and deliver by appointment. Outside Utrecht? Choose ‘Drop off in Utrecht’ and arrange a time to bring and collect your knives.')}
+            </p>
           </div>
 
           <div className="sm:rounded-[2.5rem] sm:border sm:border-[#d9e1d7] sm:bg-white sm:p-8 sm:shadow-sm lg:p-10">
             <ZakelijkFormulier />
           </div>
-
-          {/* Duidelijke zakelijke prijslijst op bijbehorende stijlvolle wijze onder het formulier */}
-          <HorecaPrijslijst illustrated />
         </div>
       </section>
 
       <div className="home craft pricing">
-        <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#A9C89E" toColor="#244A30" variant="calm" />
-
-        <section className="home-steps home-block">
-          <div className="home-width">
-            <h2>{t('Wat gebeurt er na je aanvraag?', 'What happens after you enquire?')}</h2>
-            <ol className="mt-7 grid gap-4 sm:grid-cols-2 lg:mt-10 xl:grid-cols-4">
-              {postOrderSteps.map(({ step, title, desc, icon: Icon }) => (
-                <li key={step}>
-                  <div className="flex items-center justify-between">
-                    <span className="home-number">{step}</span>
-                    <Icon strokeWidth={1.75} className="size-6 text-[#3B7F4B]" aria-hidden="true" />
-                  </div>
-                  <h3>{title}</h3>
-                  <p>{desc}</p>
-                </li>
-              ))}
-            </ol>
+        <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#A9C89E" toColor="#FFFFFF" variant="calm" />
+        <section aria-labelledby="horeca-slijpresultaten" className="home-block horeca-results">
+          <div className="home-width mb-7">
+            <h2 id="horeca-slijpresultaten">{t('Koksmessen na een slijpbeurt', 'Freshly sharpened chef’s knives')}</h2>
           </div>
+          <ResultatenSlider />
         </section>
-
-        <OrganicSectionDivider fromColor="#244A30" middleColor="#A9C89E" toColor="#FFFFFF" variant="scalloped" mirror />
 
         <section id="faq" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} className="home-faq home-block scroll-mt-24">
           <div className="home-width grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
-              <h2>{t('Veelgestelde vragen over messen slijpen voor horeca', 'FAQs about knife sharpening for restaurants')}</h2>
-              <p className="home-description">
-                {t(
-                  'Hier vind je direct antwoord op de meest gestelde vragen van chefs en ondernemers over planning, Japanse slijpstenen, prijzen en betaling.',
-                  'Answers to common questions from chefs and restaurant owners about scheduling, Japanese whetstones, prices and payment.',
-                )}
-              </p>
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="home-link">
-                <span>{t('Bespreek direct via WhatsApp met Teun of Mike', 'Talk to Teun or Mike on WhatsApp')}</span>
-                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-              </a>
+              <h2>{t('Veelgestelde vragen van chefs', 'Questions from chefs')}</h2>
             </div>
             <div>
               {faqs.map((faq) => (

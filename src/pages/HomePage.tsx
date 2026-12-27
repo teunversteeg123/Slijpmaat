@@ -20,7 +20,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const { t, paths } = useTranslation();
   const quickSteps = [
     { title: t('Plan je slijpbeurt', 'Book a sharpening'), text: t('Kies je messen en stuur je aanvraag eenvoudig via WhatsApp.', 'Choose your knives and send your request via WhatsApp.') },
-    { title: t('Wij halen ze op', 'We collect your knives'), text: t('We spreken een duidelijk ophaalmoment in Utrecht met je af.', 'We agree a convenient collection time in Utrecht with you.') },
+    { title: t('Wij halen ze op', 'We collect your knives'), text: t('We maken een duidelijke afspraak met je.', 'We agree on a pickup time with you.') },
     { title: t('Met de hand geslepen', 'Sharpened by hand'), text: t(
       'We slijpen zorgvuldig op Japanse slijpstenen en stroppen de snede af.',
       'We sharpen carefully on Japanese whetstones and finish the edge on a leather strop.',
@@ -199,7 +199,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
       <TrustBar
-        className="home-trust home-highlights"
+        className="home-trust"
         items={[
           {
             icon: <UIcon name="knife-kitchen" />,

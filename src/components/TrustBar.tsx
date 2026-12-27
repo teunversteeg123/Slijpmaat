@@ -22,7 +22,7 @@ export const TrustBar = ({ items, className = '', showRating: _showRating = fals
   const itemPadding = compact ? 'sm:px-4' : 'sm:px-5';
 
   return (
-    <section aria-label={t('Zekerheden', 'Service highlights')} className={`relative z-20 px-4 ${sectionSpacing} sm:px-6 lg:px-8 ${className}`}>
+    <section aria-label={t('Zekerheden', 'Service highlights')} className={`home-highlights relative z-20 px-4 ${sectionSpacing} sm:px-6 lg:px-8 ${className}`}>
       <div className={`mx-auto ${maxWidth} rounded-2xl border border-[#d9e1d7]/70 bg-white/95 px-6 py-4 shadow-[0_4px_24px_rgba(36,74,48,0.04)] backdrop-blur-xs`}>
         <div className="grid gap-4 sm:grid-cols-3 sm:gap-0">
           <div className={`flex flex-wrap items-center gap-2 sm:justify-center sm:border-r sm:border-[#d9e1d7]/70 ${itemPadding}`}>

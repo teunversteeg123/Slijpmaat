@@ -258,7 +258,7 @@
   .area-drop .home-button { padding-inline: 1rem; width: 100%; text-align: center; }
   .area-result { font-size: .95rem; }
   .area-next { column-gap: .85rem; }
-  .area .home-trust .grid > div { padding-block: .75rem; }
+
 }
 @media (width < 29rem) {
   .area-fields { gap: .3rem; padding-left: .75rem; }
