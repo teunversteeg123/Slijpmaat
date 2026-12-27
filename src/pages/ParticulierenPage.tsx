@@ -39,40 +39,32 @@ export const ParticulierenPage: React.FC = () => {
 
   const postOrderSteps = [
     {
-      step: '01',
       title: t('Persoonlijke afstemming via WhatsApp', 'Arrange the details on WhatsApp'),
       desc: t(
         'Zodra je jouw bestelling verstuurt, reageert Teun of Mike vlot om het ophaaltijdvak of afgiftemoment met je af te stemmen.',
         'When you send your order, Teun or Mike will get back to you promptly to agree a collection window or drop-off time.',
       ),
-      icon: 'comment-alt',
     },
     {
-      step: '02',
       title: t('Messen veilig meegeven', 'Pack your knives safely'),
       desc: t(
         'Rol je messen simpelweg in een schone theedoek of krant. Onze koerier heeft zelf ook veilige transporttassen bij zich.',
         'Wrap your knives in a clean tea towel or newspaper. Our courier brings a secure transport bag as well.',
       ),
-      icon: 'box-alt',
     },
     {
-      step: '03',
       title: t('Met de hand geslepen op Japanse slijpstenen', 'Sharpened by hand on Japanese whetstones'),
       desc: t(
         'Wij werken vanuit huis in Utrecht. Hier beoordelen we de snede zorgvuldig, slijpen we op Japanse slijpstenen en stroppen we af op leer.',
         'We work from home in Utrecht. We inspect the edge carefully, sharpen it on Japanese whetstones and finish it on leather.',
       ),
-      icon: 'knife-kitchen',
     },
     {
-      step: '04',
       title: t('Vlijmscherp terug & achteraf betalen', 'Get your knives back sharp and pay afterwards'),
       desc: t(
         'Doorgaans staan we binnen 24-48 uur weer op de stoep met scherpe messen. Betalen kan met contant, Tikkie of een betaalverzoek.',
         'We’re usually back at your door with your sharpened knives within 24–48 hours. You can pay in cash, via Tikkie or with a payment request.',
       ),
-      icon: 'credit-card',
     },
   ];
 
@@ -235,16 +227,16 @@ export const ParticulierenPage: React.FC = () => {
 
         <OrganicSectionDivider fromColor="#FFFFFF" middleColor="#A9C89E" toColor="#244A30" variant="scalloped" />
 
-        <section className="home-steps home-block">
+        <section className="home-steps home-block home-route" id="na-bestelling">
           <div className="home-width">
-            <h2>{t('Wat gebeurt er na je bestelling?', 'What happens after you order?')}</h2>
-            <ol className="mt-7 grid gap-4 sm:grid-cols-2 lg:mt-10 xl:grid-cols-4">
-              {postOrderSteps.map((step) => (
-                <li key={step.step}>
-                  <div className="flex items-center justify-between">
-                    <span className="home-number">{step.step}</span>
-                    <UIcon name={step.icon} className="text-2xl text-[#3B7F4B]" />
-                  </div>
+            <div className="mb-10 max-w-2xl sm:mb-12">
+              <h2>{t('Wat gebeurt er na je bestelling?', 'What happens after you order?')}</h2>
+            </div>
+
+            <ol className="steps-route">
+              {postOrderSteps.map((step, index) => (
+                <li key={step.title}>
+                  <span className="home-number">{index + 1}</span>
                   <h3>{step.title}</h3>
                   <p>{step.desc}</p>
                 </li>
