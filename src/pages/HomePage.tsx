@@ -199,11 +199,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
       <TrustBar
-        className="home-trust"
+        className="home-trust home-highlights"
         items={[
           {
-            icon: <UIcon name="clock-three" />,
-            text: <>{t('Vaak binnen', 'Often back within')} <strong>{t('24 tot 48 uur weer retour', '24 to 48 hours')}</strong></>,
+            icon: <UIcon name="knife-kitchen" />,
+            text: <>{t('Gratis', 'Free')} <strong>{t('leenmessen', 'loan knives')}</strong></>,
           },
           {
             icon: <UIcon name="marker" />,
@@ -212,7 +212,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         ]}
       />
 
-      <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#E8EFE8" toColor="#F7F4EC" variant="calm" />
+      <OrganicSectionDivider fromColor="#FFFFFF" middleColor="#E8EFE8" toColor="#F7F4EC" variant="calm" />
 
       <section className="home-choices home-block">
         <div className="home-width">
@@ -246,7 +246,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <span className="flex-1 min-w-0">
                 <span className="home-choice-title">{t('Voor horeca', 'For restaurants')}</span>
                 <span className="home-choice-link">
-                  {t('Messen laten slijpen voor horeca ', 'Knife sharpening for restaurants ')}<UIcon name="arrow-small-right" className="text-lg transition-transform duration-200 group-hover:translate-x-1.5" aria-hidden="true" />
+                  {t('Naar horeca ', 'For restaurants ')}<UIcon name="arrow-small-right" className="text-lg transition-transform duration-200 group-hover:translate-x-1.5" aria-hidden="true" />
                 </span>
               </span>
             </a>

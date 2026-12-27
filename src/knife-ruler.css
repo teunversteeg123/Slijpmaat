@@ -1,10 +1,5 @@
 .kr { background: white; text-align: center; }
-#kr-instructions {
-  margin: 1rem auto 1.8rem;
-  color: #435b49;
-  font-size: clamp(1rem, 1.35vw, 1.18rem);
-  text-wrap: balance;
-}
+.kr-bench { margin-top: clamp(1.3rem, 3vw, 2rem); }
 .kr-bench {
   padding: clamp(1.4rem, 3vw, 2.4rem) clamp(1.6rem, 5vw, 4.5rem);
   border-radius: clamp(1.25rem, 3vw, 2rem);
@@ -15,15 +10,7 @@
 }
 .kr-tool { position: relative; isolation: isolate; }
 .kr-drawing { position: relative; padding-top: 2.65rem; }
-.kr-drawing::before,
-.kr-cursor::before {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  top: 2.3rem;
-  left: var(--zero);
-  border-left: 1.5px dashed #60836b;
-}
+
 .kr-knife {
   display: block;
   width: 100%;
@@ -31,7 +18,6 @@
   filter: drop-shadow(0 .8cqi .65cqi #25332242) drop-shadow(0 .14cqi .1cqi #25332235);
 }
 .kr-cursor { position: absolute; inset: 0; }
-.kr-cursor::before { left: var(--tip); border-color: #b94f32; }
 .kr-cursor::after {
   content: '';
   position: absolute;
@@ -69,7 +55,7 @@
 .kr-rule {
   position: relative;
   height: clamp(2.7rem, 6cqi, 4rem);
-  padding-top: clamp(1.12rem, 2.9cqi, 1.9rem);
+
   font: 700 clamp(.73rem, 1.6cqi, 1rem)/1.2 var(--font-heading);
   font-variant-numeric: tabular-nums;
 }
@@ -81,15 +67,7 @@
   background: #f7f4ec;
   box-shadow: inset 0 1px #fff, 0 3px #cfbf9c, 0 6px 9px #25332223;
 }
-.kr-rule::after {
-  content: '';
-  position: absolute;
-  left: var(--zero);
-  top: 0;
-  right: 0;
-  height: 23%;
-  background: linear-gradient(to right, #526d57 1px, transparent 1px) left top / calc(100% / 30) 100%;
-}
+
 .kr-unit {
   position: absolute;
   left: 10%;
@@ -109,14 +87,13 @@
   box-shadow: inset 0 3px 1px #c3b898, 0 1px white;
   background: #e6efe2;
 }
-.kr-mark { position: absolute; transform: translateX(-50%); }
-.kr-mark::before {
-  content: '';
+.kr-scale { position: absolute; inset: 0 0 auto; overflow: visible; }
+.kr-number {
   position: absolute;
-  left: 50%;
-  bottom: 125%;
-  height: clamp(.9rem, 2.35cqi, 1.6rem);
-  border-left: 1.5px solid currentColor;
+  top: 19px;
+  transform: translateX(-50%);
+  color: #244a30;
+  font-variant-numeric: tabular-nums;
 }
 /* A native range handles touch and keyboard use. The thumb's centre travels
    from the first selectable centimetre to the last tick. */
@@ -162,8 +139,7 @@
 .kr-rates button[aria-pressed="true"] strong { color: #3b7f4b; }
 .kr-rates svg { visibility: hidden; color: white; background: #3b7f4b; padding: 2px; border-radius: 50%; }
 .kr-rates [aria-pressed="true"] svg { visibility: visible; }
-#kr-note { color: #576b5d; font-size: .86rem; margin-block: 1.1rem 1.55rem; text-wrap: balance; }
-.kr-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: .5rem 1.9rem; }
+.kr-actions { margin-top: 1.6rem; display: flex; align-items: center; flex-wrap: nowrap; justify-content: center; gap: .5rem 1.9rem; }
 @media (hover: hover) {
   .kr-rates button:hover { border-color: #81a185; }
   .kr-tool:hover .kr-cursor span { background: #a74429; }
@@ -177,7 +153,6 @@
   .kr-rates svg { width: .87rem; height: .87rem; }
   .kr-cursor span { width: 5.35rem; height: 2rem; font-size: .88rem; }
   .kr-drawing { padding-bottom: .65rem; }
-  .kr-drawing::before, .kr-cursor::before { top: 2rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .kr-rates button { transition: border-color .2s; }

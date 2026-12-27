@@ -41,6 +41,7 @@
 }
 .home-description { margin-top: 1.4rem; }
 
+.home-hero:has(.home-cover) + .home-trust { background: white; }
 .home-trust, .home-team { background: var(--neutral); }
 .home-choices, .home-benefits { background: var(--paper); }
 
@@ -85,9 +86,9 @@
   width: 100%;
   aspect-ratio: 1.72;
   object-fit: cover;
-  filter: brightness(1.055);
-  mix-blend-mode: multiply;
-  mask-image: linear-gradient(transparent, black 12%, black 87%, transparent);
+  filter: brightness(1.065);
+  mask-image: linear-gradient(transparent, black 12%, black 87%, transparent), linear-gradient(to left, transparent, black 4%);
+  mask-composite: intersect;
 }
 .home-knife .mates-rays { top: 9%; left: 49%; width: 9%; }
 .home-hero .mates-intro {
@@ -493,12 +494,85 @@
   .home-knife { margin-top: 1.3rem; }
   .home-trust > div { width: min(100%, 26rem); }
   .home-trust .grid > div { justify-content: start; padding: .85rem 1.2rem; border-radius: 1.25rem; }
+  .home-highlights .grid {
+    gap: 0;
+    padding-inline: clamp(.65rem, 3.5vw, 1rem);
+    background: white;
+    border: 1px solid var(--slijpmaat-border);
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 16px #244a300a;
+  }
+  .home-highlights .grid > div {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: .7rem;
+    padding: .62rem 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .home-highlights .grid > div + div { border-top: 1px solid var(--slijpmaat-border); }
+  .home-highlights .grid > div > :first-child,
+  .home-highlights .grid > div > svg:first-child {
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: .5rem;
+    font-size: 1.1rem;
+  }
+  .home-highlights .grid > div:first-child > span.text-sm,
+  .home-highlights .grid [role="img"] { align-self: center; }
+  .home-highlights [role="img"] svg { width: .88rem; height: .88rem; }
+  .home-highlights strong,
+  .home-highlights .grid > div:first-child > span.text-sm {
+    display: inline;
+    font-size: .96rem;
+    white-space: nowrap;
+  }
   .home-choice { border-radius: 1.5rem; padding: 1.2rem; }
   .home-choice-link { font-size: .87rem; }
   .home-benefits article { border-radius: 1.5rem; }
   .home [aria-labelledby="instagram-reels-title"] > div { width: 100%; }
-  .home .reels-phone::before { inset-inline: -10%; }
+
 }
 @media (prefers-reduced-motion: reduce) {
   .home :is(button, a, i, .home-option) { transition: none; }
+}
+
+@media (max-width: 46rem) {
+  .home .home-hero .mates-actions:not(:has(.home-options)), .home .kr-actions {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    gap: clamp(.55rem, 3vw, 1rem);
+    font-size: clamp(.8rem, 3.65vw, .96rem);
+    line-height: 1.2;
+  }
+  .home .home-hero .mates-actions :is(.mates-button,.mates-app),
+  .home .kr-actions :is(.home-button,.home-link) {
+    font-size: inherit;
+    gap: .35rem;
+    min-height: 3rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .home .home-hero .mates-button, .home .kr-actions .home-button { padding-inline: 3.5vw; }
+  .home .kr-actions .home-button { flex-shrink: 0; }
+  .home .kr-actions .home-link { max-width: 11em; }
+}
+@media (max-width: 23rem) {
+  .home .home-hero .mates-actions :is(i,svg), .home .kr-actions svg { display: none; }
+}
+
+@media (width < 64rem) {
+  .home .reels-phone::before {
+    inset: 50% auto auto 50%;
+    width: 124%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
 }

@@ -13,7 +13,7 @@ const min = 5;
 const max = 30;
 const width = origin + max * unit;
 const position = (cm: number) => `${100 * (origin + cm * unit) / width}%`;
-const marks = Array.from({ length: max / 5 + 1 }, (_, index) => index * 5);
+const marks = Array.from({ length: max + 1 }, (_, index) => index);
 const samples = [12, 18, 21, 27];
 
 function ChefsKnife({ length }: { length: number }) {
@@ -86,10 +86,9 @@ export function KnifeRuler({ onNavigate }: { onNavigate: (page: PageId, sectionI
     <section id="home-prijzen" className="kr home-block scroll-mt-24" aria-labelledby="kr-title">
       <div className="home-width">
         <h2 id="kr-title">{t('Wat kost jouw slijpbeurt?', 'How much does sharpening cost?')}</h2>
-        <p id="kr-instructions">{t('Meet alleen het lemmet. Sleep de punt van het mes naar de gemeten lengte.', 'Measure just the blade. Slide the tip of the knife to match its length.')}</p>
 
         <div className="kr-bench">
-          <div className="kr-tool" style={{ '--tip': position(length), '--zero': position(0), '--min': position(min) } as CSSProperties}>
+          <div className="kr-tool" style={{ '--tip': position(length), '--min': position(min) } as CSSProperties}>
             <div className="kr-drawing" aria-hidden="true">
               <ChefsKnife length={length} />
               <div className="kr-cursor">
@@ -98,11 +97,19 @@ export function KnifeRuler({ onNavigate }: { onNavigate: (page: PageId, sectionI
             </div>
             <div className="kr-rule" aria-hidden="true">
               <span className="kr-unit">cm</span>
-              {marks.map(cm => <span className="kr-mark" key={cm} style={{ left: position(cm) }}>{cm}</span>)}
+              <svg className="kr-scale" width="100%" height="16" focusable="false">
+                {marks.map(cm => (
+                  <line key={cm} x1={position(cm)} x2={position(cm)} y1="0"
+                    y2={cm % 5 === 0 ? 16 : 9} stroke="#244a30" strokeWidth={cm % 5 === 0 ? 2 : 1} />
+                ))}
+              </svg>
+              {marks.filter(cm => cm % 5 === 0).map(cm => (
+                <span key={cm} className="kr-number" style={{ left: position(cm) }}>{cm}</span>
+              ))}
             </div>
             <input type="range" min={min} max={max} step="1" value={length}
               onChange={event => setLength(event.currentTarget.valueAsNumber)}
-              aria-label={t('Lengte van het lemmet', 'Blade length')} aria-describedby="kr-instructions kr-note"
+              aria-label={t('Lengte van het lemmet', 'Blade length')}
               aria-valuetext={`${length} cm, ${rates[active].name}, ${price(active)}`} />
           </div>
         </div>
@@ -115,7 +122,6 @@ export function KnifeRuler({ onNavigate }: { onNavigate: (page: PageId, sectionI
             </button>
           ))}
         </div>
-        <p id="kr-note">{t('Basistarief per mes, inclusief btw. De meetlat is niet op schaal.', 'Base price per knife, including VAT. The ruler is not to scale.')}</p>
         <div className="kr-actions">
           <a className="home-button" href={`${paths.particulieren}#calculator`} onClick={event => navigate(event, 'particulieren', 'calculator')}>
             {t('Bereken mijn totaal', 'Calculate my total')}<ArrowRight size={19} aria-hidden="true" />
