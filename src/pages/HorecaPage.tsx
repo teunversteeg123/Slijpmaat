@@ -24,6 +24,26 @@ export const HorecaPage: React.FC = () => {
   ));
   const quoteSectionRef = useRef<HTMLElement>(null);
 
+  const steps = [
+    {
+      title: t('Vraag een offerte aan', 'Request a quote'),
+      text: t('Geef aan hoeveel messen jullie hebben en wanneer je ze weer nodig hebt.', 'Tell us how many knives you have and when you need them back.'),
+    },
+    {
+      id: 'horeca-buiten-utrecht',
+      title: t('Ophalen of langsbrengen', 'Collection or drop-off'),
+      text: t('In Utrecht halen we de messen op. Van buiten de stad? Breng ze op afspraak naar Utrecht.', 'We collect within Utrecht. From outside the city, drop off your knives in Utrecht by appointment.'),
+    },
+    {
+      title: t('Met de hand geslepen', 'Sharpened by hand'),
+      text: t('We slijpen elk mes op Japanse slijpstenen en werken de snede af op leer.', 'We sharpen each knife on Japanese whetstones and finish the edge on leather.'),
+    },
+    {
+      title: t('Terug in de keuken', 'Back in the kitchen'),
+      text: t('Meestal zijn jullie messen binnen 24 tot 48 uur weer klaar. We spreken de planning vooraf af.', 'Your knives are usually ready within 24 to 48 hours. We agree on timing in advance.'),
+    },
+  ];
+
   const faqs = [
     {
       question: t('Kunnen jullie het ophalen rond onze service plannen?', 'Can you arrange collection around our service?'),
@@ -71,8 +91,8 @@ export const HorecaPage: React.FC = () => {
               <h1>{t('Koksmessen laten slijpen voor horeca', 'Knife sharpening for restaurants')}</h1>
               <p>
                 {t(
-                  'We slijpen jullie koksmessen met de hand op Japanse slijpstenen. Meestal zijn ze binnen 24 tot 48 uur terug. We spreken vooraf af wat het kost en wanneer jullie ze weer nodig hebben.',
-                  'We sharpen your chef’s knives by hand on Japanese whetstones. They’re usually back within 24 to 48 hours. We agree on the price and return time in advance.',
+                  'We plannen de slijpbeurt rond jullie service. Je krijgt vooraf een offerte en kunt gratis leenmessen aanvragen.',
+                  'We schedule sharpening around your kitchen service. We’ll quote upfront and you can request free loan knives.',
                 )}
               </p>
               <div className="mates-actions">
@@ -114,7 +134,28 @@ export const HorecaPage: React.FC = () => {
             },
           ]}
         />
+      </div>
+      <div className="home">
+        <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#A9C89E" toColor="#244A30" variant="calm" />
+        <section className="home-steps home-block home-route" id="horeca-stappen">
+          <div className="home-width">
+            <div className="mb-10 max-w-2xl sm:mb-12">
+              <h2>{t('Eenvoudig van bot naar vlijmscherp', 'From dull to razor sharp')}</h2>
+            </div>
 
+            <ol className="steps-route">
+              {steps.map((step, index) => (
+                <li key={step.title} id={step.id} className="scroll-mt-32">
+                  <span className="home-number">{index + 1}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <OrganicSectionDivider fromColor="#244A30" middleColor="#A9C89E" toColor="#FAFAF8" variant="rolling" mirror />
       </div>
 
       {/* Keep the V1 quote form and its widget behaviour outside the redesign. */}
@@ -122,9 +163,6 @@ export const HorecaPage: React.FC = () => {
         <div className="mx-auto max-w-6xl">
           <div className="mb-6 text-left">
             <h2 id="zakelijk-formulier" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} tabIndex={-1} className="scroll-mt-28 font-heading text-3xl font-bold text-[#3B7F4B] focus:outline-none sm:scroll-mt-32 sm:text-4xl">{t('Offerte voor jullie keuken', 'A quote for your kitchen')}</h2>
-            <p id="horeca-buiten-utrecht" className="mt-3 max-w-3xl scroll-mt-32 leading-relaxed text-[#435b49]">
-              {t('In Utrecht halen en bezorgen we op afspraak. Van buiten Utrecht? Kies ‘Zelf langskomen’. We spreken af wanneer je de messen in Utrecht brengt en weer ophaalt.', 'In Utrecht we collect and deliver by appointment. Outside Utrecht? Choose ‘Drop off in Utrecht’ and arrange a time to bring and collect your knives.')}
-            </p>
           </div>
 
           <div className="sm:rounded-[2.5rem] sm:border sm:border-[#d9e1d7] sm:bg-white sm:p-8 sm:shadow-sm lg:p-10">
