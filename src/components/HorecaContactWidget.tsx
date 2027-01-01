@@ -21,7 +21,7 @@ export function HorecaContactWidget({ protectedSectionRef }: HorecaContactWidget
     if (!page || isDismissed) return;
 
     // Observe the bottom corner occupied by the expanded widget and its close button.
-    const actions = page.querySelectorAll('.mates-button, .home-button, .home-faq summary, .home-faq a, #horeca-contact a, [aria-labelledby="zakelijke-prijslijst"]');
+    const actions = page.querySelectorAll('.mates-button, .home-button, .home-faq summary, .home-faq a, #horeca-contact a, #horeca-prijzen');
     let observer: IntersectionObserver;
     const observeCorner = () => {
       observer?.disconnect();

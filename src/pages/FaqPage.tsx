@@ -1,18 +1,13 @@
 import { useTranslation } from '../context/language';
 import React from 'react';
 import { UIcon } from '../components/ui/UIcon';
-import { PageId } from '../types';
 import { SlijpmaatFaqSection } from '../components/SlijpmaatFaqSection';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { TrustBar } from '../components/TrustBar';
 import { createWhatsAppUrl } from '../utils/contact';
 
-interface FaqPageProps {
-  onNavigate: (page: PageId) => void;
-}
-
-export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
-  const { t } = useTranslation();
+export const FaqPage: React.FC = () => {
+  const { t, paths } = useTranslation();
   const whatsappUrl = createWhatsAppUrl(t("Hoi Teun en Mike, ik heb een vraag over het slijpen van mijn messen!", "Hi Teun and Mike, I have a question about getting my knives sharpened!"));
 
   return (
@@ -22,13 +17,13 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
           <div className="mates-intro">
             <h1>{t("Veelgestelde vragen over messen slijpen", "Knife sharpening frequently asked questions")}</h1>
             <p>
-              {t("Van veilig verpakken tot ophalen, soorten messen en het slijpproces zelf. Hieronder vind je alle antwoorden overzichtelijk bij elkaar.", "Find answers about packing knives safely, collection, the knives we accept and how we sharpen them.")}
+              {t("Wat kost een slijpbeurt? Welke messen kun je laten slijpen en wanneer krijg je ze terug? Hier lees je ook hoe je ze veilig meegeeft.", "How much does sharpening cost? Which knives do we sharpen and when will you get them back? Find out how to pack them safely, too.")}
             </p>
             <div className="mates-actions">
-              <button type="button" onClick={() => onNavigate('particulieren')} className="mates-button group">
+              <a href={`${paths.particulieren}#calculator`} className="mates-button group">
                 <span>{t("Plan een slijpbeurt", "Book a sharpening")}</span>
                 <UIcon name="arrow-small-right" className="text-lg transition-transform group-hover:translate-x-1" />
-              </button>
+              </a>
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mates-app">
                 <UIcon brand name="whatsapp" className="text-xl" aria-hidden="true" />
                 <span>{t("Stel je vraag via WhatsApp", "Ask on WhatsApp")}</span>
@@ -73,7 +68,10 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
             <div>
               <h2>{t("Snel naar het antwoord dat je zoekt", "Find the answer you need")}</h2>
               <p>
-                {t("Open een vraag om het antwoord te lezen. Staat jouw vraag er niet tussen? Stuur Teun of Mike gerust direct een WhatsApp-bericht.", "Open a question to read the answer. Can’t find what you’re looking for? Send Teun or Mike a message on WhatsApp.")}
+                <a className="font-semibold underline underline-offset-4" href={`${paths.particulieren}#calculator`}>{t('Bereken je slijpkosten', 'Calculate your sharpening costs')}</a>
+                {t(' of ', ' or ')}
+                <a className="font-semibold underline underline-offset-4" href={`${paths['ophalen-bezorgen']}#postcodecheck`}>{t('check je postcode', 'check your postcode')}</a>
+                {t(' voor ophalen en bezorgen. Heb je nog een vraag? App Teun of Mike gerust.', ' for collection and delivery. Still have a question? Message Teun or Mike.')}
               </p>
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="home-button">
                 <UIcon name="whatsapp" brand />

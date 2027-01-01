@@ -6,8 +6,11 @@ import { ResultatenSlider } from '../components/ResultatenSlider';
 import { ZakelijkFormulier } from '../components/ZakelijkFormulier';
 import { TrustBar } from '../components/TrustBar';
 import { HorecaContactWidget } from '../components/HorecaContactWidget';
+import { KnifeRuler } from '../components/knife-ruler';
 import { createWhatsAppUrl } from '../utils/contact';
-import { isLocalHorecaSlug, localHorecaLocations, localHorecaPath } from '../data/local-horeca';
+import { formatEuro } from '../utils/format';
+import { getPrices } from '../data/site-data-en';
+import { isLocalHorecaSlug, localHorecaLocations, localHorecaPath, type LocalHorecaSlug } from '../data/local-horeca';
 import { UIcon } from '../components/ui/UIcon';
 import {
   ArrowRight,
@@ -16,9 +19,19 @@ import {
   Phone,
 } from 'lucide-react';
 
-export const HorecaPage: React.FC = () => {
-  const { t, language } = useTranslation();
-  const whatsappUrl = createWhatsAppUrl(t(
+type LocalHoreca = {
+  slug: LocalHorecaSlug;
+  place: string;
+  intro: string;
+  visitDetails: string;
+  whatsappUrl: string;
+  faqs: { question: string; answer: React.ReactNode }[];
+};
+
+export const HorecaPage: React.FC<{ local?: LocalHoreca }> = ({ local }) => {
+  const { t, language, paths } = useTranslation();
+  const prices = getPrices(language);
+  const whatsappUrl = local?.whatsappUrl ?? createWhatsAppUrl(t(
     'Hoi Slijpmaat, ik wil graag overleggen over het slijpen van onze horecamessen.',
     'Hi Slijpmaat, I’d like to discuss sharpening the knives in our professional kitchen.',
   ));
@@ -27,12 +40,14 @@ export const HorecaPage: React.FC = () => {
   const steps = [
     {
       title: t('Vraag een offerte aan', 'Request a quote'),
-      text: t('Geef aan hoeveel messen jullie hebben en wanneer je ze weer nodig hebt.', 'Tell us how many knives you have and when you need them back.'),
+      text: t('Hoeveel messen zijn het en van welk type? Vermeld ook eventuele schade en wanneer je ze weer nodig hebt.', 'List the number and types of knives, any damage and when you need them back.'),
     },
     {
       id: 'horeca-buiten-utrecht',
-      title: t('Ophalen of langsbrengen', 'Collection or drop-off'),
-      text: t('In Utrecht halen we de messen op. Van buiten de stad? Breng ze op afspraak naar Utrecht.', 'We collect within Utrecht. From outside the city, drop off your knives in Utrecht by appointment.'),
+      title: local ? t('Brengen in Utrecht', 'Drop off in Utrecht') : t('Ophalen of langsbrengen', 'Collection or drop-off'),
+      text: local
+        ? t('We spreken af wanneer je de messen in Utrecht brengt en weer ophaalt.', 'We agree on a time for you to drop off and collect your knives in Utrecht.')
+        : t('Binnen ons Utrechtse bezorggebied halen we de messen op. Zelf brengen kan op afspraak.', 'We collect within our Utrecht service area. You can also drop off your knives by appointment.'),
     },
     {
       title: t('Met de hand geslepen', 'Sharpened by hand'),
@@ -45,18 +60,37 @@ export const HorecaPage: React.FC = () => {
   ];
 
   const faqs = [
-    {
+    ...(local?.faqs ?? [{
       question: t('Kunnen jullie het ophalen rond onze service plannen?', 'Can you arrange collection around our service?'),
-      answer: t(
-        'Binnen Utrecht kunnen we een haal- en brengmoment afstemmen op jullie service. Kom je van buiten Utrecht, dan kun je de messen op afspraak in Utrecht brengen en ophalen. We spreken de planning altijd vooraf duidelijk af.',
-        'Within Utrecht, we can arrange collection and return delivery around your service. If you’re coming from outside Utrecht, you can drop off and collect your knives in Utrecht by appointment. We always agree the timing in advance.',
+      answer: (
+        <>
+          {t('We spreken samen af wanneer we de messen ophalen en terugbrengen. ', 'We agree on collection and delivery times with you. ')}
+          <a href={`${paths['ophalen-bezorgen']}#postcodecheck`} className="font-semibold underline underline-offset-4">
+            {t('Check of je keuken binnen ons bezorggebied valt', 'Check if your kitchen is in our service area')}
+          </a>
+          {t('. Daarbuiten kun je de messen op afspraak in Utrecht brengen en ophalen.', '. If you’re outside the area, you can drop off and collect your knives in Utrecht by appointment.')}
+        </>
+      ),
+    }]),
+    {
+      question: t('Wat kost het om koksmessen te laten slijpen voor de horeca?', 'How much does restaurant knife sharpening cost?'),
+      answer: (
+        <>
+          <a href="#horeca-prijzen" className="font-semibold underline underline-offset-4">
+            {t('Bekijk het basistarief per mes', 'Check the base rate per knife')}
+          </a>
+          {t(
+            '. Voor jullie keuken maken we een offerte op basis van het aantal messen, het type en de staat van de lemmeten. We spreken vooraf de prijs, planning en betaalwijze af en controleren eventuele factuurgegevens.',
+            '. We quote for your kitchen based on the number, type and condition of your knives. We agree on the price, schedule and payment method and confirm any invoicing details before we start.',
+          )}
+        </>
       ),
     },
     {
-      question: t('Hoe spreken we de horecaprijs en betaling af?', 'How do we agree the price and payment?'),
+      question: t('Wat kost het om een beschadigd mes te herstellen?', 'How much does it cost to repair a damaged knife?'),
       answer: t(
-        'Vooraf stemmen we aantallen, planning, prijs en betaalwijze met je af. Eventuele factuurgegevens bevestigen we voordat we starten.',
-        'We agree the quantities, timing, price and payment method before sharpening. We also confirm any invoicing details before we start.',
+        `Een kleine chip herstellen kost bij een slijpbeurt ${formatEuro(prices.chipRepair.price, language)} extra per mes. Voor een nieuw profiel rekenen we ${formatEuro(prices.profileRepair.price, language)} extra per mes. Beide bedragen zijn inclusief btw. We bespreken de reparatie vooraf.`,
+        `With sharpening, small chip repair costs an extra ${formatEuro(prices.chipRepair.price, language)} per knife. Reprofiling costs an extra ${formatEuro(prices.profileRepair.price, language)} per knife. Both rates include VAT. We discuss repairs with you in advance.`,
       ),
     },
     {
@@ -67,7 +101,7 @@ export const HorecaPage: React.FC = () => {
       ),
     },
     {
-      question: t('Slijpen jullie zowel restaurant-messen als persoonlijke messen van koks?', 'Do you sharpen restaurant knives as well as chefs’ own knives?'),
+      question: t('Kunnen koks hun eigen messen tegelijk met die van het restaurant laten slijpen?', 'Do you sharpen restaurant knives as well as chefs’ own knives?'),
       answer: t(
         'Ja. We kunnen zowel algemene messen van het restaurant als persoonlijke messen van koks beoordelen. We bekijken ieder mes afzonderlijk en stemmen de behandeling af op het type mes, het staal, de staat en het gebruik.',
         'Yes. We assess both the restaurant’s shared knives and chefs’ personal knives. We look at each one individually and tailor the work to its type, steel, condition and use.',
@@ -88,22 +122,22 @@ export const HorecaPage: React.FC = () => {
         <section className="home-hero">
           <div className="home-width craft-intro">
             <div className="mates-intro">
-              <h1>{t('Koksmessen laten slijpen voor horeca', 'Knife sharpening for restaurants')}</h1>
+              <h1 className={local && local.place.length >= 16 ? 'long-place' : undefined}>
+                {local
+                  ? t(`Messen slijpen voor horeca uit ${local.place}`, `Knife sharpening for ${local.place} chefs`)
+                  : t('Koksmessen laten slijpen voor horeca', 'Knife sharpening for restaurants')}
+              </h1>
               <p>
-                {t(
-                  'We plannen de slijpbeurt rond jullie service. Je krijgt vooraf een offerte en kunt gratis leenmessen aanvragen.',
-                  'We schedule sharpening around your kitchen service. We’ll quote upfront and you can request free loan knives.',
+                {local?.intro ?? t(
+                  'Chefs uit heel Nederland zijn op afspraak welkom in Utrecht. We plannen rond jullie service.',
+                  'Chefs across the Netherlands can drop off knives in Utrecht by appointment. We work around your service.',
                 )}
               </p>
               <div className="mates-actions">
-                <button
-                  type="button"
-                  onClick={() => document.getElementById('zakelijk-formulier')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                  className="mates-button group"
-                >
+                <a href="#zakelijk-formulier" className="mates-button group">
                   <span>{t('Vraag een horecaofferte aan', 'Request a restaurant quote')}</span>
                   <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                </button>
+                </a>
               </div>
             </div>
 
@@ -138,7 +172,7 @@ export const HorecaPage: React.FC = () => {
       <div className="home">
         <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#A9C89E" toColor="#244A30" variant="calm" />
         <section className="home-steps home-block home-route" id="horeca-stappen">
-          <div className="home-width">
+          <div id="horecamessen" className="home-width scroll-mt-32">
             <div className="mb-10 max-w-2xl sm:mb-12">
               <h2>{t('Eenvoudig van bot naar vlijmscherp', 'From dull to razor sharp')}</h2>
             </div>
@@ -155,25 +189,27 @@ export const HorecaPage: React.FC = () => {
           </div>
         </section>
 
-        <OrganicSectionDivider fromColor="#244A30" middleColor="#A9C89E" toColor="#FAFAF8" variant="rolling" mirror />
+        <OrganicSectionDivider fromColor="#244A30" middleColor="#A9C89E" toColor="#FFFFFF" variant="rolling" mirror />
+        <KnifeRuler horeca />
+        <OrganicSectionDivider fromColor="#FFFFFF" middleColor="#E8EFE8" toColor="#FAFAF8" variant="calm" />
       </div>
 
-      {/* Keep the V1 quote form and its widget behaviour outside the redesign. */}
       <section ref={quoteSectionRef} className="peer px-4 pt-5 pb-10 sm:px-6 sm:py-12 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <div className="mb-6 text-left">
             <h2 id="zakelijk-formulier" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} tabIndex={-1} className="scroll-mt-28 font-heading text-3xl font-bold text-[#3B7F4B] focus:outline-none sm:scroll-mt-32 sm:text-4xl">{t('Offerte voor jullie keuken', 'A quote for your kitchen')}</h2>
+            {local && <p className="mt-3 max-w-2xl leading-relaxed text-[#43594b]">{local.visitDetails}</p>}
           </div>
 
           <div className="sm:rounded-[2.5rem] sm:border sm:border-[#d9e1d7] sm:bg-white sm:p-8 sm:shadow-sm lg:p-10">
-            <ZakelijkFormulier />
+            <ZakelijkFormulier sourceSlug={local?.slug} />
           </div>
         </div>
       </section>
 
       <div className="home craft pricing">
         <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#A9C89E" toColor="#FFFFFF" variant="calm" />
-        <section aria-labelledby="horeca-slijpresultaten" className="home-block horeca-results">
+        <section id="slijpresultaten" aria-labelledby="horeca-slijpresultaten" className="home-block horeca-results scroll-mt-24">
           <div className="home-width mb-7">
             <h2 id="horeca-slijpresultaten">{t('Koksmessen na een slijpbeurt', 'Freshly sharpened chef’s knives')}</h2>
           </div>
@@ -198,25 +234,27 @@ export const HorecaPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="home-width mt-10">
-            <details>
-              <summary>
-                <span>{t('Horecaslijpservice per plaats', 'Restaurant knife sharpening by town')}</span>
-                <UIcon name="plus" />
-              </summary>
-              <ul className="grid gap-x-4 pb-5 sm:grid-cols-2 lg:grid-cols-4">
-                {Object.keys(localHorecaLocations).filter(isLocalHorecaSlug)
-                  .sort((a, b) => localHorecaLocations[a].place.localeCompare(localHorecaLocations[b].place, language))
-                  .map((slug) => (
-                    <li key={slug}>
-                      <a href={localHorecaPath(slug, language)} className="inline-flex min-h-11 items-center font-semibold text-[#244A30] underline-offset-4 hover:underline">
-                        {localHorecaLocations[slug].place}
-                      </a>
-                    </li>
-                  ))}
-              </ul>
-            </details>
-          </div>
+          {!local && (
+            <div className="home-width mt-10">
+              <details>
+                <summary>
+                  <span>{t('Horecaslijpservice per plaats', 'Restaurant knife sharpening by town')}</span>
+                  <UIcon name="plus" />
+                </summary>
+                <ul className="grid gap-x-4 pb-5 sm:grid-cols-2 lg:grid-cols-4">
+                  {Object.keys(localHorecaLocations).filter(isLocalHorecaSlug)
+                    .sort((a, b) => localHorecaLocations[a].place.localeCompare(localHorecaLocations[b].place, language))
+                    .map((slug) => (
+                      <li key={slug}>
+                        <a href={localHorecaPath(slug, language)} className="inline-flex min-h-11 items-center font-semibold text-[#244A30] underline-offset-4 hover:underline">
+                          {localHorecaLocations[slug].place}
+                        </a>
+                      </li>
+                    ))}
+                </ul>
+              </details>
+            </div>
+          )}
         </section>
 
         <OrganicSectionDivider fromColor="#FFFFFF" middleColor="#F9E4DE" toColor="#E87B5B" variant="rolling" />

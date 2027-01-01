@@ -77,8 +77,8 @@ export const ServicegebiedPage: React.FC = () => {
           <div className="mates-intro">
             <h1>{t('Messen ophalen en bezorgen in Utrecht', 'Knife collection and delivery in Utrecht')}</h1>
             <p>{t(
-              `Vanaf ${freeDeliveryThreshold} halen en bezorgen we gratis in ons vaste gebied. Check je postcode voor jouw tarief.`,
-              `Collection and return are free on orders of ${freeDeliveryThreshold} or more in our regular area. Check your postcode for details.`,
+              `Check je postcode voor de bezorgkosten. Vanaf ${freeDeliveryThreshold} halen en bezorgen we gratis in ons vaste gebied.`,
+              `Check your postcode for delivery fees. Collection and return are free on orders of ${freeDeliveryThreshold} or more in our service area.`,
             )}</p>
 
             <form id="postcodecheck" className="area-form scroll-mt-32" ref={checker} tabIndex={-1}
@@ -198,11 +198,11 @@ export const ServicegebiedPage: React.FC = () => {
       <section id="langskomen-van-buiten-utrecht" aria-labelledby="langsbrengen-titel" className="home-block area-drop scroll-mt-28">
         <div className="home-width area-pair">
           <div>
-            <h2 id="langsbrengen-titel">{t('Liever zelf langsbrengen?', 'Prefer to drop off your knives?')}</h2>
+            <h2 id="langsbrengen-titel">{t('Waar kan ik mijn messen laten slijpen?', 'Where can I get my knives sharpened?')}</h2>
             <p className="home-description">
               {t(
-                'Je bent op afspraak welkom bij ons aan de Gerard Noodtstraat in Utrecht, ook als je van buiten de stad komt. App ons hoeveel messen je hebt en wanneer je ze nodig hebt. Dan spreken we af wanneer je ze kunt brengen en ophalen.',
-                'You’re welcome to drop off your knives by appointment on Gerard Noodtstraat in Utrecht, wherever you live. Tell us how many knives you have and when you need them. We’ll arrange a time for drop-off and collection.',
+                'Je kunt je messen op afspraak brengen en ophalen aan de Gerard Noodtstraat in Utrecht, ook als je buiten de stad woont. Je betaalt dan geen bezorgkosten. App ons hoeveel messen je hebt en wanneer je ze weer nodig hebt.',
+                'Drop off and collect your knives by appointment on Gerard Noodtstraat in Utrecht, even if you live outside the city. There’s no drop-off fee. Tell us how many knives you have and when you need them back.',
               )}
             </p>
             <a href={createWhatsAppUrl(t(

@@ -3,7 +3,7 @@ import { useTranslation } from '../context/language';
 import { AlertCircle, Check, ChevronDown, Mail, MapPin, MessageCircle, ReceiptText } from 'lucide-react';
 import { getDeliveryZone, isValidDutchPostcode, normalizeDutchPostcode } from '../data/delivery';
 import { SLIJPMAAT_INFO } from '../data/siteData';
-import { isLocalHorecaSlug, localHorecaPath } from '../data/local-horeca';
+import { isLocalHorecaSlug, localHorecaPath, type LocalHorecaSlug } from '../data/local-horeca';
 import { createWhatsAppUrl } from '../utils/contact';
 import { isValidContactPhone } from '../utils/validation';
 import { useOrderFunnel } from '../hooks/useOrderFunnel';
@@ -34,7 +34,7 @@ const getLandingSource = () => {
   return source && isLocalHorecaSlug(source) ? source : null;
 };
 
-export const ZakelijkFormulier: React.FC = () => {
+export const ZakelijkFormulier: React.FC<{ sourceSlug?: LocalHorecaSlug }> = ({ sourceSlug }) => {
   const { language, t } = useTranslation();
   const estimateMenuRef = useRef<HTMLDivElement>(null);
   const estimateButtonRef = useRef<HTMLButtonElement>(null);
@@ -51,7 +51,7 @@ export const ZakelijkFormulier: React.FC = () => {
   const [loanRequest, setLoanRequest] = useState<{ chefs: number; knives: number } | null>(null);
   const chefLabel = t('Aantal koks', 'Number of chefs');
   const loanLabel = t('Leenmessen aangevraagd', 'Loan knives requested');
-  const [serviceType, setServiceType] = useState<ServiceType>('bezorging');
+  const [serviceType, setServiceType] = useState<ServiceType>(sourceSlug ? 'langskomen' : 'bezorging');
   const [postcode, setPostcode] = useState('');
   const [address, setAddress] = useState('');
   const [errorField, setErrorField] = useState<RequestField | 'terms' | null>(null);
@@ -73,8 +73,9 @@ export const ZakelijkFormulier: React.FC = () => {
   const isOutsideArea = hasValidPostcode && deliveryZone === 'outside';
 
   useEffect(() => {
-    if (getLandingSource()) setServiceType('langskomen');
-  }, []);
+    // Keep supporting previously shared links to /horeca/?herkomst=… .
+    if (!sourceSlug && getLandingSource()) setServiceType('langskomen');
+  }, [sourceSlug]);
 
   useEffect(() => {
     if (!estimateOpen) return;
@@ -176,7 +177,7 @@ export const ZakelijkFormulier: React.FC = () => {
     const messageLines = buildMessageLines();
     if (!messageLines) return;
     setErrorField(null);
-    const source = getLandingSource();
+    const source = sourceSlug ?? getLandingSource();
     const landingPath = source ? localHorecaPath(source, language) : undefined;
     if (landingPath) messageLines.push('', `${t('Herkomstpagina', 'Landing page')}: ${landingPath}`);
     funnel.open(contactMethod, landingPath);
@@ -193,7 +194,7 @@ export const ZakelijkFormulier: React.FC = () => {
   const inputClass = 'w-full rounded-xl border border-[#b6c1b6] bg-white px-3.5 py-2.5 text-sm text-[#203728] placeholder-[#9ca3af] focus:border-[#3B7F4B] focus:outline-none focus:ring-1 focus:ring-[#3B7F4B]';
 
   return (
-    <div className="w-full" onFocusCapture={funnel.start} onClickCapture={funnel.start}>
+    <div className="w-full" data-landing-path={sourceSlug && localHorecaPath(sourceSlug, language)} onFocusCapture={funnel.start} onClickCapture={funnel.start}>
       <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-12 lg:gap-8">
         <div className="rounded-[1.75rem] border border-[#d9e1d7] bg-white p-4 shadow-xs sm:p-7 lg:col-span-7">
           <section aria-labelledby="business-contact-heading">

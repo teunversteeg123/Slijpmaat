@@ -16,46 +16,55 @@ const routes = [
   ['/veelgestelde-vragen/', true, 'Veelgestelde vragen over messen slijpen'],
   ['/algemene-voorwaarden/', false, 'Algemene voorwaarden Slijpmaat'],
   ['/privacyverklaring/', false, 'Privacyverklaring Slijpmaat'],
-  ['/horeca/woerden/', true, 'Messen slijpen in Woerden'],
-  ['/horeca/hilversum/', true, 'Messen slijpen in Hilversum'],
-  ['/horeca/zeist/', true, 'Messen slijpen in Zeist'],
-  ['/horeca/de-bilt/', true, 'Messen slijpen in De Bilt'],
-  ['/horeca/nieuwegein/', true, 'Messen slijpen in Nieuwegein'],
-  ['/horeca/amersfoort/', true, 'Messen slijpen in Amersfoort'],
-  ['/horeca/bussum/', true, 'Messen slijpen in Bussum'],
-  ['/horeca/baarn/', true, 'Messen slijpen in Baarn'],
-  ['/horeca/laren/', true, 'Messen slijpen in Laren'],
-  ['/horeca/driebergen-rijsenburg/', true, 'Messen slijpen in Driebergen-Rijsenburg'],
-  ['/horeca/houten/', true, 'Messen slijpen in Houten'],
-  ['/horeca/ijsselstein/', true, 'Messen slijpen in IJsselstein'],
-  ['/horeca/breukelen/', true, 'Messen slijpen in Breukelen'],
-  ['/horeca/bunnik/', true, 'Messen slijpen in Bunnik'],
-  ['/horeca/vianen/', true, 'Messen slijpen in Vianen'],
-  ['/horeca/soest/', true, 'Messen slijpen in Soest'],
-  ['/horeca/leusden/', true, 'Messen slijpen in Leusden'],
-  ['/horeca/odijk/', true, 'Messen slijpen in Odijk'],
-  ['/horeca/culemborg/', true, 'Messen slijpen in Culemborg'],
-  ['/horeca/doorn/', true, 'Messen slijpen in Doorn'],
-  ['/horeca/montfoort/', true, 'Messen slijpen in Montfoort'],
-  ['/horeca/soesterberg/', true, 'Messen slijpen in Soesterberg'],
-  ['/horeca/wijk-bij-duurstede/', true, 'Messen slijpen in Wijk bij Duurstede'],
-  ['/horeca/loenen-aan-de-vecht/', true, 'Messen slijpen in Loenen aan de Vecht'],
-  ['/horeca/maartensdijk/', true, 'Messen slijpen in Maartensdijk'],
-  ['/horeca/wilnis/', true, 'Messen slijpen in Wilnis'],
-  ['/horeca/harmelen/', true, 'Messen slijpen in Harmelen'],
-  ['/horeca/vinkeveen/', true, 'Messen slijpen in Vinkeveen'],
-  ['/horeca/woudenberg/', true, 'Messen slijpen in Woudenberg'],
-  ['/horeca/linschoten/', true, 'Messen slijpen in Linschoten'],
-  ['/horeca/loosdrecht/', true, 'Messen slijpen in Loosdrecht'],
-  ['/horeca/kortenhoef/', true, 'Messen slijpen in Kortenhoef'],
-  ['/horeca/maarn/', true, 'Messen slijpen in Maarn'],
-  ['/horeca/eemnes/', true, 'Messen slijpen in Eemnes'],
-  ['/horeca/oudewater/', true, 'Messen slijpen in Oudewater'],
-  ['/horeca/lopik/', true, 'Messen slijpen in Lopik'],
-  ['/horeca/beusichem/', true, 'Messen slijpen in Beusichem'],
-  ['/horeca/nederhorst-den-berg/', true, 'Messen slijpen in Nederhorst den Berg'],
-  ['/horeca/ameide/', true, 'Messen slijpen in Ameide'],
+  ['/horeca/woerden/', true, 'Messen slijpen voor horeca uit Woerden'],
+  ['/horeca/hilversum/', true, 'Messen slijpen voor horeca uit Hilversum'],
+  ['/horeca/zeist/', true, 'Messen slijpen voor horeca uit Zeist'],
+  ['/horeca/de-bilt/', true, 'Messen slijpen voor horeca uit De Bilt'],
+  ['/horeca/nieuwegein/', true, 'Messen slijpen voor horeca uit Nieuwegein'],
+  ['/horeca/amersfoort/', true, 'Messen slijpen voor horeca uit Amersfoort'],
+  ['/horeca/bussum/', true, 'Messen slijpen voor horeca uit Bussum'],
+  ['/horeca/baarn/', true, 'Messen slijpen voor horeca uit Baarn'],
+  ['/horeca/laren/', true, 'Messen slijpen voor horeca uit Laren'],
+  ['/horeca/driebergen-rijsenburg/', true, 'Messen slijpen voor horeca uit Driebergen-Rijsenburg'],
+  ['/horeca/houten/', true, 'Messen slijpen voor horeca uit Houten'],
+  ['/horeca/ijsselstein/', true, 'Messen slijpen voor horeca uit IJsselstein'],
+  ['/horeca/breukelen/', true, 'Messen slijpen voor horeca uit Breukelen'],
+  ['/horeca/bunnik/', true, 'Messen slijpen voor horeca uit Bunnik'],
+  ['/horeca/vianen/', true, 'Messen slijpen voor horeca uit Vianen'],
+  ['/horeca/soest/', true, 'Messen slijpen voor horeca uit Soest'],
+  ['/horeca/leusden/', true, 'Messen slijpen voor horeca uit Leusden'],
+  ['/horeca/odijk/', true, 'Messen slijpen voor horeca uit Odijk'],
+  ['/horeca/culemborg/', true, 'Messen slijpen voor horeca uit Culemborg'],
+  ['/horeca/doorn/', true, 'Messen slijpen voor horeca uit Doorn'],
+  ['/horeca/montfoort/', true, 'Messen slijpen voor horeca uit Montfoort'],
+  ['/horeca/soesterberg/', true, 'Messen slijpen voor horeca uit Soesterberg'],
+  ['/horeca/wijk-bij-duurstede/', true, 'Messen slijpen voor horeca uit Wijk bij Duurstede'],
+  ['/horeca/loenen-aan-de-vecht/', true, 'Messen slijpen voor horeca uit Loenen aan de Vecht'],
+  ['/horeca/maartensdijk/', true, 'Messen slijpen voor horeca uit Maartensdijk'],
+  ['/horeca/wilnis/', true, 'Messen slijpen voor horeca uit Wilnis'],
+  ['/horeca/harmelen/', true, 'Messen slijpen voor horeca uit Harmelen'],
+  ['/horeca/vinkeveen/', true, 'Messen slijpen voor horeca uit Vinkeveen'],
+  ['/horeca/woudenberg/', true, 'Messen slijpen voor horeca uit Woudenberg'],
+  ['/horeca/linschoten/', true, 'Messen slijpen voor horeca uit Linschoten'],
+  ['/horeca/loosdrecht/', true, 'Messen slijpen voor horeca uit Loosdrecht'],
+  ['/horeca/kortenhoef/', true, 'Messen slijpen voor horeca uit Kortenhoef'],
+  ['/horeca/maarn/', true, 'Messen slijpen voor horeca uit Maarn'],
+  ['/horeca/eemnes/', true, 'Messen slijpen voor horeca uit Eemnes'],
+  ['/horeca/oudewater/', true, 'Messen slijpen voor horeca uit Oudewater'],
+  ['/horeca/lopik/', true, 'Messen slijpen voor horeca uit Lopik'],
+  ['/horeca/beusichem/', true, 'Messen slijpen voor horeca uit Beusichem'],
+  ['/horeca/nederhorst-den-berg/', true, 'Messen slijpen voor horeca uit Nederhorst den Berg'],
+  ['/horeca/ameide/', true, 'Messen slijpen voor horeca uit Ameide'],
 ];
+
+// These links should be available before hydration as well as after navigating in React.
+const serviceLinks = {
+  '/': ['/particulier/', '/particulier/#calculator', '/servicegebied/#postcodecheck', '/blogs/hoe-slijp-je-een-mes/', '/werkwijze/', '/over-ons/', '/veelgestelde-vragen/'],
+  '/particulier/': ['/servicegebied/#postcodecheck', '/servicegebied/#langskomen-van-buiten-utrecht'],
+  '/werkwijze/': ['/particulier/#calculator', '/blogs/hoe-slijp-je-een-mes/#stappenplan'],
+  '/veelgestelde-vragen/': ['/particulier/#calculator', '/servicegebied/#postcodecheck'],
+  '/blogs/': ['/particulier/#calculator', '/blogs/hoe-test-je-of-je-mes-scherp-is/', '/blogs/japanse-messen/', '/blogs/hoe-slijp-je-een-mes/'],
+};
 
 const englishPaths = [
   '/en/', '/en/home-cooks/', '/en/restaurants/', '/en/how-we-sharpen/', '/en/service-area/', '/en/blog/',
@@ -117,6 +126,12 @@ try {
     const robots = match(html, /<meta name="robots" content="(.*?)"/s, 'robots', pathname);
     const rootHtml = match(html, /<div id="root">([\s\S]*)<\/div>\s*<\/body>/s, 'statische rootinhoud', pathname);
     const rootText = decodeHtml(rootHtml);
+    if (serviceLinks[pathname]) {
+      const main = match(rootHtml, /<main\b[^>]*>(.*?)<\/main>/s, 'hoofdinhoud', pathname);
+      for (const href of serviceLinks[pathname]) {
+        if (!main.includes(`href="${href}"`)) throw new Error(`${pathname}: link naar ${href} ontbreekt in de hoofdinhoud`);
+      }
+    }
     if (!rootText.includes('KvK: 42198662')) throw new Error(`${pathname}: KvK-nummer ontbreekt`);
     if (rootHtml.includes('href="/diensten/')) throw new Error(`${pathname}: link naar verwijderde dienstpagina`);
     if (pathname === '/' && (title !== 'Messen slijpen in Utrecht | Slijpmaat' || description !== 'Messen laten slijpen in Utrecht? Slijpmaat slijpt met de hand voor particulieren en horeca. Wij halen je messen op en bezorgen ze vaak binnen 2 dagen terug.')) {
@@ -133,9 +148,6 @@ try {
 
     const isLocal = /^\/horeca\/[^/]+\/$/.test(pathname);
     if (isLocal ? decodeHtml(match(rootHtml, /<h1\b[^>]*>(.*?)<\/h1>/s, 'plaatskop', pathname).replace(/<[^>]+>/g, '')) !== expectedH1 : !rootHtml.includes(expectedH1)) throw new Error(`${pathname}: verwachte primaire tekst ontbreekt in ruwe HTML`);
-    if (pathname.startsWith('/horeca/') && pathname !== '/horeca/' && (
-      !rootHtml.includes(`href="/horeca/?herkomst=${pathname.split('/')[2]}#zakelijk-formulier"`)
-    )) throw new Error(`${pathname}: Nederlandse formulierlink klopt niet`);
     if (h1Count !== 1) throw new Error(`${pathname}: ${h1Count} H1-elementen gevonden, verwacht exact 1`);
     if (canonical !== `https://slijpmaat.nl${pathname}`) throw new Error(`${pathname}: onjuiste canonical ${canonical}`);
     if (robots !== (indexable ? 'index,follow' : 'noindex,follow')) throw new Error(`${pathname}: onjuiste robots ${robots}`);
@@ -228,10 +240,6 @@ try {
         !dutchHtml.includes(`href="${pathname}"`) || !html.includes(`href="${dutchPath}"`)) {
       throw new Error(`${pathname}: taalpaden zijn niet wederkerig`);
     }
-    const localSlug = pathname.match(/^\/en\/restaurants\/([^/]+)\/$/)?.[1];
-    if (localSlug && !html.includes(`href="/en/restaurants/?herkomst=${localSlug}#zakelijk-formulier"`)) {
-      throw new Error(`${pathname}: Engelse formulierlink klopt niet`);
-    }
     const schema = JSON.parse(match(html, /<script id="route-jsonld" type="application\/ld\+json">(.*?)<\/script>/s, 'JSON-LD', pathname));
     const webPage = schema['@graph'].find((item) => item['@type'] === 'WebPage');
     if (webPage?.inLanguage !== 'en') throw new Error(`${pathname}: Engelse schema-taal ontbreekt`);
@@ -246,8 +254,30 @@ try {
         throw new Error(`${pathname}: tekst uit Engelstalig FAQ-schema ontbreekt: ${name}`);
       }
     }
-    return { title, description };
+    return { pathname, title, description, rootHtml: html };
   }));
+  // A valid URL can still land on the wrong content if the fragment has disappeared.
+  const pages = new Map([...results, ...englishResults].map(({ pathname, rootHtml }) => [pathname, rootHtml]));
+  for (const [pathname, html] of pages) {
+    const main = match(html, /<main\b[^>]*>(.*?)<\/main>/s, 'hoofdinhoud', pathname);
+    const horeca = pathname.match(/^\/(?:horeca|en\/restaurants)\/(?:([^/]+)\/)?$/);
+    if (horeca) {
+      const ruler = match(main, /<section id="horeca-prijzen"[^>]*>(.*?)<\/section>/s, 'horecameetlat', pathname);
+      if (!ruler.includes('type="range"') || !ruler.includes('href="#zakelijk-formulier"') || !main.includes('id="zakelijk-formulier"')) {
+        throw new Error(`${pathname}: meetlat of koppeling naar het offerteformulier ontbreekt`);
+      }
+      if (horeca[1] && !main.includes(`data-landing-path="${pathname}"`)) {
+        throw new Error(`${pathname}: onjuiste herkomstpagina voor de offerte`);
+      }
+    }
+    for (const [, href] of main.matchAll(/<a\b[^>]*\shref="([^"]*#[^"]+)"/g)) {
+      const target = new URL(href, baseUrl + pathname);
+      if (target.origin !== baseUrl) continue;
+      if (!pages.get(target.pathname)?.includes(`id="${decodeURIComponent(target.hash.slice(1))}"`)) {
+        throw new Error(`${pathname}: doel van interne link ${href} ontbreekt`);
+      }
+    }
+  }
   const englishHorecaResponse = await fetch(`${baseUrl}/en/restaurants/`);
   const englishHorecaHtml = await englishHorecaResponse.text();
   for (const pathname of englishPaths.filter((path) => /^\/en\/restaurants\/[^/]+\/$/.test(path))) {

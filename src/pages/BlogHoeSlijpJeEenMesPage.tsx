@@ -21,10 +21,10 @@ interface NavSection {
 const getSections = (t: (nl: string, en: string) => string): NavSection[] => [
   {
     id: 'inleiding',
-    title: t("Inleiding & het korte antwoord", "Introduction and the short answer"),
+    title: t("Hoe slijp je een mes met een wetsteen?", "How do you sharpen a knife on a whetstone?"),
     shortTitle: t("Korte antwoord", "Short answer"),
     category: t("Basis", "Basics"),
-    keywords: [t('inleiding', 'introduction'), t('basis', 'basics'), t('snede', 'edge'), t('braam', 'burr'), t('korte antwoord', 'short answer')],
+    keywords: [t('messen slijpen met wetsteen', 'sharpening knives on a whetstone'), t('inleiding', 'introduction'), t('basis', 'basics'), t('snede', 'edge'), t('braam', 'burr'), t('korte antwoord', 'short answer')],
   },
   {
     id: 'diagnose',
@@ -38,14 +38,14 @@ const getSections = (t: (nl: string, en: string) => string): NavSection[] => [
     title: t("Wat heb je nodig om zelf te slijpen?", "What do you need to sharpen a knife?"),
     shortTitle: t("Benodigdheden", "Equipment"),
     category: t("Voorbereiding", "Preparation"),
-    keywords: [t('Japanse slijpsteen', 'Japanese whetstone'), t('korrel 1000', '1,000 grit'), t('theedoek', 'tea towel'), t('materiaal', 'materials'), t('spullen', 'tools')],
+    keywords: [t('Japanse slijpsteen', 'Japanese whetstone'), t('wetsteen', 'sharpening stone'), t('korrel 1000', '1,000 grit'), t('theedoek', 'tea towel'), t('materiaal', 'materials'), t('spullen', 'tools')],
   },
   {
     id: 'japanse-slijpsteen-weken',
-    title: t("Moet een Japanse slijpsteen altijd weken in water?", "Do Japanese whetstones always need soaking?"),
-    shortTitle: t("Feit of fabel: weken", "Fact or fiction: soaking"),
+    title: t("Moet je een wetsteen eerst in water leggen?", "Do you need to soak a whetstone before use?"),
+    shortTitle: t("De steen natmaken", "Wetting the stone"),
     category: t("Kennis", "Whetstone basics"),
-    keywords: [t('weken', 'soaking'), 'splash and go', 'water', t('feit fabel', 'fact or fiction'), t('poreus', 'porous'), t('holle Japanse slijpsteen', 'dished whetstone')],
+    keywords: [t('weken', 'soaking'), 'splash and go', 'water', t('wetsteen', 'sharpening stone'), 'Shapton', t('holle Japanse slijpsteen', 'dished whetstone')],
   },
   {
     id: 'slijphoek',
@@ -74,10 +74,10 @@ const getSections = (t: (nl: string, en: string) => string): NavSection[] => [
   },
   {
     id: 'aanzetten-vs-slijpen',
-    title: t("Aanzetten vs. slijpen: het verschil", "Honing vs sharpening: what’s the difference?"),
+    title: t("Kun je een mes slijpen met een aanzetstaal?", "Can you sharpen a knife with a honing steel?"),
     shortTitle: t("Aanzetstaal vs slijpen", "Honing steel vs sharpening"),
     category: t("Onderscheid", "Comparison"),
-    keywords: [t('aanzetstaal', 'honing rod'), t('staal richten', 'realigning the edge'), t('microbraam', 'micro burr'), t('verschil', 'difference'), t('slijpen', 'sharpening')],
+    keywords: [t('aanzetstaal', 'honing rod'), t('staal richten', 'realigning the edge'), t('wetsteen', 'whetstone'), t('verschil', 'difference'), t('slijpen', 'sharpening')],
   },
   {
     id: 'wanneer-uitbesteden',
@@ -88,7 +88,7 @@ const getSections = (t: (nl: string, en: string) => string): NavSection[] => [
   },
   {
     id: 'onderhoud',
-    title: t("4 gouden regels voor scherptebehoud", "Four rules for keeping a knife sharp"),
+    title: t("Hoe houd je een keukenmes langer scherp?", "How can you keep a kitchen knife sharp for longer?"),
     shortTitle: t("Onderhoud & tips", "Care and tips"),
     category: t("Nazorg", "Aftercare"),
     keywords: [t('snijplank', 'chopping board'), t('vaatwasser', 'dishwasher'), t('onderhoud', 'maintenance'), t('bewaren', 'storage'), t('scherp houden', 'keeping a knife sharp')],
@@ -211,14 +211,14 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
                   {t("Door Teun en Mike van Slijpmaat", "By Teun and Mike from Slijpmaat")}
                 </p>
                 <p className="text-xs text-[#3B7F4B]/80 font-medium">
-                  {t("Ambachtelijke messenslijpers uit Utrecht · Laatst gecontroleerd: 15 oktober 2026", "Knife sharpeners in Utrecht · Last reviewed 15 October 2026")}
+                  {t("Messenslijpers uit Utrecht · Bijgewerkt op 31 december 2026", "Knife sharpeners in Utrecht · Updated 31 December 2026")}
                 </p>
               </div>
             </div>
 
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E8EFE8] px-3 py-1 text-xs font-bold text-[#3B7F4B]">
               <UIcon name="check" className="text-xs text-[#3B7F4B]" aria-hidden="true" />
-              <span>{t("Geverifieerd vakkennis", "Reviewed by knife sharpeners")}</span>
+              <span>{t("Tips uit de werkplaats", "Tips from the workshop")}</span>
             </div>
           </div>
         </div>
@@ -390,15 +390,15 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
             {/* SECTIE 1: INLEIDING & KORTE ANTWOORD */}
             <section id="inleiding" className="scroll-mt-24 pb-12 border-b border-[#E8EFE8]">
               <h2 className="font-heading text-2xl sm:text-3xl font-black text-[#244A30]">
-                {t("Het korte antwoord: hoe slijp je een keukenmes?", "The short answer: how do you sharpen a kitchen knife?")}
+                {t("Hoe slijp je een keukenmes met een wetsteen?", "How do you sharpen a kitchen knife on a whetstone?")}
               </h2>
 
               <p className="mt-4 text-base sm:text-lg font-medium leading-relaxed text-[#244A30]">
-                {t("Een keukenmes slijp je door met een Japanse slijpsteen gecontroleerd een klein beetje staal van beide kanten van de snede te verwijderen. Houd de bestaande slijphoek zo constant mogelijk, werk van de hiel naar de punt en slijp door tot je over de hele snede een kleine braam voelt. Daarna verfijn je de snede met lichte halen en ontbraam je het lemmet.", "Use a Japanese whetstone to remove a small, controlled amount of steel from both sides of the edge. Keep as close to the existing angle as you can, work from heel to tip and continue until you feel a small burr along the whole edge. Refine the edge with light strokes and remove the burr.")}
+                {t("Met een wetsteen, ook wel slijpsteen genoemd, haal je een dun laagje staal van de snede. Bij een dubbelzijdig geslepen keukenmes volg je aan elke kant de bestaande slijphoek. Werk van de hiel tot de punt. Zodra er over de hele lengte een klein opstaand randje staal ontstaat, de braam, wissel je van kant. Werk de braam aan het eind weg met lichte halen.", "A whetstone, also called a sharpening stone, removes a thin layer of steel from the edge. For a double-bevel kitchen knife, follow the existing angle on each side. Work from heel to tip. Once a small lip of steel called a burr forms along the entire edge, switch sides. Finish with light strokes to remove the burr.")}
               </p>
 
               <p className="mt-4 text-base leading-relaxed text-[#244A30]">
-                {t("Dat is de kern van het ambacht. Klinkt overzichtelijk, toch? Dat is het ook, zolang je rustig werkt en begrijpt wat er op microscopisch niveau met de staalstructuur gebeurt. In deze uitgebreide gids leggen we je stap voor stap uit hoe je veilig en gecontroleerd te werk gaat.", "That’s the basis of the craft. It’s straightforward if you work slowly and understand what happens at the edge. This guide takes you through the steps so you can work safely and with control.")}
+                {t("Snijdt je mes nog best goed, maar glijdt het soms over een tomatenvel? Bekijk eerst ", "Does your knife still cut well but sometimes slip on tomato skin? Find out ")}<a href="#aanzetten-vs-slijpen" className="font-semibold text-[#3B7F4B] underline underline-offset-4">{t("wanneer een aanzetstaal volstaat en wanneer je een slijpsteen nodig hebt", "when to use a honing steel and when to reach for a whetstone")}</a>.
               </p>
 
               <figure className="mt-7 overflow-hidden rounded-3xl border border-[#d9e1d7] bg-[#FAFAF8] shadow-sm">
@@ -421,10 +421,10 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
               <div className="mt-6 rounded-2xl border border-[#3B7F4B]/25 bg-[#F7F4EC] p-5 text-sm leading-relaxed text-[#244A30]">
                 <div className="flex items-center gap-2 font-bold text-[#3B7F4B]">
                   <UIcon name="exclamation" className="text-base text-[#3B7F4B]" aria-hidden="true" />
-                  <span>{t("Belangrijke afbakening vooraf", "Which knives this guide covers")}</span>
+                  <span>{t("Voor welke messen is deze uitleg bedoeld?", "Which knives this guide covers")}</span>
                 </div>
                 <p className="mt-1.5 text-xs sm:text-sm text-[#244A30]/90">
-                  {t("Deze uitleg is specifiek geschreven voor gewone stalen messen met een gladde, aan twee kanten geslepen snede (zowel Europese koksmessen als tweezijdig geslepen Japanse Santoku's en Gyuto's). Kartelmessen, keramische messen en traditionele enkelzijdige Japanse messen (zoals Deba of Yanagiba) vereisen een geheel andere techniek.", "This guide is for standard steel knives with a smooth, double-bevel edge, including European chef’s knives and double-bevel Japanese santoku and gyuto knives. Serrated knives, ceramic knives and traditional single-bevel Japanese knives such as deba and yanagiba require different techniques.")}
+                  {t("Dit stappenplan is bedoeld voor stalen keukenmessen met een gladde, symmetrische snede, zoals veel koksmessen, santoku’s en gyuto’s. Voor kartelmessen, keramische messen en Japanse messen met een enkelzijdige of asymmetrische snede heb je een andere aanpak nodig.", "These steps are for steel kitchen knives with a smooth, symmetrical double bevel, including many chef’s knives, santoku and gyuto. Serrated knives, ceramic knives and Japanese knives with a single or asymmetrical bevel need a different approach.")}
                 </p>
               </div>
             </section>
@@ -524,26 +524,26 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
                 <strong className="block font-bold text-[#C95E3E] mb-1">
                   {t("Let op bij zichtbare happen of chips in de snede:", "Take care with chips or notches in the edge:")}
                 </strong>
-                {t("Heeft het mes deuken, chips of een afgebroken punt? Dan red je het met alleen een Japanse slijpsteen met korrel 1000 niet en heb je een grove Japanse slijpsteen (korrel 240-400) nodig. Omdat grof slijpen snel veel staal weghaalt, vereist dit extra ervaring om de geometrie niet te verpesten.", "If the knife has dents, chips or a broken tip, a 1,000-grit whetstone alone won’t be enough. You’ll need a coarse stone (240–400 grit). A coarse stone removes steel quickly, so this takes extra experience to preserve the knife’s geometry.")}
+                {t("Bij een beschadigde snede of afgebroken punt hangt de aanpak af van de schade. Met een grove steen haal je snel veel staal weg en verander je de vorm van je mes. Laat het bij twijfel eerst beoordelen.", "How you repair a chipped edge or broken tip depends on the damage. A coarse stone removes steel quickly and can change the blade’s shape. If you’re unsure, get the knife assessed first.")}
               </div>
             </section>
 
             {/* SECTIE 4: MOET EEN JAPANSE SLIJPSTEEN ALTIJD WEKEN */}
             <section id="japanse-slijpsteen-weken" className="scroll-mt-24 py-12 border-b border-[#E8EFE8]">
               <h2 className="font-heading text-2xl sm:text-3xl font-black text-[#244A30]">
-                {t("Moet een Japanse slijpsteen altijd weken in het water?", "Do Japanese whetstones always need soaking?")}
+                {t("Moet je een wetsteen eerst in water leggen?", "Do you need to soak a whetstone before use?")}
               </h2>
 
               <p className="mt-4 text-base leading-relaxed text-[#244A30]">
-                {t("Kort en krachtig: ", "The short answer: ")}<strong>{t("nee, lang niet altijd.", "no.")}</strong>{t(" Dit is een van de tips die op internet vaak zonder nuance wordt gekopieerd.", " You may have seen this advice online, and it depends on the stone.")}
+                {t("Dat hangt af van de steen. Sommige waterstenen moet je eerst weken. Bij een ", "It depends on the stone. Some water stones need soaking. With a ")}<em>splash-and-go</em>{t("-steen maak je voor een gewone slijpbeurt alleen het oppervlak nat.", " stone, you normally just wet the surface before sharpening.")}
               </p>
 
               <p className="mt-3 text-base leading-relaxed text-[#244A30]">
-                {t("Sommige traditionele Japanse slijpstenen, zoals poreuze klei- of magnesiumgebonden varianten, moeten inderdaad 5 tot 15 minuten in een bak water liggen totdat er geen luchtbelletjes meer opstijgen. Maar veel moderne professionele Japanse slijpstenen zijn van het ", "Some traditional Japanese whetstones, including porous clay- or magnesium-bonded stones, need to soak for 5 to 15 minutes until bubbles stop rising. Many modern professional whetstones are ")}<em>splash-and-go</em>{t("-type, zoals de Japanse slijpstenen uit de Shapton Pro- en Glass-serie die wij in onze Utrechtse werkplaats gebruiken. Deze Japanse slijpstenen hebben alleen een scheutje water op het oppervlak nodig en zijn direct startklaar.", ", including the Shapton Pro and Glass stones we use in our Utrecht workshop. They need a splash of water on the surface and are ready to use.")}
+                {t("In onze werkplaats gebruiken we Shapton Pro. Voor het eerste gebruik adviseert ", "We use Shapton Pro stones in our workshop. For the very first use, ")}<a href="https://shapton.co.jp/en/faq/" className="font-semibold text-[#3B7F4B] underline underline-offset-4">Shapton</a>{t(" om de steen vijf tot zes minuten in water te leggen. Daarna kun je direct met wat water op de steen beginnen.", " recommends soaking the stone for five to six minutes. After that, a splash of water is enough.")}
               </p>
 
               <p className="mt-3 text-base leading-relaxed text-[#244A30]">
-                {t("Te lang weken kan bepaalde Japanse slijpstenen van het splash-and-go-type juist zacht, poreus of bros maken. Raadpleeg dus altijd de fabrikantinstructies van jouw Japanse slijpsteen.", "Soaking some splash-and-go stones too long can make them soft, porous or brittle. Always follow the maker’s instructions.")}
+                {t("Gebruik je een andere steen? Kijk op de verpakking of bij de fabrikant of je hem mag weken en hoelang.", "Using a different stone? Check the packaging or the maker’s instructions to see whether to soak it and for how long.")}
               </p>
 
               <figure className="mt-7 overflow-hidden rounded-3xl border border-[#d9e1d7] bg-[#FAFAF8] shadow-sm">
@@ -554,7 +554,7 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
                   loading="lazy"
                 />
                 <figcaption className="px-4 py-3 text-xs leading-relaxed text-[#244A30]/75 sm:px-5 sm:text-sm">
-                  {t("Water voert slijpsel af en houdt het contact met de Japanse slijpsteen gelijkmatig. Controleer altijd of jouw Japanse slijpsteen geweekt moet worden of direct met water gebruikt kan worden.", "Water carries away sharpening debris and helps maintain even contact with the stone. Check whether your stone needs soaking or only a splash of water.")}{' '}
+                  {t("Met wat water spoel je tijdens het slijpen losse staaldeeltjes van de steen.", "Water helps rinse loose steel particles off the stone as you sharpen.")}{' '}
                   <a href="https://www.pexels.com/photo/person-holding-stainless-steel-knife-9424942/" target="_blank" rel="noopener noreferrer" className="underline decoration-[#3B7F4B]/35 underline-offset-2 hover:text-[#3B7F4B]">
                     {t("Foto: Airam Dato-on via Pexels", "Photo: Airam Dato-on via Pexels")}
                   </a>
@@ -565,10 +565,10 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
               <div className="mt-5 rounded-2xl border border-[#d9e1d7] bg-[#FAFAF8] p-5">
                 <div className="flex items-center gap-2 font-bold text-[#244A30]">
                   <UIcon name="interrogation" className="text-sm text-[#3B7F4B]" aria-hidden="true" />
-                  <span>{t("Cruciaal voor succes: houd je Japanse slijpsteen altijd vlak", "Keep your Japanese whetstone flat")}</span>
+                  <span>{t("Zo houd je de slijpsteen vlak", "How to keep your whetstone flat")}</span>
                 </div>
                 <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#244A30]/85">
-                  {t("Tijdens het slijpen slijt een Japanse slijpsteen in het midden sneller dan aan de randen. Op een holle Japanse slijpsteen is het mathematisch onmogelijk om een constante slijphoek over de volledige lengte van het lemmet aan te houden. Vlak de Japanse slijpsteen daarom regelmatig af met een speciale diamantafvlakplaat.", "The middle of a whetstone wears faster than the edges. A dished stone makes it impossible to hold a consistent angle along the whole blade. Flatten your whetstone regularly with a diamond flattening plate.")}
+                  {t("Gebruik je vooral het midden van de steen? Dan kan daar een kuiltje ontstaan. Op een holle steen is het lastiger om de slijphoek vast te houden. Controleer daarom regelmatig of de steen nog vlak is en gebruik zo nodig een afvlakplaat.", "If you mostly use the centre of the stone, it can wear into a hollow. That makes it harder to keep the angle steady. Check the stone regularly and use a flattening plate if needed.")}
                 </p>
               </div>
             </section>
@@ -580,7 +580,7 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
               </h2>
 
               <p className="mt-4 text-base leading-relaxed text-[#244A30]">
-                {t("De bestaande fabriekshoek van het mes is altijd het beste vertrekpunt. Als algemene richtlijn geldt:", "Start with the knife’s existing factory angle. As a general guide:")}
+                {t("Kijk eerst welke hoek de fabrikant voor jouw model opgeeft. De voorbeelden hieronder gelden voor messen die aan beide kanten onder dezelfde hoek zijn geslepen.", "Check the maker’s recommended angle for your model first. The examples below apply to knives ground at the same angle on both sides.")}
               </p>
 
               {/* BULLET WIDGET RICHTLIJNEN */}
@@ -588,19 +588,19 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
                 <div className="rounded-xl border border-[#d9e1d7] bg-[#FAFAF8] p-4 text-xs sm:text-sm">
                   <span className="font-bold text-[#3B7F4B]">{t("Japanse messen:", "Japanese knives:")}</span>
                   <p className="mt-1 text-[#244A30]/85">
-                    {t("Meestal circa ", "Usually around ")}<strong>{t("15 graden per kant", "15 degrees per side")}</strong>{t(" (totaal 30° inclusief). Dunner lemmet, hard staal, extreem scherp maar iets gevoeliger voor zijwaartse druk.", " (30° total). Thinner blades and hard steel give a very sharp edge that is more sensitive to sideways pressure.")}
+                    {t("Bij ", "At ")}<strong>{t("15 graden per kant", "15 degrees per side")}</strong>{t(" is de totale hoek 30°. Bekijk de ", " the total angle is 30°. See ")}<a href={paths['blog-japanse-messen'] + '#japanse-slijphoek'} className="font-semibold underline underline-offset-4">{t("slijphoeken van Tojiro en Shun", "the sharpening angles for Tojiro and Shun")}</a>.
                   </p>
                 </div>
                 <div className="rounded-xl border border-[#d9e1d7] bg-[#FAFAF8] p-4 text-xs sm:text-sm">
                   <span className="font-bold text-[#3B7F4B]">{t("Europese & Duitse messen:", "European and German knives:")}</span>
                   <p className="mt-1 text-[#244A30]/85">
-                    {t("Meestal circa ", "Usually around ")}<strong>{t("18 tot 20 graden per kant", "18 to 20 degrees per side")}</strong>{t(" (totaal 36°-40°). Taai staal, robuustere snede die beter bestand is tegen stoten en zwaardere taken.", " (36°–40° total). Tough steel and a sturdier edge stand up better to knocks and heavier work.")}
+                    {t("Bij ", "At ")}<strong>{t("18 tot 20 graden per kant", "18 to 20 degrees per side")}</strong>{t(" kom je uit op 36 tot 40° in totaal. Ook bij Europese messen verschilt de hoek per model.", " the total angle is 36 to 40°. European knives also vary by model.")}
                   </p>
                 </div>
               </div>
 
               <p className="mt-4 text-base leading-relaxed text-[#244A30]">
-                {t("Onthoud: een ", "Remember: holding a ")}<em>{t('constante', 'consistent')}</em>{t(" hoek vasthouden is tien keer belangrijker dan precies 15 of 17 graden bereiken. Als je hoek tijdens de haal zwabbert, rond je de snede juist af in plaats van hem scherp te maken.", " angle matters much more than hitting exactly 15 or 17 degrees. If the angle shifts during the stroke, you round the edge instead of sharpening it.")}
+                {t("Houd de hoek tijdens de hele haal ", "Keep the angle ")}<em>{t("constant", "steady")}</em>{t(". Beweegt de rug van het mes steeds op en neer, dan kun je het slijpvlak onbedoeld afronden. Met de stifttruc hieronder zie je waar de steen het mes raakt.", " throughout the stroke. If the spine moves up and down, you can round the bevel unintentionally. The marker trick below shows you where the stone touches the blade.")}
               </p>
 
               {/* DE STIFTTRUC WIDGET */}
@@ -611,14 +611,14 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
                   </span>
                   <div>
                     <h3 className="font-heading text-base font-bold text-[#244A30]">
-                      {t("De Stifttruc: controleer direct je hoek", "The marker trick: check your angle")}
+                      {t("Controleer je slijphoek met de stifttruc", "Check your angle with the marker trick")}
                     </h3>
                     <p className="text-xs text-[#3B7F4B]">{t("De beproefde methode uit onze eigen werkplaats", "A method we use in our workshop")}</p>
                   </div>
                 </div>
 
                 <p className="mt-3 text-xs sm:text-sm leading-relaxed text-[#244A30]">
-                  {t("Kleur het smalle geslepen facetje direct boven de snede in met een zwarte watervaste stift. Maak vervolgens één rustige haal over de Japanse slijpsteen en bekijk waar de inkt is verdwenen:", "Colour the narrow bevel just above the edge with a black permanent marker. Make one steady pass over the Japanese whetstone, then look where the ink has come off:")}
+                  {t("Kleur het smalle slijpvlak langs de snede met een watervaste stift. Maak één lichte haal over de steen en kijk waar de inkt verdwijnt.", "Colour the narrow bevel along the edge with a permanent marker. Make one light pass over the stone and see where the ink comes off.")}
                 </p>
 
                 <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
@@ -652,16 +652,16 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
                 {[
                   {
                     step: '01',
-                    title: t("Japanse slijpsteen klaarzetten en stabiliseren", "Prepare and stabilise the Japanese whetstone"),
+                    title: t("Zet de wetsteen stevig neer", "Set up your whetstone"),
                     prose:
-                      t("Bevochtig of bewater de Japanse slijpsteen volgens de voorschriften van de fabrikant. Plaats de Japanse slijpsteen op een stroeve houder of op een klamme theedoek op je werkblad. Zorg dat de Japanse slijpsteen op een comfortabele werkhoogte ligt en tijdens het slijpen met geen millimeter verschuift.", "Wet or soak the stone according to the maker’s instructions. Set it in a non-slip holder or on a damp tea towel on your worktop. Make sure the stone is at a comfortable height and stays put as you work."),
+                      t("Maak de steen nat volgens de aanwijzingen van de fabrikant. Leg hem op een stroeve houder of een vochtige theedoek. Controleer of hij op een prettige werkhoogte ligt en niet verschuift.", "Wet or soak the stone according to the maker’s instructions. Set it in a non-slip holder or on a damp tea towel. Make sure the stone is at a comfortable height and stays put as you work."),
                     bullet: t("Stabiele ondergrond, constante waterfilm op het oppervlak.", "Stable base, even film of water on the surface."),
                   },
                   {
                     step: '02',
                     title: t("De slijphoek opzoeken en fixeren", "Find and hold the sharpening angle"),
                     prose:
-                      t("Zet de hiel van het mes op de Japanse slijpsteen. Kantel het blad voorzichtig tot het bestaande slijpvlak vlak aansluit op het oppervlak van de Japanse slijpsteen (of gebruik de stifttruc om dit te verifiëren). Vergrendel je pols: de beweging moet soepel vanuit je armen en schouders komen, niet vanuit een zwabberende pols.", "Set the heel of the knife on the whetstone. Tilt the blade carefully until the bevel sits flat against the surface, or use the marker trick to check. Keep your wrist steady and move smoothly from your arms and shoulders."),
+                      t("Zet de hiel van het mes op de steen. Kantel het lemmet tot het slijpvlak op de steen rust. Controleer dit eventueel met de stifttruc. Houd je pols stil en beweeg vanuit je armen en schouders.", "Set the heel of the knife on the whetstone. Tilt the blade until the bevel sits flat against the surface. Use the marker trick to check if needed. Keep your wrist steady and move smoothly from your arms and shoulders."),
                     bullet: t("Pols vergrendelen, beweging vanuit de elleboog en schouders.", "Keep your wrist steady and move from the elbows and shoulders."),
                   },
                   {
@@ -682,21 +682,21 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
                     step: '05',
                     title: t("Draai het mes om en herhaal aan de andere zijde", "Turn the knife over and repeat on the other side"),
                     prose:
-                      t("Draai het mes om en slijp de andere kant onder exact dezelfde slijphoek. Werk door totdat de braam zich nu naar de eerste zijde heeft verplaatst. Zorg voor een gelijk aantal effectieve halen zodat het mes symmetrisch gecentreerd blijft.", "Flip the knife and sharpen the opposite side at the same angle. Continue until the burr has moved to the first side. Use the same number of effective passes to keep the edge centred and symmetrical."),
+                      t("Draai je mes om en slijp de andere kant onder dezelfde hoek. Controleer of de braam over de hele lengte naar de eerste kant is omgeslagen. Het aantal halen dat je daarvoor nodig hebt, kan per kant verschillen.", "Turn the knife over and sharpen the other side at the same angle. Check that the burr has moved to the first side along the entire edge. You may need a different number of strokes on each side."),
                     bullet: t("Symmetrische materiaalafname aan beide kanten van de snede.", "Remove steel evenly on both sides of the edge."),
                   },
                   {
                     step: '06',
                     title: t("Verfijnen en de braam verwijderen (ontbramen)", "Refine the edge and remove the burr"),
                     prose:
-                      t("Zodra beide kanten geslepen zijn, verlaag je de druk drastisch. Maak om en om enkele heel lichte halen over de Japanse slijpsteen om de braam af te breken. Heb je een fijnere Japanse slijpsteen (korrel 3000+) of een leren strop met polijstpasta? Gebruik deze nu om de snede te ontbramen en spiegelglad af te werken.", "Once both sides are sharpened, reduce the pressure considerably. Alternate sides with a few very light passes over the whetstone to knock off the burr. If you have a finer stone (3,000 grit or higher) or a leather strop with polishing compound, use it to remove the burr and polish the edge."),
+                      t("Verminder de druk en wissel na elke lichte haal van kant om de braam te verwijderen. Je kunt de snede daarna verder afwerken op een fijnere steen of een leren strop.", "Reduce the pressure and alternate sides with each light stroke to remove the burr. You can then finish the edge on a finer stone or a leather strop."),
                     bullet: t("Vederlichte afwerkhalingen, eventueel afwerken op leer.", "Finish with feather-light passes and use leather if you have it."),
                   },
                   {
                     step: '07',
                     title: t("Mes grondig reinigen en scherpte testen", "Clean the knife and check its sharpness"),
                     prose:
-                      t("Spoel alle resten slijpslurry en metaaldeeltjes grondig af onder de kraan en droog het lemmet direct af met een schone theedoek. Voer vervolgens de tomaat- of papiertest uit. Het mes glijdt nu zonder enige weerstand door het materiaal.", "Rinse off the slurry and loose metal thoroughly under the tap and dry the blade immediately with a clean tea towel. Do the tomato or paper test. The knife should glide through easily."),
+                      t("Spoel de slijpresten en metaaldeeltjes af en droog het lemmet direct met een schone theedoek. Controleer met de tomaten- of papiertest of het mes over de hele snede soepel snijdt.", "Rinse off the slurry and metal particles and dry the blade immediately with a clean tea towel. Use the tomato or paper test to check for a clean cut along the full edge."),
                     bullet: t("Grondig drogen, direct testen, vlijmscherp resultaat.", "Dry thoroughly and test the edge straight away."),
                   },
                 ].map((s) => (
@@ -757,7 +757,7 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
                   {
                     num: '2',
                     fout: t("Veel te veel spierkracht zetten op het lemmet", "Pressing too hard on the blade"),
-                    uitleg: t("Drukken zorgt niet voor snellere scherpte, maar buigt de fijne snede om en beschadigt je Japanse slijpsteen. Laat de korrels van de Japanse slijpsteen het werk doen met beheersing.", "Heavy pressure can bend the fine edge and damage your stone. Use controlled, light pressure and let the grit do the work."),
+                    uitleg: t("Met te veel druk kun je de snede ombuigen of je steen beschadigen. Houd de druk licht en gelijkmatig.", "Heavy pressure can bend the edge or damage the stone. Use light, even pressure."),
                   },
                   {
                     num: '3',
@@ -767,7 +767,7 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
                   {
                     num: '4',
                     fout: t("Te snel overstappen naar een te fijne polijststeen", "Moving to a fine polishing stone too soon"),
-                    uitleg: t("Een fijne Japanse slijpsteen (korrel 3000 of 6000) kan een snede glanzend polijsten, maar kan geen botte vouw opnieuw scherp maken. De basischerpte móét op korrel 1000 al 100% aanwezig zijn.", "A fine Japanese whetstone (3,000 or 6,000 grit) can polish an edge. Restore the working edge on the 1,000-grit stone first."),
+                    uitleg: t("Controleer eerst of de snede over de hele lengte scherp is op je steen met korrel 1000. Met een fijnere steen kun je de snede daarna verder afwerken.", "Check that the edge is sharp from heel to tip on your 1,000-grit stone before moving to a finer stone to refine it."),
                   },
                   {
                     num: '5',
@@ -793,11 +793,11 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
             {/* SECTIE 8: AANZETTEN VS SLIJPEN */}
             <section id="aanzetten-vs-slijpen" className="scroll-mt-24 py-12 border-b border-[#E8EFE8]">
               <h2 className="font-heading text-2xl sm:text-3xl font-black text-[#244A30]">
-                {t("Aanzetstaal vs. Slijpen: wat is het verschil?", "Honing steel vs sharpening: what’s the difference?")}
+                {t("Kun je een mes slijpen met een aanzetstaal?", "Can you sharpen a knife with a honing steel?")}
               </h2>
 
               <p className="mt-4 text-base leading-relaxed text-[#244A30]">
-                {t("Veel mensen halen aanzetten en slijpen door elkaar. Toch doen ze iets wezenlijk anders met het metaal van je mes:", "Honing and sharpening do different things to the edge of a knife:")}
+                {t("Met een glad aanzetstaal kun je een licht omgebogen snede weer richten. Is de snede door gebruik afgesleten? Dan heb je een slijpsteen nodig om weer een scherpe rand te vormen.", "A smooth honing steel can realign a slightly rolled edge. If the edge has worn down through use, a whetstone can restore it.")}
               </p>
 
               {/* BULLET WIDGET VERGELIJKING */}
@@ -807,16 +807,16 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
                     {t("Met een klassiek aanzetstaal", "With a traditional honing steel")}
                   </h3>
                   <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#244A30]/85">
-                    {t("Een regulier stalen aanzetstaal haalt ", "A traditional steel honing rod removes ")}<strong>{t('geen', 'no')}</strong>{t(" staal weg. Het duwt alleen microscopisch omgekrulde braampjes weer tijdelijk recht. Zodra een mes écht bot is afgesleten, heeft aanzetten geen enkel effect meer.", " steel. It temporarily realigns tiny rolled parts of the edge. Once wear leaves a knife truly blunt, honing won’t restore the edge.")}
+                    {t("Kijk eerst of de maker aanzetten adviseert voor jouw mes. Snijdt het daarna weer soepel door een tomatenvel? Dan kan de slijpbeurt nog even wachten.", "First check whether the maker recommends honing your knife. If it slices easily through tomato skin again afterwards, sharpening can wait.")}
                   </p>
                 </div>
 
                 <div className="rounded-2xl border border-[#3B7F4B]/30 bg-[#E8EFE8]/50 p-5">
                   <h3 className="font-heading text-base font-bold text-[#244A30]">
-                    {t("Met Japanse slijpstenen op de werkbank", "With Japanese whetstones")}
+                    {t("Met een wetsteen", "With a whetstone")}
                   </h3>
                   <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#244A30]">
-                    {t("Bij slijpen neemt de Japanse slijpsteen gecontroleerd een microscopisch laagje metaal af aan weerszijden van de snede. Hierdoor ontmoeten de facetten elkaar weer in een vlijmscherpe punt (apex).", "A whetstone removes a tiny amount of metal from both sides of the edge in a controlled way. This brings the bevels together again at a sharp apex.")}
+                    {t("Een wetsteen neemt een dun laagje staal weg. Bij een dubbelzijdig geslepen mes werk je aan beide kanten tot de slijpvlakken weer samenkomen in een scherpe snede.", "A whetstone removes a thin layer of steel. On a double-bevel knife, sharpen both sides until the bevels meet again at a sharp edge.")}
                   </p>
                 </div>
               </div>
@@ -829,11 +829,11 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
               </h2>
 
               <p className="mt-4 text-base leading-relaxed text-[#244A30]">
-                {t("Zelf je messen slijpen op Japanse slijpstenen is een prachtige, rustgevende hobby. Toch zijn er situaties waarin professionele hulp van Slijpmaat verstandiger en veiliger is:", "Sharpening knives on Japanese whetstones can be a rewarding, relaxing hobby. In some cases, professional sharpening is the safer option:")}
+                {t("Een bot keukenmes met een intacte snede kun je vaak prima zelf slijpen. Is de punt afgebroken of twijfel je aan de slijphoek? Dan kijken we graag eerst met je mee.", "You can often sharpen a dull kitchen knife with an intact edge at home. If the tip is broken or you’re unsure of the angle, we’re happy to take a look first.")}
               </p>
 
               <p className="mt-3 text-base leading-relaxed text-[#244A30]">
-                {t("Bekijk ", "See ")}<a href={paths.werkwijze} className="font-bold text-[#3B7F4B] underline decoration-[#3B7F4B]/35 underline-offset-4 hover:text-[#203728]">{t("hoe Slijpmaat je messen met de hand slijpt", "how Slijpmaat sharpens knives by hand")}</a>{t(" of ga direct naar de ", " or go straight to ")}<a href={paths.particulieren} className="font-bold text-[#3B7F4B] underline decoration-[#3B7F4B]/35 underline-offset-4 hover:text-[#203728]">{t("prijzen en afspraak", "prices and booking")}</a>.
+                {t("Bekijk ", "See ")}<a href={paths.werkwijze} className="font-bold text-[#3B7F4B] underline decoration-[#3B7F4B]/35 underline-offset-4 hover:text-[#203728]">{t("hoe Slijpmaat je messen met de hand slijpt", "how Slijpmaat sharpens knives by hand")}</a>{t(" of ga direct naar de ", " or go straight to ")}<a href={paths.particulieren + '#calculator'} className="font-bold text-[#3B7F4B] underline decoration-[#3B7F4B]/35 underline-offset-4 hover:text-[#203728]">{t("slijptarieven per mes", "prices and booking")}</a>.
               </p>
               <p className="mt-3 text-base leading-relaxed text-[#244A30]">
                 {t("Wil je ", "Need to ")}<a href={paths.horeca} className="font-bold text-[#3B7F4B] underline decoration-[#3B7F4B]/35 underline-offset-4 hover:text-[#203728]">{t("messen laten slijpen voor je restaurant", "get knives sharpened for your restaurant")}</a>{t("? Horeca uit heel Nederland kan messen op afspraak in Utrecht brengen en ophalen.", "? Hospitality businesses from across the Netherlands can drop off and collect knives in Utrecht by appointment.")}
@@ -865,10 +865,10 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
               <div className="mt-6 rounded-2xl bg-[#E8EFE8] p-6 text-center sm:text-left sm:flex sm:items-center sm:justify-between sm:gap-6">
                 <div>
                   <h3 className="font-heading text-base sm:text-lg font-bold text-[#244A30]">
-                    {t("Geen zin om zelf te klooien met Japanse slijpstenen?", "Prefer to leave the whetstones to us?")}
+                    {t("Je keukenmessen liever laten slijpen?", "Prefer to have your kitchen knives sharpened?")}
                   </h3>
                   <p className="mt-1 text-xs sm:text-sm text-[#3B7F4B]">
-                    {t("Wij halen je messen in Utrecht aan huis op, slijpen ze met de hand op Japanse slijpstenen en brengen ze doorgaans binnen 24-48 uur vlijmscherp terug.", "We collect your knives from your door in Utrecht, sharpen them by hand on Japanese whetstones and usually return them sharp within 24–48 hours.")}
+                    {t("Breng je messen op afspraak in Utrecht of ", "Drop off your knives in Utrecht by appointment or ")}<a href={paths['ophalen-bezorgen'] + '#postcodecheck'} className="font-semibold underline underline-offset-4">{t("check of we ze bij je ophalen", "check if we can collect them")}</a>{t(". Meestal heb je ze binnen 24 tot 48 uur weer terug.", ". You’ll usually have them back in 24 to 48 hours.")}
                   </p>
                 </div>
                 <button
@@ -885,11 +885,11 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
             {/* SECTIE 10: ONDERHOUD & 4 GOUDEN REGELS */}
             <section id="onderhoud" className="scroll-mt-24 py-12">
               <h2 className="font-heading text-2xl sm:text-3xl font-black text-[#244A30]">
-                {t("Vier gouden regels: zo blijft je mes veel langer scherp", "Four rules for keeping a knife sharp longer")}
+                {t("Hoe houd je een keukenmes langer scherp?", "How can you keep a kitchen knife sharp for longer?")}
               </h2>
 
               <p className="mt-4 text-base leading-relaxed text-[#244A30]">
-                {t("Hoe je tussen twee slijpbeurten met je mes omgaat, bepaalt voor 90% hoe lang die fabrieksscherpte blijft:", "How you use and care for your knife between sharpenings makes a big difference to how long the edge lasts:")}
+                {t("Je snijplank, de afwas en de plek waar je je mes bewaart hebben invloed op de snede. Deze vier gewoontes helpen om je mes tussen slijpbeurten scherp te houden.", "Your cutting board, washing up and knife storage all affect the edge. These four habits help keep your knife sharp between sharpenings.")}
               </p>
 
               {/* BULLET WIDGET 4 GOUDEN REGELS */}
@@ -897,7 +897,7 @@ export const BlogHoeSlijpJeEenMesPage: FC<BlogHoeSlijpJeEenMesPageProps> = ({ on
                 {[
                   {
                     rule: t("1. Snijd alleen op hout of zacht kunststof", "1. Cut on wood or soft plastic"),
-                    desc: t("Vermijd glas, marmer, graniet, leisteen of borden. Harde oppervlakken rollen een vlijmscherpe vouw binnen één snijbeweging om.", "Avoid glass, marble, granite, slate and plates. Hard surfaces can roll a sharp edge in a single cut."),
+                    desc: t("Een harde ondergrond zoals glas, marmer of een bord kan de snede beschadigen. Leg een snijplank op je werkblad.", "Hard surfaces such as glass, marble or a plate can damage the edge. Use a chopping board on your worktop."),
                   },
                   {
                     rule: t("2. Was een goed mes altijd met de hand af", "2. Wash a good knife by hand"),

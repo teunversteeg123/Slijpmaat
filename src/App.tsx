@@ -2,7 +2,6 @@ import { lazy, Suspense, useState, useEffect, type MouseEvent } from 'react';
 import type { Language, PageId } from './types';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
-import { ChristmasNotice } from './components/christmas-notice';
 import { CookieConsentProvider } from './context/CookieConsentContext';
 import { LanguageProvider } from './context/language';
 import { PageLoadBoundary } from './components/PageLoadBoundary';
@@ -255,7 +254,8 @@ export default function App({ initialPath }: AppProps) {
         return;
       }
       const isLocalFaq = hash === 'faq' && (
-        route?.pageId === 'particulieren' || route?.pageId === 'horeca' || route?.pageId === 'over-ons'
+        route?.pageId === 'particulieren' || route?.pageId === 'horeca' || route?.pageId === 'over-ons' ||
+        getLocalHorecaSlug(route?.pageId ?? null)
       );
       const page = pathLanguage === 'nl' && Object.hasOwn(LEGACY_HASH_PAGES, hash) ? LEGACY_HASH_PAGES[hash] : undefined;
       if (page && !isLocalFaq) {
@@ -294,7 +294,7 @@ export default function App({ initialPath }: AppProps) {
       case 'horeca':
         return <HorecaPage />;
       case 'werkwijze':
-        return <WerkwijzePage onNavigate={handleNavigate} />;
+        return <WerkwijzePage />;
       case 'ophalen-bezorgen':
         return <ServicegebiedPage />;
       case 'blogs':
@@ -308,7 +308,7 @@ export default function App({ initialPath }: AppProps) {
       case 'over-ons':
         return <OverOnsPage onNavigate={handleNavigate} />;
       case 'faq':
-        return <FaqPage onNavigate={handleNavigate} />;
+        return <FaqPage />;
       case 'algemene-voorwaarden':
         return <VoorwaardenPage onNavigate={handleNavigate} />;
       case 'privacy':
@@ -331,7 +331,6 @@ export default function App({ initialPath }: AppProps) {
             </PageLoadBoundary>
           </main>
           <Footer onNavigate={handleNavigate} />
-          <ChristmasNotice />
         </div>
       </CookieConsentProvider>
     </LanguageProvider>

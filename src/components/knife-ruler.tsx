@@ -1,10 +1,8 @@
-import { useState, type CSSProperties, type MouseEvent } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { ArrowRight, Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from '../context/language';
 import { getPrices } from '../data/site-data-en';
-import type { PageId } from '../types';
 import { formatEuro } from '../utils/format';
-import '../knife-ruler.css';
 
 // The bolster is at zero on the scale. Only the steel changes with the slider.
 const origin = 330;
@@ -69,21 +67,15 @@ function ChefsKnife({ length }: { length: number }) {
   );
 }
 
-export function KnifeRuler({ onNavigate }: { onNavigate: (page: PageId, sectionId?: string) => void }) {
+export function KnifeRuler({ horeca = false }: { horeca?: boolean }) {
   const { t, paths, language } = useTranslation();
-  const [length, setLength] = useState(18);
+  const [length, setLength] = useState(horeca ? 24 : 18);
   const prices = getPrices(language);
   const rates = [prices.small, prices.normal, prices.large, prices.extraLarge];
   const active = length < 15 ? 0 : length < 20 ? 1 : length < 25 ? 2 : 3;
   const price = (i: number) => 'custom' in rates[i] ? t('Op aanvraag', 'On request') : formatEuro(rates[i].price, language);
-  const navigate = (event: MouseEvent<HTMLAnchorElement>, page: PageId, anchor: string) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    onNavigate(page, anchor);
-  };
-
   return (
-    <section id="home-prijzen" className="kr home-block scroll-mt-24" aria-labelledby="kr-title">
+    <section id={horeca ? 'horeca-prijzen' : 'home-prijzen'} className="kr home-block scroll-mt-24" aria-labelledby="kr-title">
       <div className="home-width">
         <h2 id="kr-title">{t('Wat kost jouw slijpbeurt?', 'How much does sharpening cost?')}</h2>
 
@@ -122,14 +114,28 @@ export function KnifeRuler({ onNavigate }: { onNavigate: (page: PageId, sectionI
             </button>
           ))}
         </div>
-        <div className="kr-actions">
-          <a className="home-button" href={`${paths.particulieren}#calculator`} onClick={event => navigate(event, 'particulieren', 'calculator')}>
-            {t('Bereken mijn totaal', 'Calculate my total')}<ArrowRight size={19} aria-hidden="true" />
-          </a>
-          <a className="home-link" href={`${paths.horeca}#zakelijk-formulier`} onClick={event => navigate(event, 'horeca', 'zakelijk-formulier')}>
-            {t('Horeca of grotere aantallen?', 'Restaurants or larger orders?')}
-          </a>
-        </div>
+        {horeca ? (
+          <>
+            <p className="mx-auto mt-5 max-w-2xl text-balance text-sm leading-relaxed text-[#43594b] sm:text-base">
+              {t('Meet alleen het lemmet, van het handvat tot de punt. De basistarieven zijn per mes, inclusief btw. Voor jullie hele set maken we een offerte op maat.',
+                'Measure just the blade, from the handle to the tip. Base rates are per knife and include VAT. We’ll quote for your full set.')}
+            </p>
+            <div className="kr-actions">
+              <a className="home-button" href="#zakelijk-formulier">
+                {t('Vraag een horecaofferte aan', 'Request a restaurant quote')}<ArrowRight size={19} aria-hidden="true" />
+              </a>
+            </div>
+          </>
+        ) : (
+          <div className="kr-actions">
+            <a className="home-button" href={`${paths.particulieren}#calculator`}>
+              {t('Bereken mijn totaal', 'Calculate my total')}<ArrowRight size={19} aria-hidden="true" />
+            </a>
+            <a className="home-link" href={`${paths.horeca}#zakelijk-formulier`}>
+              {t('Horeca of grotere aantallen?', 'Restaurants or larger orders?')}
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

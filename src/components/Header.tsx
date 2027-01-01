@@ -3,6 +3,7 @@ import { SlijpmaatLogo } from './SlijpmaatLogo';
 import type { Language, PageId } from '../types';
 import { UIcon } from './ui/UIcon';
 import { getPagePaths } from '../seo';
+import { getLocalHorecaSlug } from '../data/local-horeca';
 import { useTranslation } from '../context/language';
 import { createWhatsAppUrl } from '../utils/contact';
 
@@ -20,6 +21,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onLangu
   const { language, paths, t } = useTranslation();
   const otherLanguage = language === 'nl' ? 'en' : 'nl';
   const otherPath = getPagePaths(otherLanguage)[currentPage ?? 'home'];
+  const horecaFormPage = currentPage && getLocalHorecaSlug(currentPage) ? currentPage : 'horeca';
+  const pricesActive = currentPage === 'particulieren' || currentPage === horecaFormPage;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobilePrijzenOpen, setMobilePrijzenOpen] = useState(false);
   const [mobilePlanOpen, setMobilePlanOpen] = useState(false);
@@ -244,10 +247,10 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onLangu
               );
             })}
             <details name="header-menu" data-header-menu className="group relative">
-              <summary className={`relative flex cursor-pointer list-none items-center gap-1.5 py-1 transition-colors marker:hidden hover:text-[#3B7F4B] ${currentPage === 'particulieren' || currentPage === 'horeca' ? 'font-bold text-[#3B7F4B]' : 'text-[#3B7F4B]'}`}>
+              <summary className={`relative flex cursor-pointer list-none items-center gap-1.5 py-1 transition-colors marker:hidden hover:text-[#3B7F4B] ${pricesActive ? 'font-bold text-[#3B7F4B]' : 'text-[#3B7F4B]'}`}>
                 <span>{t("Prijzen", "Prices")}</span>
                 <UIcon name="angle-small-down" className="text-sm transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
-                {(currentPage === 'particulieren' || currentPage === 'horeca') ? <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-[#3B7F4B]" /> : null}
+                {pricesActive ? <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-[#3B7F4B]" /> : null}
               </summary>
               <div className="absolute left-1/2 top-full z-50 w-60 -translate-x-1/2 pt-3">
                 <div className="overflow-hidden rounded-2xl border border-[#d9e1d7] bg-white p-2 shadow-xl">
@@ -257,7 +260,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onLangu
                   </a>
                   <a href={paths.horeca} onClick={(event) => handleInternalClick(event, 'horeca')} className="block w-full rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#FFF4EF]">
                     <span className="block font-heading text-sm font-bold text-[#C95E3E]">{t("Horeca", "Restaurants")}</span>
-                    <span className="mt-0.5 block text-xs text-[#657068]">{t("Naar het horecaformulier", "Restaurant quote form")}</span>
+                    <span className="mt-0.5 block text-xs text-[#657068]">{t("Tarieven en horecaofferte", "Restaurant rates and quotes")}</span>
                   </a>
                 </div>
               </div>
@@ -289,7 +292,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onLangu
             </a>
             <details name="header-menu" data-header-menu className="group relative hidden sm:block">
               <summary
-                className={`flex cursor-pointer list-none items-center gap-2 rounded-full bg-[#E87B5B] px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-all marker:hidden hover:bg-[#C95E3E] active:scale-[0.98] ${currentPage === 'particulieren' || currentPage === 'horeca' ? 'ring-2 ring-[#C95E3E] ring-offset-2' : ''}`}
+                className={`flex cursor-pointer list-none items-center gap-2 rounded-full bg-[#E87B5B] px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-all marker:hidden hover:bg-[#C95E3E] active:scale-[0.98] ${pricesActive ? 'ring-2 ring-[#C95E3E] ring-offset-2' : ''}`}
               >
                 <span>{t("Plan je slijpbeurt", "Book sharpening")}</span>
                 <UIcon name="angle-small-down" className="text-sm transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
@@ -301,7 +304,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onLangu
                     <span className="block font-heading text-sm font-bold text-[#3B7F4B]">{t("Particulier", "Home cooks")}</span>
                     <span className="mt-0.5 block text-xs text-[#657068]">{t("Naar de prijs- en bestelform", "Price calculator and order form")}</span>
                   </a>
-                  <a href={`${paths.horeca}#zakelijk-formulier`} onClick={(event) => handleInternalClick(event, 'horeca', 'zakelijk-formulier')} className="block w-full rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#FFF4EF]">
+                  <a href={`${paths[horecaFormPage]}#zakelijk-formulier`} onClick={(event) => handleInternalClick(event, horecaFormPage, 'zakelijk-formulier')} className="block w-full rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#FFF4EF]">
                     <span className="block font-heading text-sm font-bold text-[#C95E3E]">{t("Horeca", "Restaurants")}</span>
                     <span className="mt-0.5 block text-xs text-[#657068]">{t("Naar het horecaformulier", "Restaurant quote form")}</span>
                   </a>
@@ -371,7 +374,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onLangu
                   type="button"
                   onClick={() => setMobilePrijzenOpen(!mobilePrijzenOpen)}
                   className={`flex min-h-11 w-full items-center justify-between rounded-lg px-3 py-2 text-[15px] font-semibold transition-colors ${
-                    currentPage === 'particulieren' || currentPage === 'horeca'
+                    pricesActive
                       ? 'text-[#3B7F4B] font-bold'
                       : 'text-[#3B7F4B] hover:text-[#3B7F4B] hover:bg-black/5'
                   }`}
@@ -504,8 +507,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate, onLangu
                       <span className="mt-0.5 block text-xs text-[#657068]">{t("Naar de prijs- en bestelform", "Price calculator and order form")}</span>
                     </a>
                     <a
-                      href={`${paths.horeca}#zakelijk-formulier`}
-                      onClick={(event) => handleInternalClick(event, 'horeca', 'zakelijk-formulier')}
+                      href={`${paths[horecaFormPage]}#zakelijk-formulier`}
+                      onClick={(event) => handleInternalClick(event, horecaFormPage, 'zakelijk-formulier')}
                       className="block min-h-11 w-full rounded-xl px-4 py-2 text-left transition-colors hover:bg-[#FFF4EF]"
                     >
                       <span className="block font-heading text-sm font-bold text-[#C95E3E]">{t("Horeca", "Restaurants")}</span>

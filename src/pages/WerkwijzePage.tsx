@@ -1,17 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../context/language';
 import { Pause, Play } from 'lucide-react';
-import { PageId } from '../types';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { UIcon } from '../components/ui/UIcon';
 import { TrustBar } from '../components/TrustBar';
 import { LogoCloud } from '../components/ui/logo-cloud-3';
 import { MaterialSlider } from '../components/material-slider';
 import { createWhatsAppUrl } from '../utils/contact';
-
-interface WerkwijzePageProps {
-  onNavigate: (page: PageId) => void;
-}
 
 const SlijpenVideo: React.FC = () => {
   const { t } = useTranslation();
@@ -117,8 +112,8 @@ const SlijpenVideo: React.FC = () => {
   );
 };
 
-export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
-  const { t } = useTranslation();
+export const WerkwijzePage: React.FC = () => {
+  const { t, paths } = useTranslation();
   const whatsappUrl = createWhatsAppUrl(t(
     'Hoi Teun en Mike, ik heb een vraag over jullie werkwijze en het slijpen van mijn messen!',
     'Hi Teun and Mike, I have a question about how you sharpen knives and what you can do for mine!',
@@ -268,20 +263,19 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
             <h1>{t('Ieder mes met de hand geslepen.', 'Every knife sharpened by hand.')}</h1>
             <p>
               {t(
-                'Bij Slijpmaat kiezen we bewust voor handmatig slijpen. We behandelen ieder mes met de hand op Japanse slijpstenen en werken de snede zorgvuldig af op leer. Zo zorgen we voor minimale materiaalafname, behoud van het originele lemmetprofiel en een lange levensduur van je mes.',
-                'We sharpen each knife by hand on Japanese whetstones and finish the edge carefully on leather. By removing as little steel as possible, we preserve the original blade shape and help your knife last longer.',
+                'We bekijken de snede van je keukenmes en kiezen de slijphoek en korrel die erbij passen. Daarna slijpen we het mes met de hand op Japanse slijpstenen en werken we de snede af op leer. Zo nemen we zo min mogelijk staal weg.',
+                'We inspect the edge of your kitchen knife and choose the right angle and grit. We sharpen it by hand on Japanese whetstones and finish the edge on leather, removing as little steel as possible.',
               )}
             </p>
 
             <div className="mates-actions">
-              <button
-                type="button"
-                onClick={() => onNavigate('particulieren')}
+              <a
+                href={`${paths.particulieren}#calculator`}
                 className="mates-button group"
               >
                 <span>{t('Plan mijn slijpbeurt', 'Book my sharpening')}</span>
                 <UIcon name="arrow-right" className="text-sm transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-              </button>
+              </a>
 
               <a
                 href={whatsappUrl}
@@ -386,9 +380,10 @@ export const WerkwijzePage: React.FC<WerkwijzePageProps> = ({ onNavigate }) => {
                 <h3 className="font-heading text-lg font-bold text-[#203728] sm:text-xl">{t('Wat er met de snede gebeurt', 'What happens to the edge')}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#657068] sm:text-base">
                   {t(
-                    'Tijdens het slijpen vormen we de snede opnieuw. Daarbij ontstaat een fijne braam, die we vóór de eindcontrole verwijderen.',
-                    'We reshape the edge as we sharpen. This raises a fine burr, which we remove before the final check.',
+                    'Tijdens het slijpen ontstaat een fijne braam. Die verwijderen we vóór de eindcontrole. ',
+                    'Sharpening raises a fine burr. We remove it before the final check. ',
                   )}
+                  <a className="font-semibold underline underline-offset-4" href={`${paths['blog-hoe-slijp-je-een-mes']}#stappenplan`}>{t('Bekijk het stappenplan voor zelf slijpen', 'See how to sharpen a knife step by step')}</a>.
                 </p>
               </figcaption>
             </figure>

@@ -17,8 +17,8 @@ const horecaSocialPhoto = {
 
 function createEnglishCopy(place: string, copy: Pick<LocationCopy, 'intro' | 'visitDetails'>, keywordPlace = place): LocationCopy {
   return {
-    title: `Knife sharpening for restaurants in ${keywordPlace} | Slijpmaat`,
-    description: `Hand sharpening for professional kitchen knives from ${place}. Request a quote and drop off and collect your knives by appointment in Utrecht.`,
+    title: `Knife sharpening for ${keywordPlace} restaurants | Slijpmaat`,
+    description: `Need a quote for your restaurant in ${place}? We sharpen chef’s knives by hand in Utrecht. Drop off and collect your knives by appointment.`,
     ...copy,
     photo: { ...horecaSocialPhoto, alt: 'Sharpened Global chef’s knife on a wooden chopping board' },
   };
@@ -33,13 +33,13 @@ function createLocalHorecaContent({ place, audience, planning, english, keywordP
 }): LocalHorecaContent {
   return {
     place,
-    title: `Messen slijpen voor horeca in ${keywordPlace} | Slijpmaat`,
-    description: `Koksmessen laten slijpen voor je zaak in ${place}? Vraag een horecaofferte aan en breng en haal je messen op afspraak in Utrecht.`,
-    intro: `Laat de koksmessen van je ${audience} in ${place} met de hand slijpen. Je biedt meerdere messen samen aan en brengt en haalt de set op afspraak in Utrecht.`,
+    title: `Messen slijpen voor horeca uit ${keywordPlace} | Slijpmaat`,
+    description: `Koksmessen laten slijpen voor je ${audience} in ${place}? Vraag een offerte aan. Breng en haal je messen op afspraak in Utrecht.`,
+    intro: `We slijpen de koksmessen van je ${audience} met de hand in Utrecht. Je kunt de hele set op afspraak brengen en ophalen.`,
     visitDetails: planning,
     photo: horecaSocialPhoto,
     english: createEnglishCopy(place, {
-      intro: `We sharpen chef’s knives by hand for your ${english.audience} in ${place}. You can bring several knives in one batch. Drop-off and collection are by appointment in Utrecht.`,
+      intro: `We sharpen the knives for your ${english.audience} by hand in Utrecht. Drop off and collect the whole set by appointment.`,
       visitDetails: english.planning,
     }, keywordPlace),
   };
@@ -49,73 +49,73 @@ function createLocalHorecaContent({ place, audience, planning, english, keywordP
 const locations = {
   woerden: {
     place: 'Woerden',
-    title: 'Messen slijpen voor horeca in Woerden | Slijpmaat',
+    title: 'Messen slijpen voor horeca uit Woerden | Slijpmaat',
     description: 'Koksmessen laten slijpen voor je horecazaak in Woerden? Vraag een offerte aan en breng en haal je messen op afspraak in Utrecht.',
-    intro: 'Laat de koksmessen van je restaurant, hotel of cateringkeuken in Woerden in één keer met de hand slijpen. Je brengt en haalt de messen op afspraak in Utrecht, op momenten die passen bij jullie keuken.',
+    intro: 'We slijpen de koksmessen van je restaurant, hotel of cateringkeuken met de hand in Utrecht. We spreken samen af wanneer je ze brengt en ophaalt.',
     visitDetails: 'Geef bij je aanvraag aan wanneer je de messen weer nodig hebt voor de volgende service.',
     photo: horecaSocialPhoto,
     english: createEnglishCopy('Woerden', {
-      intro: "Have the chef’s knives from your restaurant, hotel or catering kitchen in Woerden sharpened by hand in one batch. Drop them off and collect them by appointment in Utrecht, at times arranged around your kitchen.",
+      intro: "We sharpen knives for your restaurant, hotel or catering kitchen by hand in Utrecht. We arrange drop-off and collection times around your service.",
       visitDetails: "Tell us when you need the knives back for your next service.",
     }),
   },
   hilversum: {
     place: 'Hilversum',
-    title: 'Messen slijpen voor horeca in Hilversum | Slijpmaat',
+    title: 'Messen slijpen voor horeca uit Hilversum | Slijpmaat',
     description: 'Laat koksmessen voor je restaurant of brasserie in Hilversum met de hand slijpen. Breng je set op afspraak naar Utrecht en vraag vooraf een offerte aan.',
-    intro: 'Meerdere koksmessen laten slijpen voor je restaurant of brasserie in Hilversum? Bied de messen van je keuken in één keer aan. Je brengt ze op afspraak naar Utrecht en haalt ze daar later weer op.',
+    intro: 'Meerdere koksmessen laten slijpen voor je restaurant of brasserie? Breng de set op afspraak naar Utrecht en haal hem na de slijpbeurt weer op.',
     visitDetails: 'Geef bij je aanvraag aan of je de messen vóór de lunch of vóór het diner weer nodig hebt, zodat we daar rekening mee kunnen houden.',
     photo: horecaSocialPhoto,
     english: createEnglishCopy('Hilversum', {
-      intro: "Need several chef’s knives sharpened for your restaurant or brasserie in Hilversum? Bring your kitchen’s knives in one batch. Drop them off by appointment in Utrecht and collect them there when they’re ready.",
+      intro: "Need several chef’s knives sharpened for your restaurant or brasserie? Drop off the set by appointment in Utrecht and collect it when it’s ready.",
       visitDetails: "Let us know if you need the knives back before lunch or dinner so we can take that into account.",
     }),
   },
   zeist: {
     place: 'Zeist',
-    title: 'Messen slijpen voor horeca in Zeist | Slijpmaat',
+    title: 'Messen slijpen voor horeca uit Zeist | Slijpmaat',
     description: 'Koksmessen laten slijpen voor je hotel of restaurant in Zeist? Vraag een horecaofferte aan en breng en haal je messen op afspraak in Utrecht.',
-    intro: 'Laat de koksmessen en officemessen van je restaurant of hotelkeuken in Zeist met de hand slijpen. Je biedt ze samen aan en spreekt vooraf af wanneer je ze in Utrecht brengt en weer ophaalt.',
+    intro: 'Breng de koksmessen en officemessen van je restaurant of hotelkeuken op afspraak naar Utrecht. We slijpen ze met de hand en spreken vooraf af wanneer je ze ophaalt.',
     visitDetails: 'Laat bij je aanvraag weten wanneer de messen weer in de keuken moeten zijn, bijvoorbeeld vóór de volgende lunch- of dinerservice.',
     photo: horecaSocialPhoto,
     english: createEnglishCopy('Zeist', {
-      intro: "We sharpen chef’s knives and paring knives by hand for restaurants and hotel kitchens in Zeist. Send us the details of the whole batch and arrange when to drop it off and collect it in Utrecht.",
+      intro: "We sharpen chef’s knives and paring knives by hand for restaurants and hotels. Drop off and collect your knives by appointment in Utrecht.",
       visitDetails: "Tell us when the knives need to be back in your kitchen, for example before your next lunch or dinner service.",
     }),
   },
   'de-bilt': {
     place: 'De Bilt',
-    title: 'Messen slijpen voor horeca in De Bilt | Slijpmaat',
+    title: 'Messen slijpen voor horeca uit De Bilt | Slijpmaat',
     description: 'Meerdere horecamessen laten slijpen vanuit De Bilt? Vraag een offerte voor je keuken aan en breng en haal de messen op afspraak in Utrecht.',
-    intro: 'Heeft je restaurant of hotelkeuken in De Bilt meerdere keukenmessen die aan een slijpbeurt toe zijn? We slijpen ze met de hand. Je brengt de set op afspraak naar Utrecht en haalt hem op het afgesproken moment weer op.',
+    intro: 'Zijn meerdere messen van je restaurant of hotelkeuken bot? We slijpen ze met de hand in Utrecht. Je brengt de set op afspraak en haalt hem daar later weer op.',
     visitDetails: 'Vermeld hoeveel messen je tegelijk wilt brengen en welke je het eerst weer nodig hebt.',
     photo: horecaSocialPhoto,
     english: createEnglishCopy('De Bilt', {
-      intro: "Do several knives in your restaurant or hotel kitchen in De Bilt need sharpening? We sharpen them by hand. Drop off the set by appointment in Utrecht and collect it at the agreed time.",
+      intro: "Do several knives in your restaurant or hotel kitchen need sharpening? We sharpen them by hand in Utrecht. Drop off the set by appointment and collect it at the agreed time.",
       visitDetails: "Tell us how many knives you want to bring and which ones you need back first.",
     }),
   },
   nieuwegein: {
     place: 'Nieuwegein',
-    title: 'Messen slijpen voor horeca in Nieuwegein | Slijpmaat',
+    title: 'Messen slijpen voor horeca uit Nieuwegein | Slijpmaat',
     description: 'Messen laten slijpen voor je restaurant of evenementenkeuken in Nieuwegein? Vraag een offerte aan voor je set en breng die op afspraak naar Utrecht.',
-    intro: 'Koksmessen laten slijpen voor je restaurant of evenementenkeuken in Nieuwegein? Geef aan om hoeveel messen het gaat en wanneer je ze weer nodig hebt. Je brengt en haalt de set op afspraak in Utrecht.',
+    intro: 'Koksmessen laten slijpen voor je restaurant of evenementenkeuken? Geef het aantal en de gewenste planning door. Je brengt en haalt de set op afspraak in Utrecht.',
     visitDetails: 'Heb je binnenkort een diner of evenement? Geef de uiterste ophaaldag door, zodat we vooraf kunnen afstemmen wat haalbaar is.',
     photo: horecaSocialPhoto,
     english: createEnglishCopy('Nieuwegein', {
-      intro: "Need chef’s knives sharpened for your restaurant or event kitchen in Nieuwegein? Tell us how many knives you have and when you need them back. Drop off and collect the set by appointment in Utrecht.",
+      intro: "Need chef’s knives sharpened for your restaurant or event kitchen? Tell us the number of knives and when you need them back. Drop off and collect the set by appointment in Utrecht.",
       visitDetails: "If you have a dinner or event coming up, tell us the latest day you can collect the knives so we can discuss what’s feasible.",
     }),
   },
   amersfoort: {
     place: 'Amersfoort',
-    title: 'Messen slijpen voor horeca in Amersfoort | Slijpmaat',
+    title: 'Messen slijpen voor horeca uit Amersfoort | Slijpmaat',
     description: 'Meerdere koksmessen laten slijpen voor je horecakeuken in Amersfoort? Vraag één offerte aan en breng en haal de messen op afspraak in Utrecht.',
-    intro: 'Laat de koksmessen van je restaurant of horecakeuken in Amersfoort in één opdracht met de hand slijpen. Je stemt de prijs en planning vooraf af en brengt en haalt de messen op afspraak in Utrecht.',
+    intro: 'Laat de koksmessen van je hele team met de hand slijpen. Je krijgt vooraf een offerte en spreekt met ons af wanneer je de messen in Utrecht brengt en ophaalt.',
     visitDetails: 'Bied je messen van meerdere keukenstations aan? Geef het totale aantal en de gewenste ophaaldag door in één aanvraag.',
     photo: horecaSocialPhoto,
     english: createEnglishCopy('Amersfoort', {
-      intro: "Have the chef’s knives from your restaurant or professional kitchen in Amersfoort sharpened by hand in one batch. We agree the price and timing in advance. Drop off and collect the knives by appointment in Utrecht.",
+      intro: "Have your whole team’s chef’s knives sharpened by hand. We’ll send you a quote and arrange when you can drop off and collect the knives in Utrecht.",
       visitDetails: "Bringing knives from several kitchen stations? Include the total number and your preferred collection date in one request.",
     }),
   },
@@ -411,10 +411,10 @@ const locations = {
   ameide: createLocalHorecaContent({
     place: 'Ameide',
     audience: 'restaurant of cateringkeuken',
-    planning: 'Geef de dag door waarop jullie weer moeten voorbereiden of draaien, zodat we het ophalen daarop kunnen afstemmen.',
+    planning: 'Wanneer begin je aan de voorbereidingen voor de volgende service? Geef dat door zodat we kunnen afspreken wanneer je de messen in Utrecht ophaalt.',
     english: {
       audience: "restaurant or catering kitchen",
-      planning: "Tell us what day you’re back to prep or service so we can arrange collection around it.",
+      planning: "Tell us when you start prep for the next service so we can agree when you’ll collect your knives in Utrecht.",
     },
   }),
 } satisfies Record<string, LocalHorecaContent>;

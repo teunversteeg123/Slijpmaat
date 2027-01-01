@@ -55,8 +55,7 @@ export function MaterialSlider() {
     }
     detailTitle.current?.focus({ preventScroll: true });
     const { top, bottom, height } = stage.getBoundingClientRect();
-    const notice = document.querySelector('[aria-labelledby="christmas-notice-heading"]');
-    const limit = notice?.getBoundingClientRect().top || window.innerHeight;
+    const limit = window.innerHeight;
     if (top < 110 || bottom > limit) {
       stage.scrollIntoView({ block: height + 130 > limit ? 'start' : 'center', behavior });
     }

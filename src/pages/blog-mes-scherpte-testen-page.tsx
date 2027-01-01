@@ -15,7 +15,7 @@ export function BlogMesScherpteTestenPage() {
     { id: 'nagel-en-haartest', label: t('Nagel- en haartest', 'Fingernail and hair tests') },
     { id: 'bot-mes-herkennen', label: t('Scherpte zien', 'Visual check') },
     { id: 'na-het-slijpen', label: t('Testen na het slijpen', 'Testing after sharpening') },
-    { id: 'mes-bot', label: t('Uitslag en slijpen', 'Results and sharpening') },
+    { id: 'mes-bot', label: t('Hoe vaak slijpen?', 'How often to sharpen') },
   ];
 
   return (
@@ -107,16 +107,16 @@ export function BlogMesScherpteTestenPage() {
 
           <section id="na-het-slijpen" className={section}>
             <h2 className={heading}>{t('Waarom lijkt je mes na het slijpen even scherp?', 'Why can a knife feel sharp right after sharpening and dull soon after?')}</h2>
-            <p>{t('Net geslepen, één keer mooi door het papier en bij het koken alweer gedoe? Kijk of er nog een braam zit. Dat is een dun randje staal dat tijdens het slijpen naar één kant kan ombuigen. Het kan in het begin nog snijden en snel wegvouwen zodra je het mes gebruikt. In onze slijpgids leggen we uit hoe je die braam wegwerkt.', 'Just sharpened, one clean pass through paper, then trouble as soon as you start cooking? A burr could still be there. That’s a thin lip of steel that can bend to one side during sharpening. It may cut at first and fold over once you start using the knife. Our sharpening guide explains how to remove it.')}{' '}<a className={link} href={paths['blog-hoe-slijp-je-een-mes']}>{t('Lees de slijpgids', 'Read our sharpening guide')}</a>.</p>
+            <p>{t('Net geslepen, één keer mooi door het papier en bij het koken alweer gedoe? Kijk of er nog een braam zit. Dat is een dun randje staal dat tijdens het slijpen naar één kant kan ombuigen. Het kan in het begin nog snijden en snel wegvouwen zodra je het mes gebruikt.', 'Just sharpened, one clean pass through paper, then trouble as soon as you start cooking? A burr could still be there. That’s a thin lip of steel that can bend to one side during sharpening. It may cut at first and fold over once you start using the knife.')}{' '}<a className={link} href={paths['blog-hoe-slijp-je-een-mes'] + '#stappenplan'}>{t('Bekijk hoe je de braam verwijdert', 'See how to remove a burr')}</a>.</p>
             <BlogMaatNote variant="fun-fact" title={t('Wat zeggen basilicumblaadjes over je mes?', 'What can basil leaves tell you about your knife?')}>
               {t('Als een mes basilicum vooral platdrukt, kunnen de gekneusde randjes sneller donker worden. Ook netjes gesneden basilicum verkleurt na een tijdje. Kijk dus vooral hoe makkelijk je tijdens het snijden mooie reepjes krijgt.', 'If an edge crushes basil as it cuts, the bruised edges can darken sooner. Even neatly sliced basil changes colour over time. Pay attention to how easily you can make clean ribbons as you cut.')}
             </BlogMaatNote>
           </section>
 
           <section id="mes-bot" className={section}>
-            <h2 className={heading}>{t('Hoe weet je of je mes bot is?', 'How do you know if your knife is dull?')}</h2>
-            <p>{t('Snijdt je mes netjes door het papier en heb je alleen moeite met die ene tomaat? Probeer dan een stevigere. Hoe je mes tijdens het koken snijdt, geeft uiteindelijk de doorslag.', 'If the knife cuts cleanly through the paper and it’s just that one tomato causing trouble, try a firmer one. How the knife cuts when you’re cooking is what counts.')}</p>
-            <p>{t('Moet je ook bij een paprika steeds harder duwen en scheurt het papier op meerdere plekken? Dan is je mes waarschijnlijk bot. Zie je een hap uit de snede of zit het handvat los? Leg het mes apart en laat er iemand naar kijken.', 'If you’re pressing harder to get through a pepper as well, and the paper tears in several places, the knife is probably dull. If there’s a chunk missing from the edge or the handle is loose, put it aside and get it checked.')}</p>
+            <h2 className={heading}>{t('Hoe vaak moet ik mijn keukenmes slijpen?', 'How often should I sharpen my kitchen knife?')}</h2>
+            <p>{t('Dat hangt af van wat je snijdt, hoe vaak je kookt en welke snijplank je gebruikt. Snijdt je mes nog soepel door een stevige tomaat en door papier? Dan kun je de slijpbeurt uitstellen. Test opnieuw zodra je bij het koken verschil merkt.', 'That depends on what you cut, how often you cook and which board you use. If your knife still slices easily through a firm tomato and a sheet of paper, sharpening can wait. Test it again when you notice a change while cooking.')}</p>
+            <p>{t('Moet je steeds harder duwen en scheurt het papier op meerdere plekken? Kijk dan ', 'If you need to push harder and the knife tears paper in several places, check ')}<a className={link} href={paths['blog-hoe-slijp-je-een-mes'] + '#aanzetten-vs-slijpen'}>{t('of aanzetten nog helpt of dat je moet slijpen', 'whether to hone or sharpen your knife')}</a>{t('. Zie je een hap uit de snede of zit het handvat los? Leg het mes apart en laat het eerst beoordelen.', '. If there’s a chunk missing from the edge or the handle is loose, put the knife aside and get it checked first.')}</p>
           </section>
 
           <aside className="rounded-3xl border border-[#D9E1D7] bg-[#E8EFE8] p-5 sm:p-8">

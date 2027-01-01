@@ -14,7 +14,7 @@ interface KennisbankPageProps {
 }
 
 export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
-  const { t, language } = useTranslation();
+  const { t, language, paths } = useTranslation();
   const thumbnails: Partial<Record<PageId, string>> = {
     'blog-japanse-messen': '/assets/web/santoku.webp',
     'blog-hoe-slijp-je-een-mes': '/assets/web/03-slijpen.webp',
@@ -69,13 +69,19 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
           <div className="mates-intro">
             <h1>{t("Blogs over messen slijpen en onderhoud", "Knife sharpening and knife care articles")}</h1>
             <p>
-              {t("Praktische gidsen, stappenplannen en vakkennis over messen. Leer hoe je je messen in topconditie houdt en wanneer handmatig slijpen op Japanse slijpstenen het verschil maakt.", "Practical guides and step-by-step advice. Learn how to keep your knives in good condition and when sharpening by hand on Japanese whetstones makes a difference.")}
+              {t('Is je mes bot? ', 'Is your knife dull? ')}
+              <a className="underline underline-offset-4" href={paths['blog-mes-scherpte-testen']} onClick={e => handleArticleClick(e, 'blog-mes-scherpte-testen')}>{t('Test de scherpte', 'Test the edge')}</a>
+              {t(', leer ', ', learn ')}
+              <a className="underline underline-offset-4" href={paths['blog-hoe-slijp-je-een-mes']} onClick={e => handleArticleClick(e, 'blog-hoe-slijp-je-een-mes')}>{t('slijpen op een wetsteen', 'how to use a whetstone')}</a>
+              {t(' of ontdek welk ', ' or find out which ')}
+              <a className="underline underline-offset-4" href={paths['blog-japanse-messen']} onClick={e => handleArticleClick(e, 'blog-japanse-messen')}>{t('Japans keukenmes', 'Japanese kitchen knife')}</a>
+              {t(' bij je past en hoe je het onderhoudt.', ' suits you and how to care for it.')}
             </p>
             <div className="mates-actions">
-              <button type="button" onClick={() => onNavigate('particulieren')} className="mates-button group">
+              <a href={`${paths.particulieren}#calculator`} className="mates-button group">
                 <span>{t("Plan een slijpbeurt", "Book a sharpening")}</span>
                 <UIcon name="arrow-small-right" className="text-lg transition-transform group-hover:translate-x-1" />
-              </button>
+              </a>
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mates-app">
                 <UIcon brand name="whatsapp" className="text-xl" aria-hidden="true" />
                 <span>{t("Stel een vraag via WhatsApp", "Ask a question on WhatsApp")}</span>

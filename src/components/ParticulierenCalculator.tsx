@@ -299,7 +299,7 @@ export const ParticulierenCalculator: React.FC = () => {
                 >
                   <span className="min-w-0">
                     <span className="block font-heading text-sm font-bold text-[#203728]">{t('Vanaf 25 cm of ander slijpwerk', 'Blades 25 cm and up or other sharpening')}</span>
-                    <span className="block text-[11px] text-[#657068]">{t('Bijv. een bijl of extra groot mes', 'E.g. an axe or extra-large knife')}</span>
+                    <span className="block text-[11px] text-[#657068]">{t('Bijvoorbeeld een lang zalmmes', 'For example, a long salmon knife')}</span>
                     <span className="mt-0.5 block font-heading text-sm font-bold text-[#3B7F4B]">{t('Op aanvraag', 'On request')}</span>
                   </span>
                   <ChevronDown className={`h-4 w-4 shrink-0 text-[#3B7F4B] transition-transform ${showSpecialRequest ? 'rotate-180' : ''}`} />

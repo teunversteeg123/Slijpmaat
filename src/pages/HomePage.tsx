@@ -11,16 +11,20 @@ import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { TrustBar } from '../components/TrustBar';
 import { PageId } from '../types';
 import { createWhatsAppUrl } from '../utils/contact';
+import { getPrices } from '../data/site-data-en';
+import { formatEuro } from '../utils/format';
 
 interface HomePageProps {
   onNavigate: (page: PageId, sectionId?: string) => void;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
-  const { t, paths } = useTranslation();
+  const { t, paths, language } = useTranslation();
+  const regularPrice = formatEuro(getPrices(language).normal.price, language);
+  const textLink = 'font-semibold underline underline-offset-4';
   const quickSteps = [
     { title: t('Plan je slijpbeurt', 'Book a sharpening'), text: t('Kies je messen en stuur je aanvraag eenvoudig via WhatsApp.', 'Choose your knives and send your request via WhatsApp.') },
-    { title: t('Wij halen ze op', 'We collect your knives'), text: t('We maken een duidelijke afspraak met je.', 'We agree on a pickup time with you.') },
+    { title: t('Ophalen of brengen', 'Collection or drop-off'), text: t('We spreken af wanneer we langskomen of wanneer jij je messen brengt.', 'We agree a time to collect your knives or for you to drop them off.') },
     { title: t('Met de hand geslepen', 'Sharpened by hand'), text: t(
       'We slijpen zorgvuldig op Japanse slijpstenen en stroppen de snede af.',
       'We sharpen carefully on Japanese whetstones and finish the edge on a leather strop.',
@@ -29,16 +33,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   ];
 
   const qualities = [
-    { title: t('Lokaal in Utrecht', 'Local to Utrecht'), text: t(
-      'Ophalen en terugbrengen binnen het Utrechtse servicegebied, zonder pakket of winkelbezoek.',
-      'We collect and return knives within our Utrecht service area. There’s no need to post them or visit a shop.',
-    ) },
+    { title: t('Lokaal in Utrecht', 'Local to Utrecht'), text: <>
+      <a className={textLink} href={`${paths['ophalen-bezorgen']}#postcodecheck`}>{t('Check je postcode', 'Check your postcode')}</a>
+      {t(' om te zien of we je messen ophalen en wat dat kost.', ' to see if we collect in your area and how much it costs.')}
+    </> },
     { title: t('Makkelijk geregeld', 'Easy to arrange'), text: t('Snel contact via WhatsApp, duidelijke afspraken en geen ingewikkeld proces.', 'Get in touch via WhatsApp and agree a time with us directly.') },
-    { title: t('Duidelijke prijzen', 'Clear prices'), text: t('Je ziet vooraf wat het slijpen kost. Reparaties bespreken we altijd eerst.', 'See the sharpening price upfront. We always discuss repairs with you first.') },
-    { title: t('Langer plezier van je mes', 'Get more life out of your knives'), text: t(
-      'Goed onderhoud verlengt de levensduur van je messen en voorkomt onnodig vervangen.',
-      'Good maintenance helps your knives last longer, so you can keep using the ones you already own.',
-    ) },
+    { title: t('Duidelijke prijzen', 'Clear prices'), text: <>
+      {t(`Een mes met een lemmet van 18 cm slijpen we voor ${regularPrice}. `, `Sharpening a knife with an 18 cm blade costs ${regularPrice}. `)}
+      <a className={textLink} href={`${paths.particulieren}#calculator`}>{t('Bereken je prijs', 'Calculate your price')}</a>
+    </> },
+    { title: t('Langer plezier van je mes', 'Get more life out of your knives'), text: <>
+      {t('Zelf aan de slag? Lees ', 'Want to try it yourself? Learn ')}
+      <a className={textLink} href={paths['blog-hoe-slijp-je-een-mes']} onClick={event => handleInternalClick(event, 'blog-hoe-slijp-je-een-mes')}>{t('hoe je een keukenmes slijpt op een slijpsteen', 'how to sharpen a kitchen knife on a whetstone')}</a>.
+    </> },
   ];
 
   const faqs = [
@@ -135,8 +142,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <h1>{t('Jouw messenslijper in Utrecht', 'Your knife sharpeners in Utrecht')}</h1>
             <p>
               {t(
-                'Voor chefs, thuiskoks en horeca. Slijpmaat haalt je messen thuis of op de zaak op, slijpt ze zorgvuldig met de hand op Japanse slijpstenen en brengt ze vlijmscherp terug.',
-                'For chefs, home cooks and restaurants. Slijpmaat collects your knives from your home or workplace, sharpens them carefully by hand on Japanese whetstones and returns them ready to use.',
+                'Wil je je messen laten slijpen? We slijpen ze met de hand op Japanse slijpstenen. We halen ze op in Utrecht of je brengt ze zelf op afspraak.',
+                'We sharpen kitchen knives by hand on Japanese whetstones. We can collect them in Utrecht, or you can drop them off by appointment.',
               )}
             </p>
 
@@ -222,19 +229,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-7">
             {/* Particulieren Card */}
-            <button
-              type="button"
-              onClick={() => onNavigate('particulieren')}
+            <a
+              href={paths.particulieren}
+              onClick={event => handleInternalClick(event, 'particulieren')}
               className="home-choice group"
             >
               <UIcon name="utensils" className="home-symbol" />
               <span className="flex-1 min-w-0">
                 <span className="home-choice-title">{t('Voor particulieren', 'For home cooks')}</span>
                 <span className="home-choice-link">
-                  {t('Naar particulier ', 'Explore home sharpening ')}<UIcon name="arrow-small-right" className="text-lg transition-transform duration-200 group-hover:translate-x-1.5" aria-hidden="true" />
+                  {t('Bekijk de prijzen ', 'See sharpening prices ')}<UIcon name="arrow-small-right" className="text-lg transition-transform duration-200 group-hover:translate-x-1.5" aria-hidden="true" />
                 </span>
               </span>
-            </button>
+            </a>
 
             {/* Horeca Card */}
             <a
@@ -295,14 +302,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 'Slijpmaat started at our own kitchen table in Utrecht. We noticed how much nicer it is to cook with a sharp knife. Now we sharpen knives by hand for home cooks and chefs who want to feel that difference too.',
               )}
             </p>
-            <button
-              type="button"
-              onClick={() => onNavigate('over-ons')}
+            <a
+              href={paths['over-ons']}
+              onClick={event => handleInternalClick(event, 'over-ons')}
               className="home-button group mt-7"
             >
               <span>{t('Leer ons kennen', 'Get to know us')}</span>
               <UIcon name="arrow-small-right" className="text-lg transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -311,7 +318,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       <OrganicSectionDivider fromColor="#FAFAF8" middleColor="#E8EFE8" toColor="#FFFFFF" variant="scalloped" />
 
-      <KnifeRuler onNavigate={onNavigate} />
+      <KnifeRuler />
 
       <OrganicSectionDivider fromColor="#FFFFFF" middleColor="#E8EFE8" toColor="#F7F4EC" variant="calm" />
 
@@ -321,14 +328,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div className="max-w-2xl">
               <h2>{t('Goed slijpwerk, makkelijk geregeld', 'Careful sharpening, easy to arrange')}</h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('werkwijze')}
+            <a
+              href={paths.werkwijze}
+              onClick={event => handleInternalClick(event, 'werkwijze')}
               className="home-link group"
             >
               <span>{t('Bekijk onze volledige werkwijze', 'See our full sharpening process')}</span>
               <UIcon name="arrow-small-right" className="text-lg transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           <div className="home-reasons">
@@ -355,14 +362,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="home-width grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
           <div className="max-w-md">
             <h2>{t('Eerst nog iets weten?', 'Still have a question?')}</h2>
-            <button
-              type="button"
-              onClick={() => onNavigate('faq')}
+            <a
+              href={paths.faq}
+              onClick={event => handleInternalClick(event, 'faq')}
               className="home-link group"
             >
               <span>{t('Bekijk alle vragen', 'See all FAQs')}</span>
               <UIcon name="arrow-small-right" className="text-lg transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-            </button>
+            </a>
           </div>
 
           <div>

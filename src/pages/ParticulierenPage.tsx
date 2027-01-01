@@ -7,9 +7,13 @@ import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { TrustBar } from '../components/TrustBar';
 import { createWhatsAppUrl } from '../utils/contact';
 import { HeroVideo } from '../components/HeroVideo';
+import { getPrices } from '../data/site-data-en';
+import { formatEuro } from '../utils/format';
 
 export const ParticulierenPage: React.FC = () => {
-  const { t, paths } = useTranslation();
+  const { t, paths, language } = useTranslation();
+  const prices = getPrices(language);
+  const exampleTotal = formatEuro(prices.small.price + prices.normal.price + prices.large.price, language);
   const whatsappUrl = createWhatsAppUrl(t('Hoi Teun en Mike, ik wil graag mijn messen laten slijpen!', 'Hi Teun and Mike, I’d like to have my knives sharpened!'));
 
   const stepsBefore = [
@@ -22,10 +26,12 @@ export const ParticulierenPage: React.FC = () => {
     },
     {
       title: t('Ophalen of langskomen', 'Collection or drop-off'),
-      text: t(
-        'Vanaf €35 halen en bezorgen we gratis binnen Utrecht. Of breng je messen langs op afspraak.',
-        'We collect and return knives free of charge within Utrecht on orders of €35 or more. You can also drop them off by appointment.',
-      ),
+      text: <>
+        <a className="font-semibold underline underline-offset-4" href={`${paths['ophalen-bezorgen']}#postcodecheck`}>{t('Check je postcode', 'Check your postcode')}</a>
+        {t(' voor de bezorgkosten of ', ' for the delivery fee or ')}
+        <a className="font-semibold underline underline-offset-4" href={`${paths['ophalen-bezorgen']}#langskomen-van-buiten-utrecht`}>{t('breng je messen zelf', 'drop your knives off')}</a>
+        {t(' op afspraak.', ' by appointment.')}
+      </>,
     },
     {
       title: t('Met de hand geslepen', 'Sharpened by hand'),
@@ -115,8 +121,8 @@ export const ParticulierenPage: React.FC = () => {
               <h1>{t('Laat je keukenmessen slijpen', 'Get your kitchen knives sharpened')}</h1>
               <p>
                 {t(
-                  'Je messen weer scherp. Zonder gedoe. We halen je keukenmessen op binnen ons Utrechtse bezorggebied, slijpen ze met de hand op Japanse slijpstenen en brengen ze scherp terug. Zelf langsbrengen kan op afspraak.',
-                  'Sharp knives again, without the hassle. We collect your kitchen knives within our Utrecht delivery area, sharpen them by hand on Japanese whetstones and bring them back ready to use. You can also drop them off by appointment.',
+                  'Eén keukenmes laten slijpen of meteen je hele set? De prijs hangt af van de lengte van het lemmet. We halen je messen op binnen ons Utrechtse bezorggebied. Zelf brengen kan op afspraak.',
+                  'One kitchen knife or your whole set? The price depends on the blade length. We collect and return your knives within our Utrecht service area. You can also drop them off by appointment.',
                 )}
               </p>
               <div className="mates-actions">
@@ -194,7 +200,13 @@ export const ParticulierenPage: React.FC = () => {
       <section className="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <div className="mb-8 text-left sm:mb-12 sm:text-center">
-            <h2 id="calculator" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} tabIndex={-1} className="scroll-mt-28 font-heading text-3xl font-bold text-[#3B7F4B] focus:outline-none sm:scroll-mt-32 sm:text-4xl">{t('Prijslijst messen slijpen in Utrecht', 'Knife sharpening prices in Utrecht')}</h2>
+            <h2 id="calculator" ref={(node) => { if (node) node.dataset.navigationReady = 'true'; }} tabIndex={-1} className="scroll-mt-28 font-heading text-3xl font-bold text-[#3B7F4B] focus:outline-none sm:scroll-mt-32 sm:text-4xl">{t('Wat kost messen laten slijpen?', 'How much does knife sharpening cost?')}</h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#43594b] sm:text-base">
+              {t(
+                `Meet alleen het lemmet. Voor drie messen van 10, 17 en 21 cm betaal je samen ${exampleTotal}, exclusief eventuele bezorgkosten en herstel.`,
+                `Sharpening three knives with 10, 17 and 21 cm blades costs ${exampleTotal} in total. Repairs and any delivery fees are extra.`,
+              )}
+            </p>
           </div>
 
           <div className="sm:rounded-[2.5rem] sm:border sm:border-[#d9e1d7] sm:bg-white sm:p-8 sm:shadow-sm lg:p-10">
