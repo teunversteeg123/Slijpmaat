@@ -494,11 +494,34 @@
   .home-trust .grid > div > :first-child { grid-row: auto; margin-bottom: .35rem; }
   .home-trust .grid > div > span.text-sm, .home-trust .grid > div:first-child > span.text-sm { grid-row: auto; }
 }
+@media (width < 48rem) {
+  .home-knife { display: none; }
+  .home-cover { min-height: 0; }
+  /* Leave room for the canal illustration below the actions. */
+  .home-cover .mates-intro { padding-bottom: 33vw; }
+  .home-cover .mates-actions:has(.home-options) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: .25rem;
+  }
+  .home-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 2.8rem;
+    gap: .3rem;
+    padding: .35rem;
+    font-size: clamp(.85rem, 3.65vw, .96rem);
+  }
+  .home-option {
+    display: grid;
+    place-items: center;
+    min-height: 2.8rem;
+    padding: 0 .25rem;
+  }
+  .home-cover .mates-actions:has(.home-options) .mates-app { justify-self: center; }
+}
 @media (width < 40rem) {
   .home-cover .mates-intro { padding-top: 2.35rem; }
-  .home-options { flex-direction: column; gap: .65rem; }
-  .home-options { border-radius: 1.7rem; }
-  .home-knife { margin-top: 1.3rem; }
   .home-trust > div { width: min(100%, 26rem); }
   .home-trust .grid > div { justify-content: start; padding: .85rem 1.2rem; border-radius: 1.25rem; }
   .home-highlights {
@@ -592,7 +615,7 @@
   .home .kr-actions .home-link { max-width: 11em; }
 }
 @media (max-width: 23rem) {
-  .mates-intro .mates-actions :is(i,svg), .home .kr-actions svg { display: none; }
+  .mates-intro .mates-actions :is(.mates-button,.mates-app) :is(i,svg), .home .kr-actions svg { display: none; }
 }
 
 @media (width < 64rem) {

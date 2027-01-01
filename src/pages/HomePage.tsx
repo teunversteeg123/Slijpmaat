@@ -18,6 +18,8 @@ interface HomePageProps {
   onNavigate: (page: PageId, sectionId?: string) => void;
 }
 
+const heroPhoto = '/assets/slijpmaat-homepage-hero.jpg';
+
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const { t, paths, language } = useTranslation();
   const regularPrice = formatEuro(getPrices(language).normal.price, language);
@@ -130,11 +132,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="home-hero">
         <div className="home-city" aria-hidden="true" />
         <div className="home-cover">
+          <link rel="preload" as="image" href={heroPhoto} media="(min-width: 48rem)" fetchPriority="high" />
           <div className="home-knife">
             <img
-              src="/assets/slijpmaat-homepage-hero.jpg"
+              src={heroPhoto}
               alt={t("Koksmes naast een groen kaartje met het Slijpmaat-logo", "Chef’s knife beside a green card with the Slijpmaat logo")}
-              width="1254" height="1254" fetchPriority="high"
+              width="1254" height="1254" loading="lazy" fetchPriority="high"
             />
             <div className="mates-rays" aria-hidden="true"><i /><i /><i /></div>
           </div>
@@ -147,8 +150,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               )}
             </p>
 
-            <div className="mates-actions">
-              <div ref={planRef} className="relative">
+            <div ref={planRef} className="mates-actions">
+              <div className="relative">
                 {!isPlanExpanded ? (
                   <button
                     ref={planButtonRef}
@@ -187,7 +190,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       aria-label={t("Sluiten", 'Close')}
                     >
                       <UIcon name="cross-small" className="text-lg" />
-                      <span className="sm:hidden">{t('Sluiten', 'Close')}</span>
                     </button>
                   </div>
                 )}
@@ -195,6 +197,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
               <a
                 href="#home-contact"
+                onClick={() => setIsPlanExpanded(false)}
                 className="mates-app group"
               >
                 <span>{t('Ik heb een vraag', 'I have a question')}</span>
