@@ -5,6 +5,7 @@ import { UIcon } from '../components/ui/UIcon';
 import type { PageId } from '../types';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { ResultatenSlider } from '../components/ResultatenSlider';
+import { WebPhoto } from '../components/web-photo';
 import { TrustBar } from '../components/TrustBar';
 import { getRouteByPage } from '../seo';
 import { createWhatsAppUrl } from '../utils/contact';
@@ -165,7 +166,7 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
                   >
                     <div className="home-photo journal-print">
                       <div className="journal-crop">
-                        <img
+                        <WebPhoto
                           src={thumbnails[article.pageId] ?? article.image}
                           alt={article.imageAlt}
                           className={article.pageId === 'blog-japanse-messen' ? 'journal-blade' : undefined}
@@ -208,7 +209,7 @@ export const KennisbankPage: FC<KennisbankPageProps> = ({ onNavigate }) => {
                 {t("Stuur foto via WhatsApp", "Send a photo on WhatsApp")}
               </a>
               <div className="home-photo">
-                <img src="/assets/web/team.webp" width="1200" height="797" alt="" loading="lazy" />
+                <WebPhoto src="/assets/web/team.webp" width="880" height="584" alt="" loading="lazy" />
                 <img className="home-signature" src="/assets/over-ons/mike-en-teun-handtekening.png" width="640" height="160" loading="lazy" alt="" />
               </div>
             </aside>

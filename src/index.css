@@ -18,7 +18,8 @@
 .faq-page > .home-block, .pricing > .home-faq { background: white; }
 
 /* Hide the board edge on the left of the Japanese knife, including the enlarged view. */
-img[src$="/dun-japans-mes-houten-handvat.webp"] {
+img[src$="/dun-japans-mes-houten-handvat.webp"],
+.craft-knife img[src$="/dun-japans-mes-houten-handvat-thumb.webp"] {
   clip-path: inset(0 0 0 2%);
   translate: -1% 0;
 }

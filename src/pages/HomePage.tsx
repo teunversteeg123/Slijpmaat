@@ -6,6 +6,7 @@ import { GoogleReviewsSection } from '../components/GoogleReviewsSection';
 import { ResultatenSlider } from '../components/ResultatenSlider';
 import { KnifeRuler } from '../components/knife-ruler';
 import { KnifeMilestone } from '../components/knife-milestone';
+import { WebPhoto } from '../components/web-photo';
 import { InstagramReels } from '../components/InstagramReels';
 import { OrganicSectionDivider } from '../components/OrganicSectionDivider';
 import { TrustBar } from '../components/TrustBar';
@@ -130,9 +131,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   return (
     <div className="home" ref={homeRef}>
       <section className="home-hero">
+        {import.meta.env.SSR && <link rel="preload" as="image" type="image/avif" href="/assets/web/gracht-smal.avif" media="(width < 64rem)" fetchPriority="high" />}
         <div className="home-city" aria-hidden="true" />
         <div className="home-cover">
-          <link rel="preload" as="image" href={heroPhoto} media="(min-width: 48rem)" fetchPriority="high" />
+          {import.meta.env.SSR && <link rel="preload" as="image" href={heroPhoto} media="(min-width: 48rem)" fetchPriority="high" />}
           <div className="home-knife">
             <img
               src={heroPhoto}
@@ -289,11 +291,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <section className="home-team home-block">
         <div className="home-width grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
           <div className="home-photo">
-            <img
+            <WebPhoto
               src="/assets/web/team.webp"
               alt={t("Teun en Mike staan voor een groene haag, met een keukenmes in de hand", 'Teun and Mike stand in front of a green hedge, holding a kitchen knife')}
-              width="1200" height="797"
-              loading="lazy"
+              width="880" height="584"
+              loading="lazy" fetchPriority="low"
             />
             <KnifeMilestone />
           </div>

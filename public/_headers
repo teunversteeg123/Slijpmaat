@@ -11,6 +11,15 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+# Reuse non-versioned media during a visit. Revalidate HTML on every visit.
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/favicon.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
 # Preserve original media while allowing compression on text responses.
 /*.jpg
   Cache-Control: no-transform
@@ -19,6 +28,8 @@
 /*.png
   Cache-Control: no-transform
 /*.webp
+  Cache-Control: no-transform
+/*.avif
   Cache-Control: no-transform
 /*.mp4
   Cache-Control: no-transform

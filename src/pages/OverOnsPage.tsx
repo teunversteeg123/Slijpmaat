@@ -6,13 +6,14 @@ import type { PageId } from '../types';
 import { UIcon } from '../components/ui/UIcon';
 import { createWhatsAppUrl } from '../utils/contact';
 import { OurStory } from './over-ons-verhaal';
+import { WebPhoto } from '../components/web-photo';
 
 function Portrait() {
   const { t } = useTranslation();
   return (
     <div className="mates-portrait">
       <div aria-hidden="true" className="mates-sun" />
-      <img
+      <WebPhoto
         className="mates-duo"
         src="/assets/web/maten.webp"
         alt={t('Teun en Mike, de twee huisgenoten achter Slijpmaat, arm in arm', 'Teun and Mike, the two housemates behind Slijpmaat, arm in arm')}
@@ -183,7 +184,7 @@ export function OverOnsPage({ onNavigate }: { onNavigate: (page: PageId, section
             </button>
           </div>
           <div id="favoriete-mes" className="mates-knife-print">
-            <img src="/assets/web/santoku.webp" alt={t('Japans santokumes op een houten snijplank', 'Japanese santoku knife on a wooden cutting board')} width="1200" height="1600" loading="lazy" />
+            <WebPhoto src="/assets/web/santoku.webp" alt={t('Japans santokumes op een houten snijplank', 'Japanese santoku knife on a wooden cutting board')} width="720" height="960" loading="lazy" />
           </div>
         </div>
       </section>

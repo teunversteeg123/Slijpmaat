@@ -81,10 +81,14 @@ export function ServiceAreaMap({ onPick, threshold }: ServiceAreaMapProps) {
             aria-hidden={pickerOpen}
             className="area-map-view"
           >
-            <img src={t('/assets/web/kaart.webp', '/assets/web/kaart-en.webp')} alt={t(
-              'Utrecht in groen. In Vleuten, De Meern, Maarssen, De Bilt, Nieuwegein en Houten is vervoer op aanvraag.',
-              'Utrecht in green. Transport to Vleuten, De Meern, Maarssen, De Bilt, Nieuwegein and Houten is on request.',
-            )} width="1800" height="1100" fetchPriority="high" />
+            <img
+              src={t('/assets/web/kaart.webp', '/assets/web/kaart-en.webp')}
+              srcSet={t('/assets/web/kaart-960.webp 960w, /assets/web/kaart.webp 1500w', '/assets/web/kaart-en-960.webp 960w, /assets/web/kaart-en.webp 1500w')}
+              sizes="(max-width: 640px) 90vw, (max-width: 1023px) 608px, min(48vw, 660px)"
+              alt={t(
+                'Utrecht in groen. In Vleuten, De Meern, Maarssen, De Bilt, Nieuwegein en Houten is vervoer op aanvraag.',
+                'Utrecht in green. Transport to Vleuten, De Meern, Maarssen, De Bilt, Nieuwegein and Houten is on request.',
+              )} width="1800" height="1100" fetchPriority="high" />
             <span><Maximize2 size={18} aria-hidden="true" /></span>
           </button>
 

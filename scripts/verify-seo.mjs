@@ -1,5 +1,5 @@
 import { once } from 'node:events';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
 import { createDistServer } from './serve-dist.mjs';
 
 const routes = [
@@ -258,8 +258,21 @@ try {
   }));
   // A valid URL can still land on the wrong content if the fragment has disappeared.
   const pages = new Map([...results, ...englishResults].map(({ pathname, rootHtml }) => [pathname, rootHtml]));
+  const media = new Set();
   for (const [pathname, html] of pages) {
     const main = match(html, /<main\b[^>]*>(.*?)<\/main>/s, 'hoofdinhoud', pathname);
+    for (const [, value] of html.matchAll(/\s(?:src|srcset|poster|href)="(\/assets\/[^"]+)"/gi)) {
+      for (const candidate of value.split(',')) {
+        const file = candidate.trim().split(/\s/)[0];
+        if (file.startsWith('/assets/')) media.add(file);
+      }
+    }
+    if (/<video\b(?![^>]*\bpreload="none")[^>]*>/i.test(main)) {
+      throw new Error(`${pathname}: video kan al tijdens het laden van de pagina downloaden`);
+    }
+    if (main.includes('id="klantreviews"') && (main.match(/class="review-marquee"/g) ?? []).length !== 1) {
+      throw new Error(`${pathname}: reviews ontbreken of worden dubbel opgebouwd`);
+    }
     const horeca = pathname.match(/^\/(?:horeca|en\/restaurants)\/(?:([^/]+)\/)?$/);
     if (horeca) {
       const ruler = match(main, /<section id="horeca-prijzen"[^>]*>(.*?)<\/section>/s, 'horecameetlat', pathname);
@@ -278,6 +291,7 @@ try {
       }
     }
   }
+  await Promise.all([...media].map(file => access(`dist${file}`)));
   const englishHorecaResponse = await fetch(`${baseUrl}/en/restaurants/`);
   const englishHorecaHtml = await englishHorecaResponse.text();
   for (const pathname of englishPaths.filter((path) => /^\/en\/restaurants\/[^/]+\/$/.test(path))) {

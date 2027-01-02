@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../context/language';
 import { UIcon } from './ui/UIcon';
+import { useVideoAutoplay } from './use-video-autoplay';
 
 const reels = ['04', '01', '02', '03'];
 const reelDirectory = '/assets/resultaten/reels';
@@ -22,6 +23,8 @@ export function InstagramReels({ copy, skipLink }: {
 }) {
   const { t } = useTranslation();
   const trackRef = useRef<HTMLDivElement>(null);
+  const autoplay = useVideoAutoplay();
+  const pausedByUser = useRef(false);
   const touchingTrack = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [inView, setInView] = useState(false);
@@ -63,22 +66,14 @@ export function InstagramReels({ copy, skipLink }: {
     const videos = trackRef.current?.querySelectorAll('video');
     if (!videos) return;
 
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     const activeVideo = videos[activeIndex];
     videos.forEach((video, index) => {
-      if (index !== activeIndex || !inView) video.pause();
+      if (index !== activeIndex || !inView || !autoplay) video.pause();
     });
-    if (activeVideo && inView && !motion.matches && !connection?.saveData) {
+    if (activeVideo && inView && autoplay && !pausedByUser.current) {
       void activeVideo.play().catch(() => {});
     }
-
-    const respectMotionPreference = (event: MediaQueryListEvent) => {
-      if (event.matches) activeVideo?.pause();
-    };
-    motion.addEventListener('change', respectMotionPreference);
-    return () => motion.removeEventListener('change', respectMotionPreference);
-  }, [activeIndex, inView]);
+  }, [activeIndex, inView, autoplay]);
 
   function updateActiveReel(track: HTMLDivElement) {
     if (!track.clientWidth) return;
@@ -89,6 +84,7 @@ export function InstagramReels({ copy, skipLink }: {
     if (!video) return;
     setProgress(Number.isFinite(video.duration) ? video.currentTime / video.duration : 0);
     setPlaying(!video.paused);
+    pausedByUser.current = false;
     setActiveIndex(index);
   }
 
@@ -101,6 +97,7 @@ export function InstagramReels({ copy, skipLink }: {
     const video = trackRef.current?.querySelectorAll('video')[activeIndex];
     if (!video) return;
 
+    pausedByUser.current = !video.paused;
     if (video.paused) void video.play().catch(() => {});
     else video.pause();
   }
@@ -145,8 +142,8 @@ export function InstagramReels({ copy, skipLink }: {
                         muted
                         playsInline
                         preload="none"
-                        poster={loadPosters ? `${src}.webp` : undefined}
-                        src={`${src}-stil.mp4`}
+                        poster={loadPosters && Math.abs(index - activeIndex) <= (inView ? 1 : 0) ? `${src}.webp` : undefined}
+                        src={`/assets/web/slijpresultaat-${reel}-stil.mp4`}
                         onTimeUpdate={(event) => {
                           const video = event.currentTarget;
                           if (index === activeIndex && Number.isFinite(video.duration) && video.duration > 0) {
@@ -176,7 +173,7 @@ export function InstagramReels({ copy, skipLink }: {
                   ))}
                 </div>
                 <div className="mt-1 flex items-center gap-2 text-left">
-                  <img src="/favicon.png" alt="" width="32" height="32" className="size-8 rounded-full bg-[#3B7F4B]" />
+                  <img src="/favicon.png" alt="" width="32" height="32" loading="lazy" className="size-8 rounded-full bg-[#3B7F4B]" />
                   <span className="mr-auto text-sm font-bold">{t('Resultaten ✨', 'Results ✨')}</span>
                   <button type="button" aria-label={playing ? t('Pauzeer video', 'Pause video') : t('Speel video af', 'Play video')} onClick={togglePlayback} className={storyButtonClass}>
                     <UIcon name={playing ? 'pause' : 'play'} />

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useSyncExternalStore } from 'react';
 import { useTranslation } from '../context/language';
 import type { Language } from '../types';
 import { ReviewMarquee } from './ui/review-marquee';
@@ -65,9 +65,17 @@ const WRITTEN_REVIEWS = GOOGLE_REVIEWS.filter(review => review.text.trim().lengt
 const REVIEW_MIDDLE = Math.ceil(WRITTEN_REVIEWS.length / 2);
 const REVIEW_ROWS = [WRITTEN_REVIEWS.slice(0, REVIEW_MIDDLE), WRITTEN_REVIEWS.slice(REVIEW_MIDDLE)]
   .map((row) => row.map((review) => <ReviewCard key={review.name} review={review} />));
+const SINGLE_ROW = [REVIEW_ROWS.flat()];
+const wideScreen = '(min-width: 40rem)';
+function subscribeToWidth(update: () => void) {
+  const query = window.matchMedia(wideScreen);
+  query.addEventListener('change', update);
+  return () => query.removeEventListener('change', update);
+}
 
 export const GoogleReviewsSection: React.FC = () => {
   const { t, language } = useTranslation();
+  const wide = useSyncExternalStore(subscribeToWidth, () => window.matchMedia(wideScreen).matches, () => true);
   return (
     <section id="klantreviews" aria-labelledby="klantreviews-title" className="scroll-mt-32 overflow-hidden bg-white py-6 sm:py-12">
         <div className="px-5 text-center sm:px-10">
@@ -82,8 +90,7 @@ export const GoogleReviewsSection: React.FC = () => {
         </div>
 
         {language === 'en' && <p className="mt-3 px-5 text-center text-xs text-[#657068]">Reviews appear in their original language.</p>}
-        <div className="mt-4 sm:hidden"><ReviewMarquee rows={[REVIEW_ROWS.flat()]} /></div>
-        <div className="hidden sm:mt-8 sm:block"><ReviewMarquee rows={REVIEW_ROWS} /></div>
+        <div className="mt-4 sm:mt-8"><ReviewMarquee rows={wide ? REVIEW_ROWS : SINGLE_ROW} /></div>
 
         <div className="mx-auto mt-4 flex max-w-4xl flex-col items-center gap-3 px-6 text-center sm:mt-8 sm:flex-row sm:justify-center sm:gap-6 sm:text-left">
           <div>

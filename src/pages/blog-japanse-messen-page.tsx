@@ -34,15 +34,18 @@ export const BlogJapanseMessenPage = () => {
       </header>
 
       <div className="mx-auto max-w-4xl px-4 pb-14 pt-8 text-base leading-relaxed text-[#244A30] sm:px-6 sm:pb-20">
-        <img
-          src={article.image}
-          srcSet={`/assets/web/santoku.webp 720w, ${article.image} 1200w`}
-          sizes="(max-width: 768px) 92vw, 840px"
-          loading="lazy"
-          decoding="async"
-          alt={article.imageAlt}
-          className="aspect-video w-full rounded-[2rem] object-cover"
-        />
+        <picture>
+          <source type="image/avif" media="(max-width: 768px)" srcSet="/assets/web/santoku.avif" />
+          <img
+            src={article.image}
+            srcSet={`/assets/web/santoku.webp 720w, ${article.image} 1200w`}
+            sizes="(max-width: 768px) 92vw, 840px"
+            loading="lazy"
+            decoding="async"
+            alt={article.imageAlt}
+            className="aspect-video w-full rounded-[2rem] object-cover"
+          />
+        </picture>
 
         <section className="mt-10 space-y-4">
           <h2 className={sectionHeading}>{t("Welke soorten Japanse messen zijn er?", "What types of Japanese knives are there?")}</h2>

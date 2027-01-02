@@ -233,7 +233,7 @@ export const ParticulierenPage: React.FC = () => {
             </a>
           </div>
           <div className="home-photo craft-knife">
-            <img src="/assets/resultaten/slider/dun-japans-mes-houten-handvat.webp" alt="" width="1143" height="1600" loading="lazy" />
+            <img src="/assets/resultaten/slider/dun-japans-mes-houten-handvat-thumb.webp" alt="" width="457" height="640" loading="lazy" decoding="async" />
           </div>
         </section>
 

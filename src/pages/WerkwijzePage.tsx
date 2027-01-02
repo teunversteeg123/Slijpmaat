@@ -7,22 +7,17 @@ import { TrustBar } from '../components/TrustBar';
 import { LogoCloud } from '../components/ui/logo-cloud-3';
 import { MaterialSlider } from '../components/material-slider';
 import { createWhatsAppUrl } from '../utils/contact';
+import { useVideoAutoplay } from '../components/use-video-autoplay';
+import { WebPhoto } from '../components/web-photo';
 
 const SlijpenVideo: React.FC = () => {
   const { t } = useTranslation();
   const videoRef = useRef<HTMLVideoElement>(null);
   const loadRequestedRef = useRef(false);
-  const [wantsPlayback, setWantsPlayback] = useState(false);
+  const autoplay = useVideoAutoplay();
+  const [manual, setManual] = useState<boolean | null>(null);
+  const wantsPlayback = manual ?? autoplay;
   const [hasStarted, setHasStarted] = useState(false);
-
-  useEffect(() => {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    const update = () => setWantsPlayback(!preference.matches && !connection?.saveData);
-    update();
-    preference.addEventListener('change', update);
-    return () => preference.removeEventListener('change', update);
-  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -43,7 +38,7 @@ const SlijpenVideo: React.FC = () => {
         if (video.currentTime > 0 || video.readyState === 4 || bufferedAhead >= startBuffer) {
           void video.play().catch((error: unknown) => {
             if (!(error instanceof DOMException && error.name === 'AbortError')) {
-              setWantsPlayback(false);
+              setManual(false);
             }
           });
         }
@@ -52,7 +47,7 @@ const SlijpenVideo: React.FC = () => {
       }
     };
     const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
+      inView = entry.intersectionRatio >= 0.1;
       update();
     }, { threshold: 0.1 });
     observer.observe(video);
@@ -102,7 +97,7 @@ const SlijpenVideo: React.FC = () => {
         <button
           type="button"
           aria-label={wantsPlayback ? t('Video pauzeren', 'Pause video') : t('Video afspelen', 'Play video')}
-          onClick={() => setWantsPlayback((previous) => !previous)}
+          onClick={() => setManual(!wantsPlayback)}
           className="craft-control"
         >
           <span aria-hidden="true">{wantsPlayback ? <Pause /> : <Play />}</span>
@@ -192,7 +187,7 @@ export const WerkwijzePage: React.FC = () => {
         'Westerse messen hebben taaier staal en een rondere snijboog (voor de wiegende snijtechniek). We slijpen een stevige, duurzame snijrand die tegen een stootje kan.',
         'Western knives typically have tougher steel and a rounder cutting edge for a rocking cut. We sharpen them to a sturdy, durable edge that can handle regular use.',
       ),
-      image: '/assets/resultaten/slider/slijpresultaat-4046.webp',
+      image: '/assets/resultaten/slider/slijpresultaat-4046-thumb.webp',
       width: 1200,
       alt: t(
         'Westers koksmes met breed lemmet en zwart handvat op een houten snijplank',
@@ -210,7 +205,7 @@ export const WerkwijzePage: React.FC = () => {
         'Veel Japanse messen combineren relatief hard staal met een dunne geometrie. We beoordelen de bestaande snijvouw en kiezen een passende Japanse slijpsteen en slijphoek voor het specifieke mes.',
         'Many Japanese knives combine relatively hard steel with a thin blade geometry. We assess the existing bevel and choose a Japanese whetstone and angle to suit the individual knife.',
       ),
-      image: '/assets/resultaten/slider/dun-japans-mes-houten-handvat.webp',
+      image: '/assets/resultaten/slider/dun-japans-mes-houten-handvat-thumb.webp',
       width: 1143,
       alt: t('Dun Japans mes met houten handvat op een houten snijplank', 'Thin Japanese knife with a wooden handle on a wooden chopping board'),
     },
@@ -312,7 +307,7 @@ export const WerkwijzePage: React.FC = () => {
         <div className="home-width grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {craftPhotos.map((item) => (
             <figure key={item.image} className="home-photo">
-              <img src={item.image} alt={item.alt} width="600" height="600" loading="lazy" decoding="async" />
+              <WebPhoto src={item.image} alt={item.alt} width="600" height="600" loading="lazy" />
               <figcaption>
                 <span>{item.number}</span>
                 {item.title}
@@ -341,7 +336,7 @@ export const WerkwijzePage: React.FC = () => {
                 <li key={phase.title}>
                   <details>
                     <summary>
-                      <img src={craftPhotos[index].image} alt="" width="80" height="64" loading="lazy" />
+                      <img src={craftPhotos[index].image.replace('.webp', '-200.webp')} alt="" width="80" height="64" loading="lazy" decoding="async" />
                       <span><small>{craftPhotos[index].number}</small>{phase.title}</span>
                       <span aria-hidden="true" className="craft-toggle" />
                     </summary>
@@ -366,7 +361,7 @@ export const WerkwijzePage: React.FC = () => {
 
             <figure className="overflow-hidden rounded-[2rem] bg-[#F7F4EC] p-4 sm:p-6">
               <img
-                src="/assets/werkwijze/slijpproces-snede.png"
+                src="/assets/web/slijpproces-snede.webp"
                 alt={t(
                   "Diagram van een botte messnede, het slijpproces, de gevormde braam en de uiteindelijke scherpe snede",
                   'Diagram of a dull cutting edge, the sharpening process, the resulting burr and the finished sharp edge',

@@ -11,6 +11,7 @@
   width: 100cqh;
   height: 100cqw;
   background: url('/assets/web/koksmes.webp') center / cover;
+  background-image: image-set(url('/assets/web/koksmes.avif') type('image/avif'), url('/assets/web/koksmes.webp') type('image/webp'));
   transform: translate(-50%, -50%) rotate(-90deg);
 }
 .pricing .craft-screen button { transform: rotate(-2deg); }

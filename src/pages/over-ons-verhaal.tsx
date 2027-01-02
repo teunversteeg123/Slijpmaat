@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../context/language';
+import { WebPhoto } from '../components/web-photo';
 
 type Scene = {
   file: string;
@@ -88,7 +89,7 @@ export function OurStory() {
             </div>
             <figure className="mates-print" data-current={current === null || current === index}>
               <div className="mates-negative">
-                <img src={scene.file} loading="lazy" alt={scene.description} />
+                <WebPhoto src={scene.file} loading="lazy" alt={scene.description} />
               </div>
               <figcaption>{scene.caption}</figcaption>
             </figure>

@@ -141,7 +141,7 @@ export function MaterialSlider() {
                 setSelected(index);
               }}>
               <img src={`/assets/materiaal/${item.image}.webp`} width="840" height="560" alt=""
-                draggable={false} loading={visible ? 'eager' : 'lazy'} decoding="async" />
+                draggable={false} loading={visible && Math.abs(offset) <= 2 ? 'eager' : 'lazy'} decoding="async" />
               <span>{item.label}</span>
             </button>
           );

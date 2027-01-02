@@ -5,7 +5,11 @@ import { pathToFileURL } from 'node:url';
 const rootDirectory = process.cwd();
 const distDirectory = join(rootDirectory, 'dist');
 const serverBundle = join(rootDirectory, '.prerender', 'entry-server.js');
-const template = await readFile(join(distDirectory, 'index.html'), 'utf8');
+const builtHtml = await readFile(join(distDirectory, 'index.html'), 'utf8');
+// Start render-blocking CSS before competing image, font and module requests.
+const styles = /<link rel="stylesheet"[^>]*>/g;
+const template = builtHtml.replace(styles, '').replace('<!-- ROUTE_SEO_START -->', () =>
+  [...(builtHtml.match(styles) ?? []), '<!-- ROUTE_SEO_START -->'].join('\n    '));
 
 // Fetch only the current route's JavaScript in parallel with the app shell.
 const manifestPath = join(distDirectory, '.vite', 'manifest.json');
@@ -30,9 +34,18 @@ function routePreloads(pageId) {
   const name = pageId?.startsWith('horeca-') ? 'local-horeca-page' : pageModules[pageId] ?? 'NotFoundPage';
   const page = manifest[`src/pages/${name}.tsx`];
   if (!page) throw new Error(`Missing Vite page module: ${name}`);
-  return [page, ...(page.imports ?? []).map(key => manifest[key])]
-    .filter(chunk => !template.includes(`"/${chunk.file}"`))
-    .map(chunk => `<link rel="modulepreload" crossorigin href="/${chunk.file}">`)
+  // A local restaurant page imports the shared restaurant page and its dependencies.
+  // Walk only static imports so unrelated routes and deferred widgets stay lazy.
+  const files = new Set();
+  function collect(chunk) {
+    if (files.has(chunk.file)) return;
+    files.add(chunk.file);
+    for (const key of chunk.imports ?? []) collect(manifest[key]);
+  }
+  collect(page);
+  return [...files]
+    .filter(file => !template.includes(`"/${file}"`))
+    .map(file => `<link rel="modulepreload" crossorigin href="/${file}">`)
     .join('\n    ');
 }
 
@@ -78,13 +91,14 @@ try {
 
   for (const pathname of prerenderPaths) {
     const { appHtml, metadata, jsonLd, language, alternates } = await renderRoute(pathname);
-    const hero = appHtml.match(/<link rel="preload" as="image" [^>]*fetchPriority="high"[^>]*>/i)?.[0] ?? '';
+    const priorityImages = /<link rel="preload" as="image" [^>]*fetchPriority="high"[^>]*>/gi;
+    const hero = (appHtml.match(priorityImages) ?? []).join('\n    ');
     const html = template
       .replace('<!-- ROUTE_SEO_START -->', () => hero + '\n    <!-- ROUTE_SEO_START -->')
       .replace('</head>', () => routePreloads(metadata.pageId) + '\n  </head>')
       .replace('<html lang="nl">', `<html lang="${language}">`)
       .replace(/<!-- ROUTE_SEO_START -->[\s\S]*?<!-- ROUTE_SEO_END -->/, () => renderSeoHead(metadata, jsonLd, language, alternates))
-      .replace('<div id="root"></div>', `<div id="root">${appHtml.replace(hero, '')}</div>`);
+      .replace('<div id="root"></div>', () => `<div id="root">${appHtml.replace(priorityImages, '')}</div>`);
 
     const outputFile = join(distDirectory, pathname.slice(1), 'index.html');
 

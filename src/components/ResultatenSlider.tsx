@@ -1,6 +1,8 @@
-import React, { useMemo } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from '../context/language';
-import PolaroidLineCarousel, { type Slide } from './ui/polaroid-line-carousel';
+import type { Slide } from './ui/polaroid-line-carousel';
+
+const PolaroidLineCarousel = lazy(() => import('./ui/polaroid-line-carousel'));
 
 interface ResultatenSliderProps {
   slides?: Slide[];
@@ -190,6 +192,22 @@ export const ResultatenSlider: React.FC<ResultatenSliderProps> = ({
   height = 'clamp(430px, 48vw, 480px)',
 }) => {
   const { t } = useTranslation();
+  const gallery = useRef<HTMLDivElement>(null);
+  const [nearby, setNearby] = useState(false);
+  useEffect(() => {
+    if (!gallery.current || !window.IntersectionObserver) {
+      setNearby(true);
+      return;
+    }
+    // Load the controls before the carousel starts requesting nearby thumbnails.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setNearby(true);
+    }, { rootMargin: '1000px 0px' });
+    observer.observe(gallery.current);
+    return () => observer.disconnect();
+  }, []);
   const defaultSlides = useMemo(() => DEFAULT_RESULT_SLIDES.map(({ alt, title, ...slide }) => ({
     ...slide,
     alt: t(...alt),
@@ -198,21 +216,27 @@ export const ResultatenSlider: React.FC<ResultatenSliderProps> = ({
 
   return (
     <div
+      ref={gallery}
+      style={{ height }}
       className={`relative w-full overflow-hidden ${className}`}
       aria-label={t("Resultaatfoto's van Slijpmaat", 'Slijpmaat sharpening result photos')}
     >
-      <PolaroidLineCarousel
-        slides={slides ?? defaultSlides}
-        height={height}
-        cardWidth={260}
-        sag={36}
-        swing={0}
-        autoplay={0}
-        string="#3B7F4B"
-        background="transparent"
-        ink="#203728"
-        expandable
-      />
+      {nearby && (
+        <Suspense fallback={null}>
+          <PolaroidLineCarousel
+            slides={slides ?? defaultSlides}
+            height={height}
+            cardWidth={260}
+            sag={36}
+            swing={0}
+            autoplay={0}
+            string="#3B7F4B"
+            background="transparent"
+            ink="#203728"
+            expandable
+          />
+        </Suspense>
+      )}
     </div>
   );
 };
